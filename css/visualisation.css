@@ -1,22 +1,50 @@
 /* File: css/visualisation.css
- * Purpose: Marks inside the D3 charts (SPEC.md §4.0): gridlines, labels, reference and break lines, lines and
- *          points, focus on marks, the shared tooltip's content and the "data could not load" message. The chart
- *          panel around them (title, controls, legend row, reading box, caption, data table) is styled by the
- *          shared design system in css/base.css, so the charts look like the rest of the site.
+ * Purpose: Marks inside the D3 charts (SPEC.md §4.0): axes and recessive gridlines, labels, reference and break
+ *          lines, lines and points, focus on marks, the Home figure's squares and labels, the shared tooltip's
+ *          content and the "data could not load" message. The panel around each chart (title, controls, legend row,
+ *          reading box, caption, data table) is styled in css/base.css. Mark rules: thin
+ *          marks, 2 px lines, rounded data ends, a surface ring on points, text in text inks and never in series
+ *          colours.
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
 
-/* Charts A–D are drawn at the panel's own width (helpers.js getChartSize), so they need no 340 px floor or
-   sideways scrolling; labels in the margins stay visible */
+/* ---------- Chart text: the text face at 13 px (never below 12 px), tabular figures ---------- */
+.chart text,
+.ward text {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Charts A–D are drawn at the panel's own width (helpers.js getChartSize), so labels in the margins stay visible */
 :is(#chart-a, #chart-b, #chart-c, #chart-d) svg {
   min-width: 0;
   overflow: visible;
 }
-
-/* Gridlines are the y-axis ticks drawn across the plot: as light as the prototype's .grid lines */
-.chart .axis .tick line {
-  stroke: #ededf0;
+/* Huy's charts (huy-stories.js) draw at least 340 px wide: on the narrowest phones they scroll inside the panel,
+   never the page */
+:is(#season-chart, #young-chart) {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
+:is(#season-chart, #young-chart) svg {
+  overflow: hidden;
+}
+
+/* ---------- Axes and gridlines: recessive, so the data marks lead ---------- */
+.chart .axis text {
+  fill: var(--muted);
+}
+.chart .axis .domain {
+  stroke: var(--ink);
+}
+.chart .axis .tick line {
+  stroke: #e6e6e3;
+}
+.chart .grid line {
+  stroke: #e6e6e3;
+}
+.chart .grid path,
 .axis--no-domain .domain {
   display: none;
 }
@@ -24,119 +52,231 @@
   display: none;
 }
 .axis-title {
-  font-size: .78rem;
   fill: var(--muted);
 }
 
-/* Labels: a white halo keeps text readable where it crosses a line */
+/* ---------- Labels: a white halo keeps text readable where it crosses a line ---------- */
 .chart-label,
 .value-label,
 .chart-annotation,
 .ref-label,
 .break-label,
 .too-few {
-  font-size: 12px;
-  fill: #323b43;
-  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
   paint-order: stroke;
-  stroke: var(--surface);
-  stroke-width: 3px;
+  stroke: var(--paper);
+  stroke-width: 4px;
   stroke-linejoin: round;
 }
-/* Bar values: bold 13 px, as on the prototype's charts */
 .value-label {
-  font-size: 13px;
-  font-weight: 700;
+  font-weight: 650;
 }
 .chart-annotation {
-  font-size: 13px;
   font-weight: 700;
-  fill: var(--ink);
 }
 .ref-label,
 .break-label {
-  fill: #515c64;
+  fill: var(--muted);
 }
 .too-few {
   fill: var(--muted);
   font-style: italic;
 }
+
+/* ---------- Reference, break and guide lines ---------- */
 .ref-line {
-  stroke: #52616a;
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
 }
 .break-line {
   stroke: var(--grey);
-  stroke-width: 1;
+  stroke-width: 1.5;
   stroke-dasharray: 4 4;
 }
 .bracket {
   stroke: var(--muted);
-  stroke-width: 1;
+  stroke-width: 1.5;
   fill: none;
 }
 .connector {
-  stroke: var(--line);
+  stroke: #d6d6d2;
   stroke-width: 3;
 }
 .guide-line {
-  stroke: var(--muted);
+  stroke: var(--ink);
   stroke-width: 1;
   pointer-events: none;
 }
 
-/* Marks */
+/* ---------- Marks ---------- */
 .line {
   fill: none;
-  stroke-width: 2;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 .line--dashed {
-  stroke-dasharray: 6 4;
+  stroke-dasharray: 6 5;
 }
+/* Points: a 2 px surface ring keeps overlapping points apart */
 .point {
-  stroke: var(--surface);
-  stroke-width: 1.5;
+  stroke: var(--paper);
+  stroke-width: 2;
 }
 .hit {
   fill: transparent;
   cursor: default;
 }
 .is-dimmed {
-  opacity: .3;
-  transition: opacity .2s;
+  opacity: 0.25;
+  transition: opacity 0.2s;
 }
 
 /* A11Y: visible focus on SVG marks (the outline comes from base.css; the stroke helps where an outline is clipped) */
 .chart [tabindex]:focus {
   outline: none;
 }
+.chart [tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
 .chart .hit:focus-visible {
   stroke: var(--focus);
-  stroke-width: 2;
+  stroke-width: 2.5;
 }
 
-/* Message shown inside a chart when its data cannot be loaded (same look as the prototype's .error) */
-.chart-message {
-  background: #fff0ec;
-  color: #76290f;
-  padding: 12px;
-  border-radius: 8px;
+/* ---------- Chart B: slope chart ---------- */
+.slope-axis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.slope-line {
+  stroke: #a3a39e;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.slope {
+  transition: opacity 0.2s;
+}
+/* The reader's age group: its line in the full ink and its labels bold */
+.slope.is-yours .slope-line {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.slope.is-yours .slope-label {
+  font-weight: 700;
+}
+/* A wide invisible stroke along each line makes it easy to hover, tap and focus */
+.chart .slope-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 22;
+  pointer-events: stroke;
+}
+/* A11Y: the focused line shows a soft band along its whole length */
+.chart .slope-hit:focus-visible {
+  stroke: rgb(15 15 15 / 0.18);
+  stroke-width: 22;
 }
 
-/* The shared tooltip (#tooltip, class chart-tooltip in base.css): content */
+/* ---------- Chart D: lollipops (days per case) and dumbbells (shares) ---------- */
+.stem {
+  stroke: var(--orange);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.stem.is-connector {
+  stroke: #b9b9b4;
+  stroke-width: 5;
+}
+
+/* ---------- Chart E: the year × season heatmap ---------- */
+.cell-value {
+  font-weight: 600;
+  pointer-events: none;
+}
+.year-outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  pointer-events: none;
+}
+.chart .row-hit {
+  fill: transparent;
+}
+.chart .row-hit:hover {
+  fill: rgb(15 15 15 / 0.06);
+}
+.chart .row-hit:focus-visible {
+  fill: rgb(15 15 15 / 0.08);
+  stroke: var(--focus);
+  stroke-width: 2.5;
+}
+.series-end {
+  font-weight: 600;
+}
+
+/* ---------- Chart F: waffles ---------- */
+.waffle-value {
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 20px;
+  fill: var(--ink);
+}
+.waffle-label {
+  fill: var(--muted);
+}
+.waffle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* ---------- Home: bed days = cases × days per case ---------- */
+.ward .ward-label {
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 20px;
+  fill: var(--ink);
+}
+.ward .ward-row-label {
+  fill: var(--ink);
+  font-size: 14px;
+}
+
+/* ---------- Message shown inside a chart when its data cannot be loaded (styled in base.css with .error) ---------- */
+
+/* ---------- The shared tooltip (#tooltip, class chart-tooltip in base.css): content ---------- */
 #tooltip {
   pointer-events: none;
 }
 #tooltip strong {
   display: block;
   margin-bottom: 2px;
+  font-weight: 650;
 }
 #tooltip .tt-swatch {
   display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  margin-right: 6px;
-  box-shadow: 0 0 0 1px #ffffff66;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  outline: 1px solid rgb(255 255 255 / 0.6);
+}
+
+/* ---------- Reading settings ---------- */
+.high-contrast .chart .axis text,
+.high-contrast .ref-label,
+.high-contrast .break-label {
+  fill: var(--ink);
+}
+.high-contrast .chart .axis .tick line,
+.high-contrast .chart .grid line {
+  stroke: #b5b5b5;
+}
+.high-contrast .chart line[stroke-dasharray] {
+  stroke: var(--ink);
+}
+/* Comparison series as an outline in high contrast, so it never depends on the grey alone */
+.high-contrast .chart :is(.all_index, .summer) {
+  fill: var(--paper);
+  stroke: var(--grey);
+  stroke-width: 2px;
 }

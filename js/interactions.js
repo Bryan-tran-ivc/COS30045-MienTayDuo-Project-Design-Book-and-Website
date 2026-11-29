@@ -181,7 +181,7 @@ const initAccessibility = () => {
   });
   // Opens the first chart's data table on this page
   document.getElementById("access-table").addEventListener("click", () => {
-    const details = document.querySelector(".panel details");
+    const details = document.querySelector(".panel details, .solutions-list details");
     if (!details) return;
     details.open = true;
     close();
@@ -336,7 +336,16 @@ const renderAgeStatus = (message = null) => {
 };
 
 // Home: the picker's live message names the chosen group and the story about it
+// Home: marks the row of the story about the reader's age group in the list of four stories
+const markYourStory = () => {
+  const story = siteState.ageGroup ? STORIES[STORY_FOR_AGE[siteState.ageGroup]] : null;
+  d3.selectAll(".story-row").classed("is-yours", function () {
+    return Boolean(story) && this.getAttribute("href").split("?")[0] === story.page;
+  });
+};
+
 const renderAgeMessage = () => {
+  markYourStory();
   const message = d3.select("#age-message");
   if (message.empty()) return;
   message.selectAll("*").remove();
@@ -393,6 +402,8 @@ const initAgeGroup = () => {
 // The charts on this page follow a change of age group (chart F listens in its own file, task 2.9)
 document.addEventListener("agechange", (event) => {
   const ageGroup = event.detail.ageGroup;
+  // Pages whose charts are Huy's (huy-stories.js) do not load load-data.js, so there is no drawnCharts there
+  if (typeof drawnCharts === "undefined") return;
   // A chart not yet scrolled into view stays at its baseline, so its grow-in reveal still plays later
   if (drawnCharts.has("b")) highlightAgeB();
   if (drawnCharts.has("c")) updateChartC(false, !revealed.c);
@@ -402,6 +413,73 @@ document.addEventListener("agechange", (event) => {
     updateChartD(false, !revealed.d);
   }
 });
+
+// ---------- Page motion (base.css §17): section entrances ----------
+// Blocks marked data-reveal get .is-in the first time they come into view, and their parts rise in turn. Without
+// IntersectionObserver, or with reduced motion, everything is shown at once. Content is never hidden unless this runs
+// (base.css only hides it under html.js).
+// A11Y: reduced motion (system setting or the site's Reduce motion) shows every block at once, without movement
+const initReveal = () => {
+  const blocks = [...document.querySelectorAll("[data-reveal]")];
+  const showAll = () => blocks.forEach((block) => block.classList.add("is-in"));
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+    showAll();
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+  );
+  blocks.forEach((block) => observer.observe(block));
+  // Turning on "Reduce motion" later shows whatever has not come in yet
+  window.addEventListener("mtd-reduced-motion", showAll);
+};
+
+// ---------- Count-up on the large figures (base.css §17) ----------
+// When the number in a large figure arrives (filled by fillStats, or by huy-stories.js on Huy's pages), it counts up
+// from zero. The number itself is never changed: an aria-hidden copy counts while the real number is visually hidden,
+// then the copy is removed. Figures to count are marked data-count-up in the HTML.
+// A11Y: screen readers (and the tests) always read the final number; nothing counts with reduced motion
+const countUp = (element) => {
+  const match = element.textContent.trim().match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
+  if (!match || prefersReducedMotion()) return;
+  const [, prefix, digits, suffix] = match;
+  const target = Number(digits.replace(/,/g, ""));
+  const decimals = (digits.split(".")[1] || "").length;
+  const format = d3.format(`${digits.includes(",") ? "," : ""}.${decimals}f`);
+  const copy = document.createElement("span");
+  copy.className = "count-up";
+  copy.setAttribute("aria-hidden", "true");
+  element.before(copy);
+  element.classList.add("is-counting");
+  const timer = d3.timer((elapsed) => {
+    const t = Math.min(1, elapsed / COUNT_UP_MS);
+    copy.textContent = `${prefix}${format(target * d3.easeCubicOut(t))}${suffix}`;
+    if (t < 1) return;
+    timer.stop();
+    copy.remove();
+    element.classList.remove("is-counting");
+  });
+};
+
+const initCountUp = () => {
+  document.querySelectorAll("[data-count-up] [data-stat]").forEach((element) => {
+    const filled = () => !["", "…"].includes(element.textContent.trim());
+    if (filled()) return;
+    const observer = new MutationObserver(() => {
+      if (!filled()) return;
+      observer.disconnect();
+      countUp(element);
+    });
+    observer.observe(element, { childList: true, characterData: true, subtree: true });
+  });
+};
 
 // Called once by load-data.js after the charts on this page are drawn
 const initInteractions = () => {
@@ -414,3 +492,5 @@ const initInteractions = () => {
 initTooltipHandling(initNavigation());
 initAccessibility();
 initAgeGroup();
+initReveal();
+initCountUp();

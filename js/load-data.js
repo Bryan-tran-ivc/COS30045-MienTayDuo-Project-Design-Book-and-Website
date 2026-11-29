@@ -15,6 +15,8 @@ const CHARTS = {
   d: { containerId: "chart-d", files: ["vehicle", "vehicleByAge"], draw: () => drawChartD() },
   e: { containerId: "chart-e", files: ["seasonAverage", "seasonByYear"], draw: () => drawChartE() },
   f: { containerId: "chart-f", files: ["age"], draw: () => drawChartF() },
+  // Home: the two colour fields and "bed days = cases × days per case" (chart-home-beds.js)
+  home: { containerId: "ward", files: ["shares", "totals"], draw: () => drawHomeBeds() },
 };
 
 // Which data files each number in the text (data-stat key) is computed from (SPEC §6, per-page loading)
@@ -24,6 +26,8 @@ const STAT_FILES = {
   ped_adm_share_2021: ["shares"],
   ped_bed_share_2021: ["shares"],
   ped_bdpc_2021: ["shares"],
+  ped_adm_2021: ["shares"],
+  ped_bed_days_2021: ["shares"],
   gap_min: ["shares"],
   gap_max: ["shares"],
   all_bdpc_2021: ["totals"],
@@ -113,6 +117,8 @@ const computeDerivedValues = () => {
       stats.ped_adm_share_2021 = formatters.pct1(latest.admission_share_pct);
       stats.ped_bed_share_2021 = formatters.pct1(latest.bed_day_share_pct);
       stats.ped_bdpc_2021 = formatters.dec1(latest.bed_days_per_case);
+      stats.ped_adm_2021 = formatters.count(latest.Hospitalisations);
+      stats.ped_bed_days_2021 = formatters.count(latest["Bed days"]);
     }
     const ratios = chartData.shares
       .filter((row) => row.admission_share_pct && row.bed_day_share_pct)

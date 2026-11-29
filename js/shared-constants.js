@@ -6,21 +6,24 @@
  */
 
 // ---------- Colour rule (SPEC §4.0): blue = admissions, orange = bed days, grey = comparison ----------
-// Same values as the CSS tokens in base.css (the team's shared palette)
+// Same values as the CSS tokens in base.css (SPEC §5 v3.0). Checked for colour-blind readers: blue and
+// orange stay apart for colour-blind readers (ΔE 21 under protanopia, 30 in normal vision); the grey is a neutral
+// on purpose (it marks context, not a third category) and is lighter than the blue, so the two never read alike.
 const COLORS = {
-  admissions: "#2167ab",
-  bedDays: "#b65737",
-  comparison: "#6e797d",
-  ink: "#172532",
-  ink2: "#526171",
-  grid: "#e6ebef",
+  admissions: "#1f5aa6",
+  bedDays: "#bd5126",
+  comparison: "#858c90",
+  ink: "#0f0f0f",
+  ink2: "#555555",
+  grid: "#e6e6e3",
   card: "#ffffff",
-  highlight: "#e3edf6", // band behind the reader's age group (SPEC §5); always paired with a bold axis label
+  highlight: "#e4ecf6", // band behind the reader's age group (SPEC §5); always paired with a bold axis label
 };
 
 // ---------- Layout ----------
 const BREAKPOINT_MOBILE = 768; // px; below this, charts use the mobile height and margins
 const RESIZE_DEBOUNCE_MS = 200;
+const COUNT_UP_MS = 900; // large figures count up from zero when their number arrives (interactions.js)
 const TRANSITION_MS = 600; // SPEC §4.0; set to 0 when the user prefers reduced motion (see helpers.js)
 
 // Height of the plot area container and margins around the inner chart, per chart, desktop and mobile
@@ -33,10 +36,10 @@ const CHART_LAYOUT = {
     },
   },
   b: {
-    height: { desktop: 360, mobile: 300 },
+    height: { desktop: 440, mobile: 440 },
     margin: {
-      desktop: { top: 20, right: 12, bottom: 40, left: 48 },
-      mobile: { top: 16, right: 8, bottom: 52, left: 40 },
+      desktop: { top: 8, right: 12, bottom: 16, left: 8 },
+      mobile: { top: 8, right: 4, bottom: 16, left: 4 },
     },
   },
   c: {
@@ -69,13 +72,40 @@ const CHART_LAYOUT = {
   },
 };
 
+// Chart B slope chart (v3.3): the slope part keeps a readable width on wide screens; labels sit outside its two ends
+// and are spread at least labelGap px apart; headerHeight leaves room for the two column heads
+const SLOPE_B = {
+  desktop: { maxWidth: 640, labelWidth: 124, labelGap: 18, headerHeight: 44, noteMinWidth: 240 },
+  mobile: { maxWidth: Infinity, labelWidth: 88, labelGap: 17, headerHeight: 44, noteMinWidth: Infinity },
+};
+
 // Mark sizes (SPEC §4.0)
 const POINT_RADIUS = 4; // 8 px diameter
-const BAR_CORNER = 2;
+const BAR_CORNER = 4; // rounded data end, square at the baseline
 const MIN_BAR_WIDTH = 8;
 const DIMMED_OPACITY = 0.3; // series or groups that are not highlighted (SPEC §4.A, §4.B)
 // Reference label placed in the strip above the plot on phones (chart C): line sample, then the label (px)
 const REF_LABEL_TOP = { sampleY: -12, sampleLength: 16, labelX: 22 };
+
+// Home page figure "bed days = cases × days per case" (chart-home-beds.js): one square = 20 admissions in the first
+// panel, one day in the second, one bed in the third. Sizes in px.
+const HOME_BEDS = {
+  casesPerSquare: 20,
+  height: { desktop: 300, mobile: 250 },
+  panelGap: 40,
+  labelHeight: 34, // room for the panel name above each panel
+  caseColumns: 13,
+  caseFill: 0.62, // share of each grid cell a case square fills; the rest is the loose scatter
+  scatterSeed: 7, // fixed seed, so the scatter is the same on every visit
+  dayGap: 3,
+  bedColumns: 10,
+  bedGap: 5,
+  bedAspect: 1.45, // a bed is taller than it is wide
+  stagger: 4, // ms between squares in the entrance
+  heroDelay: 500, // ms before the opening beds start to fill (after the title has risen)
+  heroStagger: 22, // ms between beds
+  heroFade: 260, // ms each bed takes to appear
+};
 
 // ---------- Data rules ----------
 const MIN_CELL = 20; // SPEC §2.3: no mark for fewer than 20 admissions
@@ -253,4 +283,4 @@ const stats = {};
 const chartScales = { a: {}, b: {}, c: {}, d: {}, e: {}, f: {} };
 
 // Whether each chart has been revealed (bars grown in) – set when it first scrolls into view
-const revealed = { a: false, b: false, c: false, d: false, e: false, f: false };
+const revealed = { a: false, b: false, c: false, d: false, e: false, f: false, home: false, hero: false };
