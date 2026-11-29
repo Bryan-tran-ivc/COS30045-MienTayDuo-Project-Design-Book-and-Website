@@ -2,10 +2,10 @@
  * Purpose: The data figures on the Home page, all drawn from the 2021 row of pedestrian_share_by_year.csv and the
  *          all-road-injury totals: (1) the opening picture, one square per hospital bed filled every day; (2) the
  *          widths of the blue and orange fields follow the pedestrian shares of admissions and bed days, shown after
- *          the reader's guess; (3) "bed days = cases × days per case" drawn as three panels of squares: the cases
- *          (one square = 20 admissions), the days per case (one square = one day, pedestrians against all road
- *          injuries) and the beds filled every day (one square = one bed). Sizes are in HOME_BEDS
- *          (shared-constants.js).
+ *          the reader's guess; (3) "where do the beds come from?" drawn as three panels of squares, each named by a
+ *          plain question rather than an arithmetic sign: how many people (one square = 20 admissions), how long
+ *          each stays (one square = one day, pedestrians against all road injuries) and the beds filled every day
+ *          (one square = one bed). Sizes are in HOME_BEDS (shared-constants.js).
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
 
@@ -129,7 +129,7 @@ const drawHomeBeds = () => {
   drawHeroBeds(Math.round(derived.bedsPerDay));
   sizeInkBands(latest);
 
-  // Bed days = cases × days per case
+  // Where the beds come from: how many people, how long each stays, the beds that fills every day
   const container = d3.select("#ward");
   const width = Math.max(280, Math.floor(container.node().getBoundingClientRect().width));
   const stacked = width < BREAKPOINT_MOBILE;
@@ -150,14 +150,14 @@ const drawHomeBeds = () => {
     .attr("viewBox", `0 0 ${width} ${height}`)
     .attr("role", "img")
     .attr("aria-labelledby", "ward-svg-title ward-svg-desc");
-  svg.append("title").attr("id", "ward-svg-title").text("Bed days = cases × days per case, pedestrians, 2021");
+  svg.append("title").attr("id", "ward-svg-title").text(`Where the ${bedCount} beds come from, pedestrians, ${LATEST_YEAR}`);
   svg
     .append("desc")
     .attr("id", "ward-svg-desc")
     .text(
-      `${formatters.count(latest.Hospitalisations)} pedestrian admissions (one square for every ${HOME_BEDS.casesPerSquare}), ` +
-        `${formatters.dec1(latest.bed_days_per_case)} days in hospital each against ${formatters.dec1(derived.allBedDaysPerCase)} ` +
-        `for all road injuries, so ${bedCount} hospital beds were filled on an average day.`,
+      `${formatters.count(latest.Hospitalisations)} pedestrians were admitted (one square for every ${HOME_BEDS.casesPerSquare}). ` +
+        `Each stayed ${formatters.dec1(latest.bed_days_per_case)} days in hospital on average, against ${formatters.dec1(derived.allBedDaysPerCase)} ` +
+        `for all road injuries. Together they kept ${bedCount} hospital beds full on an average day.`,
     );
 
   const panel = (index) =>
@@ -172,9 +172,9 @@ const drawHomeBeds = () => {
       );
   const label = (g, text) => g.append("text").attr("class", "ward-label").attr("x", 0).attr("y", 18).text(text);
 
-  // Panel 1: the cases
+  // Panel 1: how many people (the numbers themselves are in the three steps under the figure)
   const cases = panel(0);
-  label(cases, `${formatters.count(latest.Hospitalisations)} cases`);
+  label(cases, "1 · How many people");
   cases
     .append("g")
     .attr("transform", `translate(0, ${HOME_BEDS.labelHeight})`)
@@ -188,9 +188,9 @@ const drawHomeBeds = () => {
     .attr("height", (d) => d.size)
     .attr("fill", COLORS.admissions);
 
-  // Panel 2: the days per case, pedestrians against all road injuries
+  // Panel 2: how long each stays, pedestrians against all road injuries
   const days = panel(1);
-  label(days, "× days per case");
+  label(days, "2 · How long each stays");
   const rows = dayRows(latest.bed_days_per_case, derived.allBedDaysPerCase, panelWidth, panelHeight);
   const daysBody = days.append("g").attr("transform", `translate(0, ${HOME_BEDS.labelHeight})`);
   daysBody
@@ -214,9 +214,9 @@ const drawHomeBeds = () => {
     .attr("y", rows.labelY.all)
     .text(`All road injuries: ${formatters.dec1(derived.allBedDaysPerCase)} days`);
 
-  // Panel 3: the beds filled every day
+  // Panel 3: the beds that fills, every day
   const beds = panel(2);
-  label(beds, `= ${bedCount} beds, every day`);
+  label(beds, "3 · Beds filled every day");
   beds
     .append("g")
     .attr("transform", `translate(0, ${HOME_BEDS.labelHeight})`)

@@ -87,7 +87,7 @@ const DIMMED_OPACITY = 0.3; // series or groups that are not highlighted (SPEC Â
 // Reference label placed in the strip above the plot on phones (chart C): line sample, then the label (px)
 const REF_LABEL_TOP = { sampleY: -12, sampleLength: 16, labelX: 22 };
 
-// Home page figure "bed days = cases Ã— days per case" (chart-home-beds.js): one square = 20 admissions in the first
+// Home page figure "where do the beds come from?" (chart-home-beds.js): one square = 20 admissions in the first
 // panel, one day in the second, one bed in the third. Sizes in px.
 const HOME_BEDS = {
   casesPerSquare: 20,

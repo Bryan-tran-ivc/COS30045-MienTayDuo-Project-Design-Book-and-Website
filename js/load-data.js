@@ -15,7 +15,7 @@ const CHARTS = {
   d: { containerId: "chart-d", files: ["vehicle", "vehicleByAge"], draw: () => drawChartD() },
   e: { containerId: "chart-e", files: ["seasonAverage", "seasonByYear"], draw: () => drawChartE() },
   f: { containerId: "chart-f", files: ["age"], draw: () => drawChartF() },
-  // Home: the two colour fields and "bed days = cases × days per case" (chart-home-beds.js)
+  // Home: the two colour fields and "where do the beds come from?" (chart-home-beds.js)
   home: { containerId: "ward", files: ["shares", "totals"], draw: () => drawHomeBeds() },
 };
 
@@ -31,6 +31,7 @@ const STAT_FILES = {
   gap_min: ["shares"],
   gap_max: ["shares"],
   all_bdpc_2021: ["totals"],
+  stay_ratio_2021: ["shares", "totals"],
   under40_case_share: ["age"],
   under40_bed_share: ["age"],
   over65_case_share: ["age"],
@@ -116,6 +117,7 @@ const computeDerivedValues = () => {
       stats.beds_freed = formatters.dec0(derived.bedsPerDay * TARGET_CUT);
       stats.ped_adm_share_2021 = formatters.pct1(latest.admission_share_pct);
       stats.ped_bed_share_2021 = formatters.pct1(latest.bed_day_share_pct);
+      derived.pedBedDaysPerCase = latest.bed_days_per_case;
       stats.ped_bdpc_2021 = formatters.dec1(latest.bed_days_per_case);
       stats.ped_adm_2021 = formatters.count(latest.Hospitalisations);
       stats.ped_bed_days_2021 = formatters.count(latest["Bed days"]);
@@ -132,6 +134,8 @@ const computeDerivedValues = () => {
     if (latestTotal) {
       derived.allBedDaysPerCase = latestTotal["Sum(Bed days)"] / latestTotal["Sum(Hospitalisations)"];
       stats.all_bdpc_2021 = formatters.dec1(derived.allBedDaysPerCase);
+      // Home: how many times longer a pedestrian stays than the average road-injury patient (2021)
+      if (derived.pedBedDaysPerCase) stats.stay_ratio_2021 = formatters.ratio1(derived.pedBedDaysPerCase / derived.allBedDaysPerCase);
     }
   }
 

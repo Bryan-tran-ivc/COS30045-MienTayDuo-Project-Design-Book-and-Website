@@ -13,8 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0f0f'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%231f5aa6'/%3E%3Crect x='8' y='5' width='5' height='8' fill='%23bd5126'/%3E%3C/svg%3E" />
     <link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="css/base.css?v=3.3" />
-    <link rel="stylesheet" href="css/visualisation.css?v=3.3" />
+    <link rel="stylesheet" href="css/base.css?v=3.4" />
+    <link rel="stylesheet" href="css/visualisation.css?v=3.4" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -54,7 +54,7 @@
         <div class="access-widget">
           <button type="button" id="access-trigger" class="access-trigger" aria-controls="access-panel" aria-expanded="false" aria-describedby="access-help">
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="8.5" r="3.6" fill="currentColor" /><path d="M8 17.5c10.5 3.4 21.5 3.4 32 0M24 19v9m0 0-7 12m7-12 7 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" /></svg>
-            Reading settings
+            <span class="access-label">Reading settings</span>
           </button>
           <span id="access-help" class="sr-only">Opens settings for larger text, higher contrast and reduced motion. Press Escape to close.</span>
           <section id="access-panel" class="access-panel" aria-labelledby="access-heading" hidden>
@@ -162,14 +162,13 @@
     <!-- ===== SHARED FOOTER (master copy: _template.html) ===== -->
     <footer class="site-footer">
       <div class="container">
-        <p class="footer-name" aria-hidden="true"><span>Few cases,</span> <span>long stays</span></p>
-        <div class="sheet footer-row">
-          <ul class="footer-team side">
-            <li>Tran Quang Huy</li>
-            <li>Chung Hien Thong</li>
-            <li>Team MienTayDuo · COS30045 Data Visualisation · Swinburne University of Technology, Vietnam · 2026</li>
-          </ul>
-          <nav class="footer-links main" aria-label="Footer">
+        <div class="footer-row">
+          <div class="footer-about">
+            <p class="footer-brand">Few cases, long stays</p>
+            <p>Pedestrian road injuries and hospital bed days in Australia, from BITRE road injury data, 2011–2021.</p>
+            <p>COS30045 Data Visualisation, Swinburne University of Technology, Vietnam</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
             <div>
               <h2>The story</h2>
               <ul>
@@ -198,8 +197,8 @@
           </nav>
         </div>
         <div class="footer-legal">
-          <span>BITRE road injury data · 2011–2021 · Team MienTayDuo: Tran Quang Huy and Chung Hien Thong</span>
-          <a href="#main">Back to top</a>
+          <p>Team MienTayDuo: Tran Quang Huy and Chung Hien Thong · 2026</p>
+          <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>
@@ -209,11 +208,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="lib/d3.v7.min.js"></script>
-    <script src="js/shared-constants.js?v=3.3"></script>
-    <script src="js/helpers.js?v=3.3"></script>
-    <script src="js/predict.js?v=3.3"></script>
-    <script src="js/chart-d-vehicle.js?v=3.3"></script>
-    <script src="js/interactions.js?v=3.3"></script>
-    <script src="js/load-data.js?v=3.3"></script>
+    <script src="js/shared-constants.js?v=3.4"></script>
+    <script src="js/helpers.js?v=3.4"></script>
+    <script src="js/predict.js?v=3.4"></script>
+    <script src="js/chart-d-vehicle.js?v=3.4"></script>
+    <script src="js/interactions.js?v=3.4"></script>
+    <script src="js/load-data.js?v=3.4"></script>
   </body>
 </html>
