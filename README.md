@@ -15,7 +15,7 @@ A one-page scrolling data story built with HTML, CSS and D3 v7. It opens with th
 | B: more cases | 3. Winter | E – seasonal index / year-by-year dumbbell, toggle | RQ6 |
 | B: more cases | 4. Children and young people | F – pedestrian share by age | RQ7 |
 
-The full specification is in [`SPEC.md`](SPEC.md).
+The full specification is in [`docs/SPEC.md`](docs/SPEC.md).
 
 ## Run it
 
@@ -30,7 +30,7 @@ python -m http.server 8000
 
 ## Deploy to Mercury
 
-Upload the whole folder (keep the structure; `tests/` is not needed) to the unit's Mercury space, as in the labs:
+Upload the eight pages with `assets/` and `data/` (keep the structure; `tests/`, `docs/` and `prototypes/` are not needed) to the unit's Mercury space, as in the labs:
 
 ```
 http://mercury.swin.edu.au/cos30045/s106212681/<folder>/index.html
@@ -41,22 +41,34 @@ Check after uploading: all six charts draw, and the browser console shows no err
 ## Files
 
 ```
-index.html                  page structure and all story text (numbers come from data-stat spans)
-css/base.css                design tokens, layout, typography, controls, responsive rules
-css/visualisation.css       chart styles: axes, marks, labels, tooltip, legends, data tables
-js/shared-constants.js      colours, chart sizes, data file contract, labels, formatters, shared state
-js/helpers.js               shared chart helpers: sizing, SVG setup, tooltip, focusable marks, tables, reveal
-js/chart-a-big-picture.js   chart A
-js/chart-b-bridge.js        chart B
-js/chart-c-age-rates.js     chart C
-js/chart-d-vehicle.js       chart D
-js/chart-e-season.js        chart E
-js/chart-f-young.js         chart F
-js/interactions.js          controls, mobile menu, scroll-spy, Escape, resize
-js/load-data.js             loads and checks the CSVs, computes derived values, draws the charts
-lib/d3.v7.min.js            D3 v7.9.2 (ISC licence, see lib/D3-LICENSE.txt), kept locally so the page works offline
-data/                       the seven CSV files (see below)
-tests/                      automated checks (Playwright + axe-core)
+index.html, big-picture.html, story-older.html, story-vehicles.html,
+story-winter.html, story-young.html, what-can-be-done.html, about.html
+                                  the eight pages (numbers come from data-stat spans)
+
+assets/
+  css/base.css                    design tokens, layout, typography, controls, responsive rules
+  css/visualisation.css           chart styles: axes, marks, labels, tooltip, legends, data tables
+  js/shared-constants.js          colours, chart sizes, data file contract, labels, formatters, shared state
+  js/helpers.js                   shared chart helpers: sizing, SVG setup, tooltip, focusable marks, tables, reveal
+  js/predict.js                   "make a guess first" questions
+  js/interactions.js              controls, mobile menu, scroll-spy, Escape, resize
+  js/load-data.js                 loads and checks the CSVs, computes derived values, draws the charts
+  js/charts/chart-a-big-picture.js  chart A
+  js/charts/chart-b-bridge.js       chart B
+  js/charts/chart-c-age-rates.js    chart C
+  js/charts/chart-d-vehicle.js      chart D
+  js/charts/chart-e-season.js       chart E
+  js/charts/chart-f-young.js        chart F
+  js/charts/chart-home-beds.js      Home: the 62 beds and the two colour fields
+  js/charts/huy-stories.js          charts E and F and the beds-freed calculator on Huy's pages
+  fonts/                          Young Serif and Source Serif 4 (SIL Open Font License, see fonts/OFL-*.txt)
+  lib/d3.v7.min.js                D3 v7.9.2 (ISC licence, see lib/D3-LICENSE.txt), kept locally so the page works offline
+
+data/                             the seven CSV files (see below)
+docs/SPEC.md                      the specification
+docs/page-template.html           master copy of the shared header, nav and footer; copy it to the site root to start a page
+prototypes/huy-preview/           Huy's self-contained page prototype
+tests/                            automated checks (Playwright + axe-core)
 ```
 
 Scripts are classic `<script>` tags in a fixed order (constants → helpers → charts → interactions → loader), following the unit's lab structure.

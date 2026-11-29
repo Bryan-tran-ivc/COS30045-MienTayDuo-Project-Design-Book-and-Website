@@ -1,7 +1,7 @@
 # SPEC — "Few cases, long stays" website
 
 COS30045 Data Visualisation · Team MienTayDuo · Tran Quang Huy (106212636), Chung Hien Thong (106212681)
-Version 3.4 (Week 13, 29 November 2026): a quieter footer (the site name at text size, no display type, the team named once) and closing blocks without a full-width band; Home's two colour fields keep to the content width, directly under the guess card; Home's formula section and the big picture's closing block are told in plain words, with no arithmetic signs (new stat `stay_ratio_2021`); the reading-settings button is a round black button with the white accessibility figure (§3.0.1, §3.0.2, §3.1, §3.2, §5). Version 3.3 (Week 13, 29 November 2026): more chart forms: chart B becomes a slope chart, chart D a lollipop chart that turns into a dumbbell chart, chart E a seasonal cycle chart and a year × season heatmap, chart F waffles (share view; the rate view keeps its bars). Charts A and C keep their forms. Version 3.2 (Week 13, 29 November 2026): neutral colours everywhere (white header and openings, a light warm-grey footer; colour only for data), and one navigation (the header) without the story-steps bar. Version 3.1 (Week 13, 29 November 2026): no photographs (every picture is drawn from the data), one 12-column grid with a shared left edge, the page's key figure as a tile in the opening, a "make a guess first" question before each story's chart (`js/predict.js`), and the calculator drawn as a ward of beds. Version 3.0 (Week 13, 29 November 2026): a new design system for the whole site, "the printed report" (§5): black, white and the two data inks, Young Serif and Source Serif 4, a column line at 42%, page openings with a greyscale photograph, one large figure per page, and the Home page rebuilt around bed days = cases × days per case. Version 2.1 (Week 13, 26 November 2026): every page uses one design system, the team's shared stylesheet from Huy's page prototype (§5), including its header with the reading-settings button. Version 2.0 (Week 13, 26 November 2026): the single page becomes a site of eight pages. Version 1.0 (Week 12, 25 November 2026) was the single scrolling page, tagged `v0.1-single-page`. This file is the single source of truth for the website. Read it fully before writing code. When the spec and the code disagree, change the code, or change the spec first and say why.
+Version 3.4 (Week 13, 29 November 2026): a quieter footer (the site name at text size, no display type, the team named once) and closing blocks without a full-width band; Home's two colour fields keep to the content width, directly under the guess card; Home's formula section and the big picture's closing block are told in plain words, with no arithmetic signs (new stat `stay_ratio_2021`); the reading-settings button is a round black button with the white accessibility figure (§3.0.1, §3.0.2, §3.1, §3.2, §5). Version 3.3 (Week 13, 29 November 2026): more chart forms: chart B becomes a slope chart, chart D a lollipop chart that turns into a dumbbell chart, chart E a seasonal cycle chart and a year × season heatmap, chart F waffles (share view; the rate view keeps its bars). Charts A and C keep their forms. Version 3.2 (Week 13, 29 November 2026): neutral colours everywhere (white header and openings, a light warm-grey footer; colour only for data), and one navigation (the header) without the story-steps bar. Version 3.1 (Week 13, 29 November 2026): no photographs (every picture is drawn from the data), one 12-column grid with a shared left edge, the page's key figure as a tile in the opening, a "make a guess first" question before each story's chart (`assets/js/predict.js`), and the calculator drawn as a ward of beds. Version 3.0 (Week 13, 29 November 2026): a new design system for the whole site, "the printed report" (§5): black, white and the two data inks, Young Serif and Source Serif 4, a column line at 42%, page openings with a greyscale photograph, one large figure per page, and the Home page rebuilt around bed days = cases × days per case. Version 2.1 (Week 13, 26 November 2026): every page uses one design system, the team's shared stylesheet from Huy's page prototype (§5), including its header with the reading-settings button. Version 2.0 (Week 13, 26 November 2026): the single page becomes a site of eight pages. Version 1.0 (Week 12, 25 November 2026) was the single scrolling page, tagged `v0.1-single-page`. This file is the single source of truth for the website. Read it fully before writing code. When the spec and the code disagree, change the code, or change the spec first and say why.
 
 **Who writes which part of this spec (task 0.5):** Thông: §1, §3 (except §3.7.1 and §3.8.1), §4.A–D, §6, §7, §9. Huy: §4.E, §4.F, §3.7.1 (beds-freed calculator), §3.8.1 (glossary). Shared: §2, §4.0, §5, §8.
 
@@ -92,8 +92,8 @@ Every page: `<title>` is "{short page name} · Few cases, long stays" (Home: "Fe
 
 ### 3.0 Shared shell (every page)
 
-#### 3.0.1 Header and navigation (master copy in `_template.html`)
-There is no build step, so the header and footer are plain HTML **copied into each page**. `_template.html` holds the master copy: change it there, then paste the change into all eight pages in the same PR (Thông owns the shell). The header is the one from Huy's page prototype (v2.1), so every page looks the same.
+#### 3.0.1 Header and navigation (master copy in `docs/page-template.html`)
+There is no build step, so the header and footer are plain HTML **copied into each page**. `docs/page-template.html` holds the master copy: change it there, then paste the change into all eight pages in the same PR (Thông owns the shell). The header is the one from Huy's page prototype (v2.1), so every page looks the same.
 - One white bar with a hairline under it: the wordmark "Few cases, long stays" (a link to `index.html`), the nav, then the **reading-settings button** "Reading settings" (`#access-trigger`, v3.4: a round black 44 × 44 px button with the white accessibility figure; its accessible name is the text "Reading settings" in `.access-label`, which also shows as a small label under the button on hover and keyboard focus, hides while the panel is open, and Escape dismisses it). It opens a nonmodal panel with three checkboxes (larger text, higher contrast, reduce motion), "Show chart data table" and "Reset settings"; Escape closes it and returns focus to the button. The settings are kept in `localStorage` (`mtd-accessibility`) when storage is available. "Reduce motion" also sets every D3 transition to 0 ms (`prefersReducedMotion()` in helpers.js).
 - Nav `<nav class="site-nav" aria-label="Main">`, in this order: **Home** · **Big picture** · **Part A · Longer stays ▾** (Story 1 · Older people, Story 2 · Heavier vehicles) · **Part B · More cases ▾** (Story 3 · Winter, Story 4 · Children and young people) · **What can be done** · **About the data**. On narrow screens the row wraps (no menu button), as in the shared design.
 - The two parts are disclosure buttons (`<button aria-expanded aria-controls>`) that open a short list of their two stories under the button (on phones the list spans the header width so it stays on screen). It closes on Escape (focus returns to the button), on a click outside, or when focus leaves the group. Only one part list is open at a time.
@@ -106,7 +106,7 @@ There is no build step, so the header and footer are plain HTML **copied into ea
 - `<footer class="site-footer">` (light warm grey, `--tone`), a plain footer with every line at text size (no display type): in columns 1–4 the site name "Few cases, long stays" (header brand size), "Pedestrian road injuries and hospital bed days in Australia, from BITRE road injury data, 2011–2021." and "COS30045 Data Visualisation, Swinburne University of Technology, Vietnam"; in columns 6–12 three link lists (The story · Four stories · The data, with "Methods and sources" and "References" on About); a last row, set off by a 2 px `--tone-2` rule, "Team MienTayDuo: Tran Quang Huy and Chung Hien Thong · 2026" and "Back to top ↑".
 
 #### 3.0.3 Breadcrumb and story pager (Huy, task 1.5)
-Pages in the story order (big picture, the four stories, what can be done) carry two empty hooks that `js/site-components.js` fills: `<div class="breadcrumb" data-breadcrumb></div>` as the first child of `main`, and `<div class="story-pager" data-pager></div>` as the last. Breadcrumb e.g. "Part A · Longer stays"; pager "← Previous story · Story 2 of 4 · Next story →". Details are Huy's (task 1.5); a page without the script still reads correctly, because the hooks are empty.
+Pages in the story order (big picture, the four stories, what can be done) carry two empty hooks that `assets/js/site-components.js` fills: `<div class="breadcrumb" data-breadcrumb></div>` as the first child of `main`, and `<div class="story-pager" data-pager></div>` as the last. Breadcrumb e.g. "Part A · Longer stays"; pager "← Previous story · Story 2 of 4 · Next story →". Details are Huy's (task 1.5); a page without the script still reads correctly, because the hooks are empty.
 
 #### 3.0.4 The reader's age group (task 2.1)
 One site-wide setting: the reader's age group. It only **marks** a group in the charts; it never removes data.
@@ -264,20 +264,20 @@ Kicker "Part B · Story 4 · Children and young people". Age status line under t
 
 ---
 
-## 5. Visual design (`css/base.css`)
+## 5. Visual design (`assets/css/base.css`)
 
 v3.2, "the printed report": the site reads like a printed report in two inks on a neutral ground. White and a light warm grey carry the page (header, openings, cards, footer); the only colours are the two data inks (blue = admissions, orange = bed days), so colour always means data. There are no photographs: every picture on the site is drawn from the data (the 62 beds, the formula figure, the calculator's ward, the charts). House rules: no shadows on things at rest, no gradients, no thin divider rules outside tables, headlines of two lines or fewer.
 
 ```
 --paper: #ffffff;  --tone: #f0efec;  --tone-2: #e2e1dd;  --soot / --ink: #0f0f0f;  --muted: #555555 (7.5:1)
 --blue: #1f5aa6 (6.8:1);  --orange: #bd5126 (4.8:1, white text on it 4.8:1);  --grey: #858c90 (3.4:1)
---f-display: "Young Serif";  --f-text: "Source Serif 4"   (self-hosted woff2 in fonts/, SIL Open Font License)
+--f-display: "Young Serif";  --f-text: "Source Serif 4"   (self-hosted woff2 in assets/fonts/, SIL Open Font License)
 sizes: --step-small 16–17 px · --step-body 18–21 · --step-lead 21–30 · --step-head 32–64 · --step-display 45–100 · --step-xl 58–150
 grid: .container (max 1280 px, margins 20–52 px) and one 12-column grid (.grid12); every block starts on the same left edge
 ```
 - Header: one white bar with a hairline under it (§3.0.1); the nav moves to its own row below 1280 px. Footer: `--tone`, everything at text size: the name and what the site covers (columns 1–4), the links (6–12), then the team and "Back to top" (§3.0.2). The footer is the only block that runs edge to edge.
 - Opening (every page but Home, on the white ground): `h1` (lines wrapped in `.title-line` for the entrance), `.standfirst` (the finding), `.text-col`, the age status line in columns 1–7; the page's key figure in a `.figure-tile` (orange for bed-day pages, blue for case pages) in columns 9–12. The number counts up from zero once (`data-count-up`).
-- Make a guess first (`section.predict`, `js/predict.js`): a filled card, the question (`h2`) in columns 1–5 and the answer in 7–12. Choice questions show their options as buttons; slider questions take a percentage with Reveal and "Skip, show me". After the answer, every option shows its real value as a bar (data ink for the answer and the reader's pick, grey for the rest) and a status line says the answer and the pick. Only shown with scripts.
+- Make a guess first (`section.predict`, `assets/js/predict.js`): a filled card, the question (`h2`) in columns 1–5 and the answer in 7–12. Choice questions show their options as buttons; slider questions take a percentage with Reveal and "Skip, show me". After the answer, every option shows its real value as a bar (data ink for the answer and the reader's pick, grey for the rest) and a status line says the answer and the pick. Only shown with scripts.
 - Chart panel (`section.panel`), the same on every page: `.panel-head` (title `h2`, period line) → `.toolbar` (a filled bar: controls on the left, legend on the right) → `.annotation` (the reading box, set off by a 4 px ink bar) → the chart at full width → `.panel-foot` (caption, data links, data table). Data tables scroll inside a focusable region on phones.
 - Closing block (`aside.response`; Home's `section.close-band`): on the white ground inside the content width, with no background band. A 2 px ink rule across the 12 columns (the rule the solutions list uses) marks the start; then "What can be done" / "What the data can say" in columns 1–4 and the text in 5–11. About uses the same two columns for each section.
 - Motion: page titles rise line by line; blocks marked `data-reveal` rise in turn as they enter the view; large figures count up; the 62 beds fill one by one; the guess bars grow; the Home colour fields widen to their shares; controls respond on press. All of it stops under `prefers-reduced-motion` and the "Reduce motion" reading setting, and nothing is hidden unless scripts run (`html.js`). Count-ups never change the real number: an aria-hidden copy counts while the number itself is visually hidden.
@@ -293,45 +293,45 @@ Follow the structure used in the unit's lab exercises (`shared-constants.js`, `l
 ```
 index.html, big-picture.html, story-older.html, story-vehicles.html,
 story-winter.html, story-young.html, what-can-be-done.html, about.html     the eight pages (§3)
-_template.html                 master copy of the shared header, nav and footer (§3.0); not linked from the site
-README.md                      how to run, deploy, page and file list
-SPEC.md                        this spec
-.github/pull_request_template.md   checklist for every pull request
-css/base.css                   tokens, layout, typography, header/nav, page sections, cards, buttons, responsive rules
-css/visualisation.css          chart styles: axes, marks, legends, tooltip, data tables, focus styles
-data/*.csv                     KNIME outputs (see §2)
-lib/d3.v7.min.js               local copy of D3 v7 (works offline and on Mercury)
-js/shared-constants.js         colours, sizes, breakpoints, durations, MIN_CELL, fixed orders, display labels,
-                               series-break notes, formatters, chartState (control values), siteState (age group),
-                               AGE_STORAGE_KEY, STORY_FOR_AGE, PAGES
-js/helpers.js                  shared chart helpers: getChartSize, prefersReducedMotion, duration(), tooltip
-                               show/hide/position, makeInteractive, buildDataTable, revealOnce, showChartMessage,
-                               fillStats (data-stat spans)
-js/site-components.js          (Huy) breadcrumb, story pager, glossary popovers
-js/predict.js                  (v3.1) "make a guess first": loads the one CSV a question needs, builds the choice
-                               buttons or the slider, shows the real values beside the guess, fires "predictreveal"
-js/chart-home-beds.js          (v3.1) Home: the 62 beds, the two colour fields (after the guess), and the figure
-                               bed days = cases × days per case
-js/huy-stories.js              (Huy) charts E and F and the beds-freed calculator on Huy's pages
-js/chart-a-big-picture.js      drawChartA() / updateChartA()
-js/chart-b-bridge.js           drawChartB() / highlightAgeB()
-js/chart-c-age-rates.js        drawChartC() / updateChartC()
-js/chart-d-vehicle.js          drawChartD() / updateChartD()
-js/chart-e-season.js           drawChartE() / updateChartE()
-js/chart-f-young.js            drawChartF()
-js/interactions.js             initInteractions(): chart controls, nav part lists, reading settings, age picker and status,
-                               Escape, resize handler (redraws the charts on this page). Huy adds the chart E/F and
-                               calculator controls in a separate block commented "Huy".
-js/load-data.js                loads and validates only the CSVs this page needs, computes §2.2 values, fills
-                               data-stat spans, draws the charts on this page, calls initInteractions(); runs last
+docs/page-template.html                 master copy of the shared header, nav and footer (§3.0); not linked from the site
+README.md                               how to run, deploy, page and file list
+docs/SPEC.md                            this spec
+.github/pull_request_template.md        checklist for every pull request
+assets/css/base.css                     tokens, layout, typography, header/nav, page sections, cards, buttons, responsive rules
+assets/css/visualisation.css            chart styles: axes, marks, legends, tooltip, data tables, focus styles
+data/*.csv                              KNIME outputs (see §2)
+assets/lib/d3.v7.min.js                 local copy of D3 v7 (works offline and on Mercury)
+assets/js/shared-constants.js           colours, sizes, breakpoints, durations, MIN_CELL, fixed orders, display labels,
+                                        series-break notes, formatters, chartState (control values), siteState (age group),
+                                        AGE_STORAGE_KEY, STORY_FOR_AGE, PAGES
+assets/js/helpers.js                    shared chart helpers: getChartSize, prefersReducedMotion, duration(), tooltip
+                                        show/hide/position, makeInteractive, buildDataTable, revealOnce, showChartMessage,
+                                        fillStats (data-stat spans)
+assets/js/site-components.js            (Huy) breadcrumb, story pager, glossary popovers
+assets/js/predict.js                    (v3.1) "make a guess first": loads the one CSV a question needs, builds the choice
+                                        buttons or the slider, shows the real values beside the guess, fires "predictreveal"
+assets/js/charts/chart-home-beds.js     (v3.1) Home: the 62 beds, the two colour fields (after the guess), and the figure
+                                        bed days = cases × days per case
+assets/js/charts/huy-stories.js         (Huy) charts E and F and the beds-freed calculator on Huy's pages
+assets/js/charts/chart-a-big-picture.js drawChartA() / updateChartA()
+assets/js/charts/chart-b-bridge.js      drawChartB() / highlightAgeB()
+assets/js/charts/chart-c-age-rates.js   drawChartC() / updateChartC()
+assets/js/charts/chart-d-vehicle.js     drawChartD() / updateChartD()
+assets/js/charts/chart-e-season.js      drawChartE() / updateChartE()
+assets/js/charts/chart-f-young.js       drawChartF()
+assets/js/interactions.js               initInteractions(): chart controls, nav part lists, reading settings, age picker and status,
+                                        Escape, resize handler (redraws the charts on this page). Huy adds the chart E/F and
+                                        calculator controls in a separate block commented "Huy".
+assets/js/load-data.js                  loads and validates only the CSVs this page needs, computes §2.2 values, fills
+                                        data-stat spans, draws the charts on this page, calls initInteractions(); runs last
 ```
 
 **Scripts on each page.** Every page loads the same shared scripts, plus only its own chart files, in this order:
 
 ```
-lib/d3.v7.min.js → js/shared-constants.js → js/helpers.js → js/site-components.js (once it exists)
-  → js/predict.js (pages with a guess) → this page's chart files → js/interactions.js → js/load-data.js
-  (Huy's pages: … → js/interactions.js → js/huy-stories.js, without load-data.js)
+assets/lib/d3.v7.min.js → assets/js/shared-constants.js → assets/js/helpers.js → assets/js/site-components.js (once it exists)
+  → assets/js/predict.js (pages with a guess) → this page's chart files → assets/js/interactions.js → assets/js/load-data.js
+  (Huy's pages: … → assets/js/interactions.js → assets/js/charts/huy-stories.js, without load-data.js)
 ```
 
 | Page | Chart files | CSVs loaded (by `load-data.js`) |
@@ -358,7 +358,7 @@ Conventions:
 - No magic numbers in chart files: colours, margins, orders, durations and labels come from `shared-constants.js`.
 - **Header comment in every JS and CSS file:**
   ```
-  /* File: js/chart-d-vehicle.js
+  /* File: assets/js/charts/chart-d-vehicle.js
    * Purpose: Chart D (Story 2) – bed days per pedestrian admission by the vehicle that hit them.
    * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
    */
@@ -419,6 +419,6 @@ Kim, Y.-S., Reinecke, K., & Hullman, J. (2017). Explaining the gap: Visualizing 
 
 ## 9. Deployment and releases
 - **Git flow:** personal branches → pull request into `dev` (reviewed by the other person, merged with a merge commit, never squashed) → release pull request `dev` → `main`. Nobody commits to `dev` or `main` directly or force-pushes. Release tags: `v0.1-single-page` (baseline), `v0.9-multipage` (before 22:00 Sun 29 Nov, demo at Stand-up 3), `v1.0` (before 20:00 Thu 3 Dec); after that only blocker fixes (`v1.0.1`).
-- **Mercury:** deploy only what is on `main` at a release tag. Upload the site files (the eight pages, `css/`, `js/`, `data/`, `lib/`; not `tests/`, `.github/` or `_template.html`) to the Mercury folder agreed at the team meeting (task 0.4), e.g. `http://mercury.swin.edu.au/cos30045/s<student id>/<project folder>/index.html`. Then open all eight pages on the live URL at 375, 768 and 1280 px and check the console. Links between pages are relative, so the folder name does not matter.
+- **Mercury:** deploy only what is on `main` at a release tag. Upload the site files (the eight pages, `assets/` and `data/`; not `tests/`, `.github/`, `docs/` or `prototypes/`) to the Mercury folder agreed at the team meeting (task 0.4), e.g. `http://mercury.swin.edu.au/cos30045/s<student id>/<project folder>/index.html`. Then open all eight pages on the live URL at 375, 768 and 1280 px and check the console. Links between pages are relative, so the folder name does not matter.
 - **GitHub:** the README links to the Mercury URL. Post both links in the Canvas submission comment.
 - When the KNIME workflow is re-run, copy its CSV outputs into `data/` unchanged and re-run the acceptance checklist on every page.

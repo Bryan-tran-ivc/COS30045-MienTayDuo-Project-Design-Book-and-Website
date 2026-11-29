@@ -1,5 +1,5 @@
 /* File: tests/check-site.mjs
- * Purpose: Automated checks for the website (SPEC.md §7): loads the page in headless Chrome at 375, 768 and 1280 px,
+ * Purpose: Automated checks for the website (docs/SPEC.md §7): loads the page in headless Chrome at 375, 768 and 1280 px,
  *          and checks console errors, the key numbers in the text, minimum SVG text size, overlapping chart labels,
  *          every control, keyboard tooltips, reduced motion, a missing-data case and an axe-core accessibility scan.
  *          Writes full-page screenshots to tests/screenshots/.
