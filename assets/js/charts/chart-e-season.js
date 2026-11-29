@@ -1,4 +1,4 @@
-/* File: assets/js/chart-e-season.js
+/* File: assets/js/charts/chart-e-season.js
  * Purpose: Chart E (Story 3, winter, RQ6) – two views behind one toggle: "Average" (admissions index by season,
  *          pedestrians vs all road injuries, 2011–2019) and "Year by year" (pedestrian share of admissions in summer
  *          and winter for each year, 2011–2021, as a dumbbell chart).

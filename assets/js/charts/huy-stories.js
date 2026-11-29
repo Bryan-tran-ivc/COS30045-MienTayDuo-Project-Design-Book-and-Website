@@ -1,4 +1,4 @@
-/* File: assets/js/huy-stories.js
+/* File: assets/js/charts/huy-stories.js
  * Purpose: Charts and calculator for Huy's pages (chart E: a seasonal cycle chart and a year × season heatmap; chart F:
  *          waffles for the share view and bars for the rate) (story-winter, story-young, what-can-be-done), from huy-preview/js/huy-preview.js.
  *          The shared header, reading settings, navigation and age group come from interactions.js, so this copy leaves

@@ -1,4 +1,4 @@
-/* File: assets/js/chart-f-young.js
+/* File: assets/js/charts/chart-f-young.js
  * Purpose: Chart F (Story 4, children and young people, RQ7) – pedestrians as a share of each age group's
  *          road-injury admissions, 2021, with a reference line at the all-ages share.
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"

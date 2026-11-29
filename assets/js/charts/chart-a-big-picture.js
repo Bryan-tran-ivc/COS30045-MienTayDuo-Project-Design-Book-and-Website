@@ -1,4 +1,4 @@
-/* File: assets/js/chart-a-big-picture.js
+/* File: assets/js/charts/chart-a-big-picture.js
  * Purpose: Chart A (the big picture, RQ1 and RQ3) – pedestrian share of road-injury bed days and admissions,
  *          2011–2021, with the three series breaks marked and an optional line without bed days of patients who died.
  *          Legend buttons highlight one series; one slider layer lets the reader scrub through the years.

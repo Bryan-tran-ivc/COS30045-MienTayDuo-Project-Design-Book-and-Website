@@ -1,4 +1,4 @@
-/* File: assets/js/chart-b-bridge.js
+/* File: assets/js/charts/chart-b-bridge.js
  * Purpose: Chart B (the bridge between Part A and Part B, RQ4 and RQ7) as a slope chart: for each age group, a line
  *          from its share of pedestrian admissions (left, blue point) to its share of pedestrian bed days (right,
  *          orange point), 2021. Lines that fall belong to groups that make more of the cases than of the bed days
