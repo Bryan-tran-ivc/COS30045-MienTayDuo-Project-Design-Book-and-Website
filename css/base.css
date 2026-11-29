@@ -2,7 +2,7 @@
  * Purpose: The site's design system (SPEC.md §5, v3.2 "the printed report"): fonts, tokens, one 12-column grid with
  *          a shared left edge, header and navigation, page openings with the page's one large
  *          figure, the Home opening and sections, "make a guess first" cards, chart panels (title, toolbar, reading
- *          box, chart, foot), response bands, the calculator, the reading pages, the footer, the motion layer and the
+ *          box, chart, foot), closing blocks, the calculator, the reading pages, the footer, the motion layer and the
  *          three reading settings. There are no photographs: every picture is drawn from the data. Marks inside the
  *          D3 charts are in css/visualisation.css.
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
@@ -67,7 +67,7 @@
   --step-lead: clamp(1.3125rem, 1.12rem + 0.75vw, 1.875rem); /* 21–30 px: standfirsts and statements */
   --step-head: clamp(2rem, 1.25rem + 3.1vw, 4rem); /* 32–64 px: section headings */
   --step-display: clamp(2.8rem, 0.8rem + 5.6vw, 6.25rem); /* 45–100 px: page titles (the longest word, "pedestrians", fits the column) */
-  --step-xl: clamp(3.6rem, 1rem + 10.4vw, 9.4rem); /* 58–150 px: the Home title, the big figures, the footer name */
+  --step-xl: clamp(3.6rem, 1rem + 10.4vw, 9.4rem); /* 58–150 px: the Home title and the big figures */
 
   /* Grid: one pair of margins, one column line at 42% of the content width */
   --margin: clamp(20px, 3.4vw, 52px);
@@ -520,23 +520,29 @@ table,
 /* ======================================================================================================
    10. Home sections: the two colour fields (revealed after the guess), the formula figure, the four stories, the close
    ====================================================================================================== */
-.ink-bands {
-  display: flex;
-  min-height: 62svh;
-  margin-top: 24px;
+/* The two colour fields are content, so they keep to the content width. With scripts they sit directly under the guess
+   card, same width and same inner padding, so the question and its answer read as one block. */
+.ink-split {
+  padding-top: var(--section);
 }
+.js .ink-split {
+  padding-top: 0;
+}
+.ink-bands {
+  --band-pad: clamp(24px, 3.4vw, 48px); /* the guess card's padding */
+  display: flex;
+}
+/* Equal widths until chart-home-beds.js sets them from the 2021 shares. The field itself has no padding (its text
+   wrapper does), so the two widths are exactly in the ratio of the shares. */
 .ink-band {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 16px;
   min-width: 0;
-  padding: clamp(24px, 3vw, 44px) var(--margin) clamp(28px, 4vw, 52px);
   color: var(--on-dark);
-  /* Equal widths until chart-home-beds.js sets them from the 2021 shares */
   flex: var(--share, 1) 1 0;
   transition: flex-grow 1100ms var(--ease-out);
+}
+.ink-band > div {
+  padding: var(--band-pad);
 }
 .ink-band--cases {
   background: var(--blue);
@@ -544,16 +550,18 @@ table,
 .ink-band--days {
   background: var(--orange);
 }
-.ink-band .figure-num {
+.ink-band .figure-num,
+.js .ink-bands:not(.is-revealed) .ink-band--days::after {
   font-family: var(--f-display);
-  font-size: var(--step-xl);
-  line-height: 0.82;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.75rem, 1.4rem + 4vw, 5.25rem); /* 44–84 px */
+  line-height: 0.9;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 .ink-band .band-caption {
-  max-width: 32ch;
-  font-size: var(--step-body);
+  max-width: 34ch;
+  margin-top: 12px;
+  font-size: var(--step-small);
   line-height: 1.4;
 }
 /* Until the reader has guessed, the bed-day field keeps its number back (hidden from screen readers too) */
@@ -563,11 +571,8 @@ table,
 .js .ink-bands:not(.is-revealed) .ink-band--days::after {
   content: "?";
   position: absolute;
-  left: var(--margin);
-  bottom: clamp(28px, 4vw, 52px);
-  font-family: var(--f-display);
-  font-size: var(--step-xl);
-  line-height: 0.82;
+  left: var(--band-pad);
+  top: var(--band-pad);
 }
 
 /* Bed days = cases × days per case */
@@ -697,11 +702,7 @@ table,
 .story-row.is-yours .row-part::after {
   content: " · your age group";
 }
-.close-band {
-  margin-top: var(--section);
-  padding-block: clamp(56px, 7vw, 104px);
-  background: var(--tone);
-}
+/* Home's closing statement: the same closing block as the response on the other pages (section 12) */
 .close-band .statement {
   grid-column: 1 / 9;
   max-width: 34ch;
@@ -904,39 +905,65 @@ table,
 .nav-sub a:hover {
   background: var(--tone);
 }
-/* Reading settings: one plain text button, the bar's only action */
+/* Reading settings: a round black button with the white accessibility figure, the bar's only action. Its name,
+   "Reading settings", shows as a small label under it on hover and keyboard focus. */
 .access-widget {
   position: relative;
 }
+/* A11Y: 44 × 44 px target; the text label stays the button's accessible name at all times */
 .access-trigger {
+  position: relative;
   flex: none;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 2px solid var(--ink);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background var(--t-fast), color var(--t-fast);
-}
-.access-trigger svg {
-  width: 20px;
-  height: 20px;
-}
-.access-trigger:hover,
-.access-trigger[aria-expanded="true"] {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
   background: var(--ink);
   color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+  transition: box-shadow var(--t-fast);
+}
+.access-trigger svg {
+  width: 26px;
+  height: 26px;
+}
+/* Hover and open: a ring around the button (paper gap, then ink), so the state shows without changing its colours */
+.access-trigger:hover,
+.access-trigger[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
 }
 .access-trigger:active {
   transform: translateY(1px);
+}
+/* A11Y: the label appears on hover and focus, hides while the panel is open, and Escape dismisses it
+   (interactions.js adds .tooltip-dismissed), as WCAG 1.4.13 asks */
+.access-label {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 31;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-fast);
+}
+.access-trigger:hover .access-label,
+.access-trigger:focus-visible .access-label {
+  opacity: 1;
+}
+.access-trigger[aria-expanded="true"] .access-label,
+.access-trigger.tooltip-dismissed .access-label {
+  opacity: 0;
 }
 .access-tooltip {
   display: none;
@@ -1208,14 +1235,21 @@ tbody tr:hover {
 }
 
 /* ======================================================================================================
-   12. Response bands ("What can be done" / "What the data can say") and the reading pages: the heading in columns
+   12. Closing blocks ("What can be done" / "What the data can say") and the reading pages: the heading in columns
    1–4, the text in columns 5–11, on every page
    ====================================================================================================== */
-.response {
+/* A page's closing block sits on the page ground, inside the content width: no full-width band (only the footer
+   runs edge to edge). A 2px ink rule across the 12 columns, the rule the solutions list uses, marks where it starts. */
+.response,
+.close-band {
   margin-top: var(--section);
-  padding-block: clamp(56px, 7vw, 104px);
-  background: var(--tone);
-  color: var(--ink);
+}
+.response > .grid12::before,
+.close-band > .grid12::before {
+  content: "";
+  grid-column: 1 / -1;
+  margin-bottom: clamp(32px, 4vw, 56px);
+  border-top: 2px solid var(--ink);
 }
 .response h2,
 .reading-section h2,
@@ -1343,75 +1377,64 @@ tbody tr:hover {
 }
 
 /* ======================================================================================================
-   14. Footer: the name first, then the team and the page links, then the source line, on the neutral tone
+   14. Footer: a plain site footer on the neutral tone, all at text size. The site name and what it covers
+   (columns 1–4), the page links (6–12), then one last row with the team and "Back to top".
    ====================================================================================================== */
 .site-footer {
   margin-top: var(--section);
-  padding-block: clamp(48px, 7vw, 104px) 32px;
+  padding-block: clamp(40px, 5vw, 64px) 24px;
   background: var(--tone);
   color: var(--ink);
-}
-.footer-name span {
-  display: block;
-}
-.footer-name {
-  font-family: var(--f-display);
-  font-size: var(--step-xl);
-  line-height: 0.9;
-  letter-spacing: -0.035em;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 .footer-row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
-  row-gap: 40px;
-  margin-top: clamp(48px, 6vw, 80px);
+  row-gap: 32px;
 }
-.footer-team {
-  grid-column: 1 / 6;
+.footer-about {
+  grid-column: 1 / 5;
 }
-.footer-links {
-  grid-column: 7 / 13;
-}
-.footer-team {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.footer-brand {
   font-family: var(--f-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem);
-  line-height: 1.2;
+  font-size: 1.375rem; /* the header brand's size */
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
-.footer-team li:last-child {
-  margin-top: 14px;
-  font-family: var(--f-text);
-  font-size: 1rem;
+.footer-about p + p {
+  max-width: 34ch;
+  margin-top: 10px;
   color: var(--muted);
 }
+.footer-about p + p + p {
+  margin-top: 6px;
+}
 .footer-links {
+  grid-column: 6 / 13;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px var(--gutter);
+  gap: 24px var(--gutter);
 }
 .footer-links h2 {
   font-family: var(--f-text);
   font-size: 1rem;
   font-weight: 650;
+  line-height: 1.5;
   letter-spacing: 0;
   color: var(--muted);
 }
 .footer-links ul {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   padding: 0;
   list-style: none;
 }
-.footer-links li + li {
-  margin-top: 4px;
-}
+/* A11Y: each footer link is at least 28 px tall, above the 24 px target size */
 .footer-links a {
   display: inline-flex;
-  min-height: 32px;
+  min-height: 28px;
   align-items: center;
-  font-size: 1rem;
   text-decoration: none;
 }
 .footer-links a:hover {
@@ -1420,14 +1443,17 @@ tbody tr:hover {
 .footer-legal {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-top: clamp(56px, 7vw, 96px);
-  font-size: var(--step-small);
+  gap: 8px 24px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 20px;
+  border-top: 2px solid var(--tone-2);
   color: var(--muted);
 }
 .footer-legal a {
   color: var(--ink);
+  white-space: nowrap;
 }
 
 /* ======================================================================================================
@@ -1607,7 +1633,7 @@ html:has(> body.large-text) {
   .figure-tile {
     grid-column: 1 / 9;
   }
-  .footer-team,
+  .footer-about,
   .footer-links {
     grid-column: 1 / -1;
   }
@@ -1622,13 +1648,12 @@ html:has(> body.large-text) {
   .figure-tile {
     grid-column: 1 / -1;
   }
+  /* Phones: the two fields stack, each as tall as its text */
   .ink-bands {
     flex-direction: column;
-    min-height: 110svh;
   }
-  .ink-band .figure-num,
-  .js .ink-bands:not(.is-revealed) .ink-band--days::after {
-    font-size: 20vw;
+  .ink-band {
+    flex: 0 0 auto;
   }
   .ward-steps li,
   .calc-numbers > div {
