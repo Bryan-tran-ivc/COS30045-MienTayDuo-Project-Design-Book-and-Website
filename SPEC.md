@@ -1,7 +1,7 @@
 # SPEC — "Few cases, long stays" website
 
 COS30045 Data Visualisation · Team MienTayDuo · Tran Quang Huy (106212636), Chung Hien Thong (106212681)
-Version 2.1 (Week 13, 26 November 2026): every page uses one design system, the team's shared stylesheet from Huy's page prototype (§5), including its header with the reading-settings button. Version 2.0 (Week 13, 26 November 2026): the single page becomes a site of eight pages. Version 1.0 (Week 12, 25 November 2026) was the single scrolling page, tagged `v0.1-single-page`. This file is the single source of truth for the website. Read it fully before writing code. When the spec and the code disagree, change the code, or change the spec first and say why.
+Version 3.3 (Week 13, 29 November 2026): more chart forms: chart B becomes a slope chart, chart D a lollipop chart that turns into a dumbbell chart, chart E a seasonal cycle chart and a year × season heatmap, chart F waffles (share view; the rate view keeps its bars). Charts A and C keep their forms. Version 3.2 (Week 13, 29 November 2026): neutral colours everywhere (white header and openings, a light warm-grey footer; colour only for data), and one navigation (the header) without the story-steps bar. Version 3.1 (Week 13, 29 November 2026): no photographs (every picture is drawn from the data), one 12-column grid with a shared left edge, the page's key figure as a tile in the opening, a "make a guess first" question before each story's chart (`js/predict.js`), and the calculator drawn as a ward of beds. Version 3.0 (Week 13, 29 November 2026): a new design system for the whole site, "the printed report" (§5): black, white and the two data inks, Young Serif and Source Serif 4, a column line at 42%, page openings with a greyscale photograph, one large figure per page, and the Home page rebuilt around bed days = cases × days per case. Version 2.1 (Week 13, 26 November 2026): every page uses one design system, the team's shared stylesheet from Huy's page prototype (§5), including its header with the reading-settings button. Version 2.0 (Week 13, 26 November 2026): the single page becomes a site of eight pages. Version 1.0 (Week 12, 25 November 2026) was the single scrolling page, tagged `v0.1-single-page`. This file is the single source of truth for the website. Read it fully before writing code. When the spec and the code disagree, change the code, or change the spec first and say why.
 
 **Who writes which part of this spec (task 0.5):** Thông: §1, §3 (except §3.7.1 and §3.8.1), §4.A–D, §6, §7, §9. Huy: §4.E, §4.F, §3.7.1 (beds-freed calculator), §3.8.1 (glossary). Shared: §2, §4.0, §5, §8.
 
@@ -94,16 +94,16 @@ Every page: `<title>` is "{short page name} · Few cases, long stays" (Home: "Fe
 
 #### 3.0.1 Header and navigation (master copy in `_template.html`)
 There is no build step, so the header and footer are plain HTML **copied into each page**. `_template.html` holds the master copy: change it there, then paste the change into all eight pages in the same PR (Thông owns the shell). The header is the one from Huy's page prototype (v2.1), so every page looks the same.
-- Row 1: brand "MienTayDuo · Few cases, long stays" (a link to `index.html`) on the left; the round **reading-settings button** on the right (`#access-trigger`, from Huy's prototype). It opens a nonmodal panel with three checkboxes (larger text, higher contrast, reduce motion), "Show chart data table" and "Reset settings"; Escape closes it and returns focus to the button. The settings are kept in `localStorage` (`mtd-accessibility`) when storage is available. "Reduce motion" also sets every D3 transition to 0 ms (`prefersReducedMotion()` in helpers.js).
-- Row 2: nav `<nav class="site-nav" aria-label="Main">`, in this order: **Home** · **Big picture** · **Part A · Longer stays ▾** (Story 1 · Older people, Story 2 · Heavier vehicles) · **Part B · More cases ▾** (Story 3 · Winter, Story 4 · Children and young people) · **What can be done** · **About the data**. On narrow screens the row wraps (no menu button), as in the shared design.
+- One white bar with a hairline under it: the wordmark "Few cases, long stays" (a link to `index.html`), the nav, then the **reading-settings button** "Reading settings" (`#access-trigger`, a text button, so its visible label is its accessible name). It opens a nonmodal panel with three checkboxes (larger text, higher contrast, reduce motion), "Show chart data table" and "Reset settings"; Escape closes it and returns focus to the button. The settings are kept in `localStorage` (`mtd-accessibility`) when storage is available. "Reduce motion" also sets every D3 transition to 0 ms (`prefersReducedMotion()` in helpers.js).
+- Nav `<nav class="site-nav" aria-label="Main">`, in this order: **Home** · **Big picture** · **Part A · Longer stays ▾** (Story 1 · Older people, Story 2 · Heavier vehicles) · **Part B · More cases ▾** (Story 3 · Winter, Story 4 · Children and young people) · **What can be done** · **About the data**. On narrow screens the row wraps (no menu button), as in the shared design.
 - The two parts are disclosure buttons (`<button aria-expanded aria-controls>`) that open a short list of their two stories under the button (on phones the list spans the header width so it stays on screen). It closes on Escape (focus returns to the button), on a click outside, or when focus leaves the group. Only one part list is open at a time.
-- Current page: its link carries `aria-current="page"` in that page's copy of the header (so it works without JavaScript), shown with the `--wash` background and a blue underline. On a story page, the part button that contains it looks the same (class `is-current`).
+- Current page: its link carries `aria-current="page"` in that page's copy of the header (so it works without JavaScript), shown with a 3 px underline. On a story page, the part button that contains it looks the same (class `is-current`).
 - Visible labels of the two part buttons: "A · Longer stays" and "B · More cases"; each part list has an `aria-label` with the full part question.
 - A "Skip to content" link (`.skip`) is the first focusable element. The header is not sticky.
 - No scroll-spy (v1.0 had one; each section is now a page).
 
 #### 3.0.2 Footer
-- `<footer class="wrap">`: "BITRE road injury data · 2011–2021 · Team MienTayDuo: Tran Quang Huy and Chung Hien Thong" on the left, "Methods and sources →" (link to `about.html`) on the right.
+- `<footer class="site-footer">` (light warm grey, `--tone`): the name "Few cases, long stays" at display size; the team (both names, unit, university, year) beside three link lists (The story · Four stories · The data, with "Methods and sources" and "References" on About); a last row "BITRE road injury data · 2011–2021 · Team MienTayDuo: Tran Quang Huy and Chung Hien Thong" and "Back to top".
 
 #### 3.0.3 Breadcrumb and story pager (Huy, task 1.5)
 Pages in the story order (big picture, the four stories, what can be done) carry two empty hooks that `js/site-components.js` fills: `<div class="breadcrumb" data-breadcrumb></div>` as the first child of `main`, and `<div class="story-pager" data-pager></div>` as the last. Breadcrumb e.g. "Part A · Longer stays"; pager "← Previous story · Story 2 of 4 · Next story →". Details are Huy's (task 1.5); a page without the script still reads correctly, because the hooks are empty.
@@ -120,40 +120,36 @@ One site-wide setting: the reader's age group. It only **marks** a group in the 
 
 ### 3.1 Home (`index.html`)
 Components as in §5; every number comes from a `data-stat` span.
-- Opening: eyebrow "Pedestrian road injuries in Australia, 2011–2021"; `h1` "The hidden hospital burden of pedestrian injuries"; lead "Pedestrians are only a small share of the people admitted to hospital after road crashes. But they stay much longer than most, and that is easy to miss if we only count cases."
-- `.hero-evidence`: metric card "HOSPITAL BEDS FILLED BY INJURED PEDESTRIANS" `{beds_per_day}` "on an average day in 2021"; question card "Why do so few cases fill so many beds?" / "The big picture shows the gap; the four stories explain it." Then the call to action "Start with the big picture →".
-- `h2` "2021 in three numbers": three metric cards: ADMISSIONS `{ped_adm_share_2021}` "of road-injury admissions were pedestrians"; BED DAYS `{ped_bed_share_2021}` "of road-injury bed days were pedestrians'"; DAYS PER CASE `{ped_bdpc_2021}` "for pedestrians, against {all_bdpc_2021} for all road injuries".
-- Age picker panel (§3.0.4), between the key figures and the story map, so the reader picks a group before choosing a story: `h2` "Find your age group", "Choose your age group and the charts will mark it as you read.", the select, "Clear" and the live status (reading box).
-- Story map panel: `h2` "Where do the {beds_per_day} beds come from?"; "Bed days = number of cases × days per case. Two things make the burden large: each stay is long, and there are many cases. Each story explains one of them." Then `h2` "Part A · Why do stays last so long?" with story cards 1 and 2, and `h2` "Part B · Why are there so many cases?" with cards 3 and 4. Each card: "STORY n", the title as a link (the whole card is clickable), one teaser line with one number:
-    1. Older pedestrians carry the heaviest burden — "People aged 75 and over: {bd_rate_ratio_75} times the all-ages bed-day rate."
-    2. The heavier the vehicle, the longer the stay — "Hit by a truck or bus: {bdpc_truck} days in hospital per admission."
-    3. Pedestrian admissions rise every winter — "Winter: {winter_up} more pedestrian admissions than an average season."
-    4. For young children, one road injury in six happens on foot — "Children aged 0–7: {share_0_7} of their road-injury admissions were pedestrians."
+- Opening: `h1` "Few cases, long stays" on two lines; the sentence "Pedestrians are a small share of the people admitted to hospital after road crashes, but they stay far longer than most."; the action "Start with the big picture →"; beside them `{beds_per_day}` "hospital beds filled on an average day in 2021 by people injured while walking. One square, one bed." over one orange square per bed (`chart-home-beds.js`), which fill one by one.
+- Make a guess first (`predict.js`, `home-share`): "How much of the hospital time is theirs?" The reader sets a percentage, then sees it beside the real share. The answer then appears as two colour fields: blue `{ped_adm_share_2021}` "of road-injury admissions were pedestrians: {ped_adm_2021} people." and orange `{ped_bed_share_2021}` "of the days road-injury patients spent in hospital were pedestrians': {ped_bed_days_2021} bed days.", whose widths grow to the two shares. Until the guess, the orange field shows "?" (hidden from screen readers too); without scripts both fields show their numbers.
+- `h2` "Bed days = cases × days per case" with the lead "Where the {beds_per_day} beds come from…", then the figure drawn from the data (`chart-home-beds.js`, `HOME_BEDS`): {ped_adm_2021} cases (one blue square per 20 admissions) × days per case (one square per day: pedestrians {ped_bdpc_2021}, all road injuries {all_bdpc_2021}) = {beds_per_day} beds, every day. `role="img"` with a text alternative that states every number; the three numbers repeat as text below it.
+- `h2` "Four stories explain the gap": a toolbar with the age picker (§3.0.4), then one row per story (part, title, one teaser line with one number, arrow; the whole row is the link), grouped Part A / Part B. The row of the story about the reader's group is marked blue ("· your age group").
+- Closing band: "Ranking road users by admissions alone under-ranks pedestrians." and the action "Start with the big picture →".
 
 ### 3.2 The big picture (`big-picture.html`)
-- Opening: eyebrow "Overview / 2011–2021"; `h1` "The big picture"; lead "In 2021, pedestrians were {ped_adm_share_2021} of road-injury admissions but {ped_bed_share_2021} of the days those patients spent in hospital."; age status line (§3.0.4).
-- `.hero-evidence`: metric card "DAYS IN HOSPITAL PER PEDESTRIAN ADMISSION, 2021" `{ped_bdpc_2021}` "/ {all_bdpc_2021} for all road injuries"; question card "Is the gap new, or was it there every year?" / "Move along the chart below to read each year from 2011 to 2021."
+- Opening: `h1` "The big picture"; standfirst "In 2021, pedestrians were {ped_adm_share_2021} of road-injury admissions but {ped_bed_share_2021} of the days those patients spent in hospital."; age status line (§3.0.4).
+- Figure tile (orange): `{ped_bdpc_2021}` "days in hospital per pedestrian admission in 2021, against {all_bdpc_2021} for all road injuries." The question "Is the gap new, or was it there every year?" sits in chart A's side column.
 - **Chart A** panel (§4.A, title `h2`): the legend buttons as the panel-head toggle, the checkbox, legend row, reading box "In every year from 2011 to 2021, the pedestrian share of bed days was {gap_min} to {gap_max} times their share of admissions.", caption "Move the pointer over the chart, or focus it and use the arrow keys, to read each year. The dashed grey lines mark changes in how cases or bed days were counted; hover or focus one to read about it."
 - **Chart B** panel (§4.B, title `h2`): reading box "People under 40 were {under40_case_share} of pedestrian admissions in 2021 but only {under40_bed_share} of the bed days. People aged 65 and over were {over65_case_share} of admissions and {over65_bed_share} of bed days."; caption "Select an age group to open its story: 40 and over, Story 1 (older pedestrians); under 40, Story 4 (children and young people). On a touch screen, tap twice."
 - Insight aside as the hand-off to the stories: `h2` "Bed days = number of cases × days per case", "Each part of the story takes one side of this sum: Part A · Longer stays (`story-older.html`) and Part B · More cases (`story-winter.html`)."
 
 ### 3.3 Story 1 — Older people (`story-older.html`)
-Eyebrow "Part A / Story 1". One column, as every story page (§5).
-- `h1`: "Older pedestrians carry the heaviest burden"
+A guess first: "Which age group spends the most days in hospital, per 100,000 people?" (`predict.js`, `age-rate`: the seven age groups, answered with their bed-day rates).
+- `h1`: "Older pedestrians"; standfirst (the finding): "Older pedestrians carry the heaviest burden: per person, those aged 75 and over spend the most days in hospital."
 - Lead: "Counts alone would hide this, because age groups differ in size. Per 100,000 people, those aged 75 and over had the most pedestrian bed days in 2021, and each of their admissions lasted {bdpc_75} days. Within every adult age group, pedestrians also stayed 1.7 to 2.7 times longer than car drivers of the same age, so this is not only an age effect." Age status line.
-- `.hero-evidence`: metric "BED DAYS PER 100,000 PEOPLE, AGED 75+" `{bd_rate_75}` "/ {bd_rate_all} for all ages", figure `{bd_rate_ratio_75}×`; question "Do older people also have more admissions?" / "Switch the chart below to admissions to check."
+- Figure tile (orange): `{bd_rate_75}` "pedestrian bed days per 100,000 people in 2021, against {bd_rate_all} for all ages: {bd_rate_ratio_75} times the average." The question "Do older people also have more admissions? Switch the chart to admissions to check." sits in chart C's side column.
 - **Chart C** panel with its measure toggle (panel head) and order toggle (§4.C, title `h2`). Reading box (updated on every change): "Aged 75+: {rate} {unit}, {ratio} times the all-ages rate of {all}." plus "Your age group ({group}): {rate}." when one is set. Caption: "Rates divide each age group's pedestrian bed days or admissions by its June 2021 population, so large and small age groups can be compared. They do not adjust for time spent walking."
 - Insight aside, `h2` "What can be done": "Give slower walkers time to cross. Older adults walk about 0.77 m per second on average, well below the 1.2 m per second that most crossings assume (Western et al., 2025). Longer crossing times, pedestrian detection at signals, and awareness messages aimed at drivers and older people all target this group."
 
 ### 3.4 Story 2 — Heavier vehicles (`story-vehicles.html`)
-Eyebrow "Part A / Story 2". One column.
-- `h1`: "The heavier the vehicle, the longer the stay"
+A guess first: "Hit by which vehicle does a pedestrian stay longest in hospital?" (`vehicle-days`: the five vehicles with at least 20 admissions, answered with their days per admission). `h1` "Heavier vehicles"; standfirst "The heavier the vehicle that hits a pedestrian, the longer the stay in hospital."
 - Lead: "Between 2016 and 2021, a pedestrian hit by a car, ute or van stayed {bdpc_car} days per admission. One hit by a train stayed {bdpc_train}. Choose an age group in the chart: the pattern holds in each one." Age status line.
-- `.hero-evidence`: metric "DAYS PER ADMISSION, HIT BY A TRUCK OR BUS" `{bdpc_truck}` "/ {bdpc_car} for a car, ute or van", figure `{truck_car_ratio}×`; question "Do trucks and buses cause many of the cases?" / "Switch the chart below to "Share of cases vs bed days" to check."
+- Figure tile (orange) replaces the v2.1 metric "DAYS PER ADMISSION, HIT BY A TRUCK OR BUS" `{bdpc_truck}` "/ {bdpc_car} for a car, ute or van", figure `{truck_car_ratio}×`; question "Do trucks and buses cause many of the cases?" / "Switch the chart below to "Share of cases vs bed days" to check."
 - **Chart D** panel with its measure toggle (panel head) and age select (§4.D, title `h2`). Reading box: days view "{age}: a pedestrian hit by a truck or bus stayed {d} days per admission, {r} times as long as one hit by a car, ute or van ({c})."; share view "{age}: trucks and buses caused {truck_case_share} of pedestrian admissions but {truck_bed_share} of their bed days."
 - Insight aside, `h2` "What can be done": "Reduce crash energy. For trucks on city streets, that means blind-spot systems, side underrun protection and automatic emergency braking, which Australia's Safer Freight Vehicles package encourages (DITRDCA, 2023). For cars, which cause {car_case_share} of cases, it means lower speeds where people walk: the risk of death rises steeply with impact speed (Hussain et al., 2019)."
 
 ### 3.5 Story 3 — Winter (`story-winter.html`, Huy)
+*v3.1 as built (Huy's content in the new layout): `h1` "Winter" with Huy's standfirst; a blue figure tile with the winter index (`winter-index`, `winter-diff`, filled by huy-stories.js); a guess first, "In which season are pedestrian admissions highest, against an average season?" (`season-peak`); Huy's chart panel; "What the data can say" as the response band. The text below is the v2.0 plan.*
 Kicker "Part B · Story 3 · Winter".
 - `h1`: "Pedestrian admissions rise every winter"
 - Text: "Averaged over 2011–2019, pedestrian admissions in winter were {winter_up} above an average season and summer admissions {summer_down} below, while road injuries overall were slightly below average in winter. Pedestrians' share of road-injury admissions rose from {share_summer} in summer to {share_winter} in winter, and winter was higher than summer in all {n_years} years from 2011 to 2021. Winter brings dark evenings, but also holidays and weather, so this is a pattern, not proof of a cause."
@@ -161,6 +157,7 @@ Kicker "Part B · Story 3 · Winter".
 - What can be done (`aside`, `h2`): "Help drivers see people on foot. Street lighting can prevent road injuries, though the studies are of mixed quality (Beyer & Ker, 2009). Lighting at crossings and campaigns from autumn into winter, aimed at drivers and pedestrians, match the season when cases rise (RAA, 2025)."
 
 ### 3.6 Story 4 — Children and young people (`story-young.html`, Huy)
+*v3.1 as built: `h1` "Young children" with Huy's standfirst; the age status line; a blue figure tile (`young-share`); a guess first on a slider, "For young children, how much of road injury happens on foot?" (`young-share`); Huy's chart panel; "What the data can say" as the response band. The text below is the v2.0 plan.*
 Kicker "Part B · Story 4 · Children and young people". Age status line under the text.
 - `h1`: "For young children, one road injury in six happens on foot"
 - Text: "People under 40 make up {under40_case_share} of pedestrian admissions. For children aged 0–7, {share_0_7} of all their road-injury admissions were pedestrians, three times the all-ages share of {share_all}. Their stays are short, so this story is about the number of cases, not bed days."
@@ -177,6 +174,7 @@ Kicker "Part B · Story 4 · Children and young people". Age status line under t
 *To be written by Huy (task 0.5).* Planner summary: a cut slider 0–50% (step 5, default 30%) and a group select (All pedestrians / 65 and over / Under 40) give "X beds freed every day" = the group's total `ped_bed_days` (`age_story_2021.csv`) / 365 × cut. The default must read "about 19". The result is announced with `aria-live` and formatted with `formatters`.
 
 ### 3.8 About the data (`about.html`, Huy)
+*v3.1 as built: Huy's sections (data, measures, definitions, read with care) as reading sections (heading in columns 1–4, text in 5–11), plus References (the APA list of §8 and Kim et al., 2017, for the guess-first questions) and Credits (team, unit, tutor, year, typefaces).*
 - Data: BITRE (2023a) national workbook, Traffic rows, 2011–2021; ABS Table 59 for population (June 2021). Processing in KNIME (link to GitHub).
 - Limitations (bullets): admissions count hospital separations, not people; three counting changes (Victoria 2012, bed-day rules July 2015, NSW 2017); 2021 death fields are blank, so the death check covers 2011–2020; remoteness is where the patient lives, not where the crash happened; the data show hospital use, not crash causes; responses come from the cited research.
 - References in APA 7 (the 10 sources listed in §8).
@@ -194,8 +192,8 @@ Kicker "Part B · Story 4 · Children and young people". Age status line under t
 - SVG: `role="group"` (not `role="img"`, which would hide the focusable marks inside it from screen readers), `aria-labelledby` pointing to a `<title>` and `aria-describedby` to a `<desc>` inside the SVG; the `<desc>` states the main finding in one sentence.
 - **Width:** charts are drawn at the container's real width (no fixed `viewBox` scaling), so text never shrinks below 12 px. Redraw on window resize (debounced 200 ms) without animation. Height: fixed per chart, with a smaller value below 768 px.
 - **Scales:** every bar starts at zero; the line chart's y-axis starts at zero. No dual axes. Gridlines light (`--grid`), axis text `--ink-2`, 12 px minimum.
-- **Marks:** bars ≥ 8 px wide, rounded top corners (2 px), 2 px gap between neighbouring bars; lines 2 px; points 8 px diameter with a 1.5 px surface-coloured ring.
-- **Colour (one rule for the whole site):** blue `#2167ab` = admissions (how many cases); orange `#b65737` = bed days (how long they stay); grey `#6e797d` = comparison group (all road injuries, summer). Text never uses series colours.
+- **Marks (v3.0):** bars ≥ 8 px wide, a 4 px rounded data end and a square baseline (`BAR_CORNER`), 2 px gap between neighbouring bars; lines 2.5 px with round joins; points 8 px diameter with a 2 px surface-coloured ring; chart text Source Serif 4 at 13 px with tabular figures.
+- **Colour (one rule for the whole site):** blue `#1f5aa6` = admissions (how many cases); orange `#bd5126` = bed days (how long they stay); grey `#858c90` = comparison group (all road injuries, summer). Checked for colour-blind readers: blue/orange ΔE 21 under protanopia and 30 in normal vision; the grey is a neutral on purpose, lighter than the blue (ΔE 21 in normal vision). Text never uses series colours.
 - **Labels:** selective direct labels (line ends, bar values); one annotation per chart that states its finding in words.
 - **Tooltips:** one shared tooltip element (`#tooltip`, `role="tooltip"`). Shown on `mouseenter`/`mousemove` and on keyboard `focus` of a mark; hidden on `mouseleave`, `blur` and Escape. Content: bold heading, value with unit, group/year, and number of admissions behind the mark. Positioned near the pointer (or the focused mark), kept inside the viewport.
 - **Focusable marks:** each data mark has `tabindex="0"` and an `aria-label` that reads like the tooltip. Focus outline visible (2–3 px `--focus`).
@@ -217,10 +215,10 @@ Kicker "Part B · Story 4 · Children and young people". Age status line under t
 ### 4.B Bridge — `chart-b-bridge.js` (RQ4, RQ7)
 - Title: "Young people make the cases; older people fill the beds". Subtitle: "Share of pedestrian admissions and bed days by age group, 2021".
 - Data: `age_story_2021.csv`; compute shares (§2.2).
-- x: `scaleBand` of age groups in fixed order `0-7, 8-16, 17-25, 26-39, 40-64, 65-74, 75+` (display "0–7 yrs" …), inner `scaleBand` for the two measures. y: 0 to max share, `nice()`, "%" ticks.
-- Bars: blue = share of admissions, orange = share of bed days. Legend above plot.
-- Hover/focus an age group (a transparent rect over the whole group): the other groups fade to 30% opacity; tooltip "65–74 yrs · 10.3% of pedestrian admissions · 16.7% of pedestrian bed days".
-- Annotations (desktop only, hidden below 768 px): a bracket over the under-40 groups with "Under 40 / {under40_case_share} of cases · {under40_bed_share} of bed days" and one over 65–74 and 75+ with "65 and over / {over65_case_share} of cases · {over65_bed_share} of bed days". Text is centred over its bracket but moved inwards if it would be cut off at the SVG edge.
+- **Form (v3.3): slope chart.** One line per age group from its share of pedestrian admissions (left end, blue point) to its share of pedestrian bed days (right end, orange point). Both ends use one percentage scale (0 to the largest share, `nice()`), so this is not a dual-axis chart. Column heads "Share of admissions" / "Share of bed days"; each end labelled with the age and the value, spread apart so labels never overlap (`dodgeLabels`). Lines fall for groups that make more of the cases than of the bed days (under 40) and rise for groups that fill more of the beds (65 and over); on desktop two notes beside the slopes say so with {under40_case_share}/{under40_bed_share} and {over65_case_share}/{over65_bed_share}. The slope part keeps a readable width on wide screens (`SLOPE_B`).
+- Lines grey; points blue (admissions) and orange (bed days), as in the legend row. Reveal: each line starts flat at its share of admissions and its right end moves to its share of bed days (600 ms; 0 with reduced motion).
+- Hover/focus an age group (a wide invisible stroke along its line): the other lines fade to 25% opacity; tooltip "65–74 yrs · 10.3% of pedestrian admissions · 16.7% of pedestrian bed days".
+- (v2.1 brackets over the bars are replaced by the two notes beside the slopes.)
 - **Open a story (v2.0, task 2.3):** clicking an age group, or pressing Enter on its focused hit area, opens its story page with the group in the URL: 40–64, 65–74 and 75+ → `story-older.html?age=…`; 0–7 to 26–39 → `story-young.html?age=…` (`STORY_FOR_AGE`). The hit areas get `role="link"`, a pointer cursor, and an `aria-label` ending "Opens Story 1 · Older pedestrians." (or Story 4). Hover and focus still fade the other groups. On a touch screen the first tap shows the tooltip and a second tap on the same group opens the story, so the numbers can be read first.
 - **Reader's age group (v2.0, task 2.1):** when `siteState.ageGroup` is set, a light band (`COLORS.highlight`) is drawn behind that group's two bars, its x-axis label is bold, and its hit area's `aria-label` ends with "(your age group)". Redrawn on `agechange`.
 
@@ -241,26 +239,26 @@ Kicker "Part B · Story 4 · Children and young people". Age status line under t
 - Vehicles shown, in fixed order lightest to heaviest (top to bottom), with display labels:
   `Pedal cycle` → "Bicycle"; `2- or 3- wheeled motor vehicle` → "Motorcycle"; `Car, pick-up truck or van` → "Car, ute or van"; `Heavy transport vehicle or bus` → "Truck or bus"; `Train` → "Train". (Match on trimmed text; other counterparties are not shown and a footnote says so: "Other and unspecified vehicles are not shown.")
 - Control: `<select>` labelled "Age group": "All ages" (default) then the 7 age groups.
-- Horizontal bars (orange). x: fixed domain 0 to the maximum `bed_days_per_case` over all valid cells (≥ 20 admissions) in both files, `nice()`, so bars stay comparable when the age changes. y: `scaleBand` of the five vehicles.
-- Value label at bar end: "22.0 days (n = 594)". Cells with < 20 admissions: no bar; text "Fewer than 20 cases" in grey italic at the start of the row.
+- **Form (v3.3): lollipop chart.** One orange stem from zero and an orange point per vehicle. x: fixed domain 0 to the maximum `bed_days_per_case` over all valid cells (≥ 20 admissions) in both files, `nice()`, so lollipops stay comparable when the age changes. y: `scaleBand` of the five vehicles.
+- Value label after the point: "22.0 days (n = 594)". Cells with < 20 admissions: no marks; text "Fewer than 20 cases" in grey italic at the start of the row.
 - Tooltip: "Truck or bus · 22.0 bed days per admission · 594 admissions · 13,046 bed days · 3.9% of pedestrian admissions, 8.0% of bed days" (shares only for All ages).
 - Annotation: "{ratio}× as long as a car" (computed, e.g. 2.1×) in the gap under the truck bar, shown only when both the truck and car cells have ≥ 20 admissions. Band padding 0.5 so the note has room.
-- **Switch measure (v2.0, task 2.5):** a segmented toggle labelled "Measure": "Days per case" (default) | "Share of cases vs bed days" (`chartState.d.measure`: `"perCase"` | `"share"`). The share view draws two thin bars per vehicle row: blue = share of pedestrian admissions, orange = share of pedestrian bed days (%), so a vehicle with few cases but long stays shows a longer orange bar than blue bar. All ages uses `case_share_pct` / `bed_day_share_pct`; one age group uses the within-group shares of §2.2. The x domain is fixed per measure: days per case as above; shares from 0 to the largest valid share over all ages and every age group, `nice()`. Value labels at the bar ends ("3.9%", "8.0%"; below 768 px the same). A legend (Share of pedestrian admissions, Share of pedestrian bed days) shows only in the share view. Annotation in the share view, under the truck row: "Bed-day share {ratio}× its share of cases" (computed; "{ratio}× its share of cases" below 768 px, where the long form does not fit), shown only when the truck cell has ≥ 20 admissions. Below 768 px the share axis has three ticks (0%, 50%, 100%). The small-numbers rule, the age select and the fixed vehicle order stay. Subtitle in the share view: "Share of pedestrian admissions and bed days by the vehicle that hit them, 2016–2021 · {age label}". Tooltip in the share view: "Truck or bus · 3.9% of pedestrian admissions (594) · 8.0% of pedestrian bed days (13,046)". The data table shows the current measure (cells "3.9% / 8.0%" in the share view).
+- **Switch measure (v2.0, task 2.5; v3.3 form):** a segmented toggle labelled "Measure": "Days per case" (default) | "Share of cases vs bed days" (`chartState.d.measure`: `"perCase"` | `"share"`). The share view is a **dumbbell chart**: per vehicle, a blue point at its share of pedestrian admissions joined by a grey connector to an orange point at its share of pedestrian bed days, so a vehicle that causes few cases but long stays shows a long gap (trucks and buses: 3.9% → 8.0%). The points move between the two forms (keyed, 600 ms). All ages uses `case_share_pct` / `bed_day_share_pct`; one age group uses the within-group shares of §2.2. The x domain is fixed per measure. Label after the dumbbell (or before it when it reaches the right half): "3.9% of cases → 8.0% of bed days" (phones: "3.9% → 8.0%"). A legend (Share of pedestrian admissions, Share of pedestrian bed days) shows only in the share view. Annotation under the truck row: "Bed-day share {ratio}× its share of cases" (phones: "{ratio}× its share of cases"). The small-numbers rule, the age select and the fixed vehicle order stay. The data table shows the current measure.
 - **Reader's age group (v2.0, task 2.1):** when `siteState.ageGroup` is set on load or by `agechange`, `chartState.d.ageGroup` takes it and the select shows it; the reader can still choose another group.
 
 ### 4.E Story 3 — `chart-e-season.js` (RQ6)
 - Title: "Winter is the peak season for pedestrian admissions". Subtitle: "Admissions index, 100 = average season, 2011–2019" / "Pedestrian share of road-injury admissions, summer and winter, 2011–2021".
 - Data: `season_2011_2019.csv`, `season_by_year.csv`. Season order: Summer (Dec–Feb), Autumn (Mar–May), Winter (Jun–Aug), Spring (Sep–Nov).
 - Control: segmented toggle "Average" (default) | "Year by year".
-- **Average view:** grouped bars per season: blue = pedestrians `ped_index`, grey = all road injuries `all_index`. y: 0 to 125. Reference line at 100, named in the HTML legend ("Average season = 100", line swatch) because an in-chart label collided with the bars at every width. Annotation "+12%" above the winter pedestrian bar (computed from `ped_index` − 100). Legend: Pedestrians, All road injuries, Average season = 100.
-- **Year-by-year view:** dumbbell chart, one row per year (2011 top → 2021 bottom). x: `ped_share_pct`, from 1 point below the lowest value to 1 point above the highest (whole percentages). Grey dot = summer, blue dot = winter, light grey connector. Legend: Summer, Winter. Annotation: "Winter above summer in all 11 years" (computed count).
+- **Average view (v3.3): seasonal cycle chart.** One line per series across Summer → Autumn → Winter → Spring (blue = pedestrians `ped_index`, grey = all road injuries `all_index`), points at each season, the series named at the line ends, the winter values written beside their points; a dashed reference line at 100 labelled "Average season = 100". y: from 80 (or lower) to 120 (or higher), `nice()`; an index, so not a bar and not from zero. The series buttons (task 2.8) show or hide each line.
+- **Year-by-year view (v3.3): heatmap.** One row per year (2011 top → 2021 bottom), one column per season, each cell coloured by `ped_share_pct` on one sequential blue scale (light to dark) and labelled with its value (white text on the dark cells), so colour is never the only cue. The winter column is the darkest in every year. The selected year's row has an ink outline and a bold year; the year slider and Play (task 2.7) move it. Each row is one focusable button (11 tab stops) whose label reads the four seasons; Enter or Space selects it. Legend: a stepped five-swatch ramp, "Lower share … Higher share".
 - Switching views cross-fades the two groups (600 ms; 0 with reduced motion).
 - Tooltips: Average "Winter · Pedestrian admissions index 112.2 · all road injuries 95.3 · 6,756 pedestrian admissions"; Year "2016 · Winter 8.6% · Summer 6.2%".
 
 ### 4.F Story 4 — `chart-f-young.js` (RQ7)
 - Title: "Walking is a large share of road injuries for young children". Subtitle: "Pedestrians as a share of each age group's road-injury admissions, 2021".
 - Data: `age_story_2021.csv`.
-- Bars (blue) per age group, y 0 to 20%. Reference line at the all-ages share ("All ages 5.9%"): label above the line over the 26–39 group on ≥ 768 px; below 768 px the label moves to the empty top-right corner with a short line sample, because it collided with the value labels. Value labels on bars.
+- **Share view (v3.3): waffles.** One 10 × 10 waffle per age group, one square = 1% of that group's road-injury admissions, filled in blue for the pedestrian share (rounded to whole squares, filled from the bottom row up; the exact share is written below), plus a grey "All ages" waffle ({share_all}) as the comparison. Eight in a row on desktop, four per row on phones. Each waffle is one focusable mark: "0–7 yrs: 123 of 707 road-injury admissions were pedestrians, 17.4%". The reader's age group: the other waffles fade to 35%. **Rate view:** the bars of admissions per 100,000 people stay (the site keeps two bar charts on purpose: chart C and this rate view).
 - Tooltip: "0–7 yrs · 17.4% of road-injury admissions were pedestrians · 123 pedestrian admissions of 707".
 - Annotation on 0–7: "3× the all-ages share" (computed, rounded to whole number).
 
@@ -268,23 +266,23 @@ Kicker "Part B · Story 4 · Children and young people". Age status line under t
 
 ## 5. Visual design (`css/base.css`)
 
-v2.1: the site has **one design system**, the team's shared stylesheet from Huy's page prototype. `css/base.css` part 1 is that stylesheet, unchanged; part 2 adds only what the prototype has no style for (the Part A / Part B story lists, the age picker's status line, the Home call to action, three numbers and story map, chart A's checkbox, legend swatches for bed days). Change part 1 only together with Huy, so every page stays the same.
+v3.2, "the printed report": the site reads like a printed report in two inks on a neutral ground. White and a light warm grey carry the page (header, openings, cards, footer); the only colours are the two data inks (blue = admissions, orange = bed days), so colour always means data. There are no photographs: every picture on the site is drawn from the data (the 62 beds, the formula figure, the calculator's ward, the charts). House rules: no shadows on things at rest, no gradients, no thin divider rules outside tables, headlines of two lines or fewer.
 
 ```
---surface: #ffffff;    --background: #f6f8fa;  --wash: #edf3f8;
---ink: #172532;        --muted: #526171;       --line: #d4dce3;
---accent: #2167ab;     --orange: #b65737;      --grey: #6e797d;
---focus: #7040aa;      --radius: 12px;
-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif
+--paper: #ffffff;  --tone: #f0efec;  --tone-2: #e2e1dd;  --soot / --ink: #0f0f0f;  --muted: #555555 (7.5:1)
+--blue: #1f5aa6 (6.8:1);  --orange: #bd5126 (4.8:1, white text on it 4.8:1);  --grey: #858c90 (3.4:1)
+--f-display: "Young Serif";  --f-text: "Source Serif 4"   (self-hosted woff2 in fonts/, SIL Open Font License)
+sizes: --step-small 16–17 px · --step-body 18–21 · --step-lead 21–30 · --step-head 32–64 · --step-display 45–100 · --step-xl 58–150
+grid: .container (max 1280 px, margins 20–52 px) and one 12-column grid (.grid12); every block starts on the same left edge
 ```
-- Page frame: `<main class="wrap">` (max 1120 px, 64 px top padding), `<div class="intro">` (or `<article class="intro">` on story pages) holding the content.
-- Page opening: `.eyebrow` (blue uppercase, e.g. "Part A / Story 1"), `h1` (`clamp(2.6rem, 5vw, 4.75rem)`), `.lead`, then `.hero-evidence`: a `.metric` card (`<small>LABEL</small><p><strong>number</strong> <span>unit</span></p>`, optional blue `<b>` figure) next to a `.question-card` (`<small>THE QUESTION</small><h2>…</h2><p>…</p>`).
-- Story pages: opening → chart `.panel` (§4.0) → `aside.insight` ("What can be done" or "What the data can say").
-- Controls: `.controls` buttons and selects 44 px high; pressed buttons (`aria-pressed="true"`) are `--ink` with white text.
-- Home: `.cta` (dark button link), the three numbers as `.hero-evidence.kpi-row` metric cards, the age picker in a `.panel`, the story map as `.panel.reading` with `.method-grid.story-grid` cards.
-- Chart colours (`COLORS` in shared-constants.js, the same values): blue `#2167ab` = admissions, orange `#b65737` = bed days, grey `#6e797d` = comparison. Chart text 12–13 px; bar values bold 13 px; reference lines dashed `#52616a`.
-- Reader's age-group band in charts (v2.0): `#e3edf6` (`COLORS.highlight`) behind the marks, plus a bold axis label, so the marking never depends on the band's colour alone.
-- Contrast (checked against white): `--ink` 15.6:1; `--muted` 6.4:1; blue 5.8:1, orange 4.8:1, grey 4.5:1 (graphical objects ≥ 3:1, WCAG 2.1 SC 1.4.11).
+- Header: one white bar with a hairline under it (§3.0.1); the nav moves to its own row below 1280 px. Footer: `--tone`, the name at display size, then the team (columns 1–5) and the links (7–12) (§3.0.2).
+- Opening (every page but Home, on the white ground): `h1` (lines wrapped in `.title-line` for the entrance), `.standfirst` (the finding), `.text-col`, the age status line in columns 1–7; the page's key figure in a `.figure-tile` (orange for bed-day pages, blue for case pages) in columns 9–12. The number counts up from zero once (`data-count-up`).
+- Make a guess first (`section.predict`, `js/predict.js`): a filled card, the question (`h2`) in columns 1–5 and the answer in 7–12. Choice questions show their options as buttons; slider questions take a percentage with Reveal and "Skip, show me". After the answer, every option shows its real value as a bar (data ink for the answer and the reader's pick, grey for the rest) and a status line says the answer and the pick. Only shown with scripts.
+- Chart panel (`section.panel`), the same on every page: `.panel-head` (title `h2`, period line) → `.toolbar` (a filled bar: controls on the left, legend on the right) → `.annotation` (the reading box, set off by a 4 px ink bar) → the chart at full width → `.panel-foot` (caption, data links, data table). Data tables scroll inside a focusable region on phones.
+- Response band (`aside.response`, light tone): "What can be done" / "What the data can say" in columns 1–4, the text in 5–11. About uses the same two columns for each section.
+- Motion: page titles rise line by line; blocks marked `data-reveal` rise in turn as they enter the view; large figures count up; the 62 beds fill one by one; the guess bars grow; the Home colour fields widen to their shares; controls respond on press. All of it stops under `prefers-reduced-motion` and the "Reduce motion" reading setting, and nothing is hidden unless scripts run (`html.js`). Count-ups never change the real number: an aria-hidden copy counts while the number itself is visually hidden.
+- Reading settings: larger text (120%), higher contrast (darker notes and gridlines, comparison series drawn as outlines), reduce motion.
+- CSS and JS links carry the site version (`?v=3.2`), so browsers fetch new files after each release.
 
 ---
 
@@ -310,6 +308,11 @@ js/helpers.js                  shared chart helpers: getChartSize, prefersReduce
                                show/hide/position, makeInteractive, buildDataTable, revealOnce, showChartMessage,
                                fillStats (data-stat spans)
 js/site-components.js          (Huy) breadcrumb, story pager, glossary popovers
+js/predict.js                  (v3.1) "make a guess first": loads the one CSV a question needs, builds the choice
+                               buttons or the slider, shows the real values beside the guess, fires "predictreveal"
+js/chart-home-beds.js          (v3.1) Home: the 62 beds, the two colour fields (after the guess), and the figure
+                               bed days = cases × days per case
+js/huy-stories.js              (Huy) charts E and F and the beds-freed calculator on Huy's pages
 js/chart-a-big-picture.js      drawChartA() / updateChartA()
 js/chart-b-bridge.js           drawChartB() / highlightAgeB()
 js/chart-c-age-rates.js        drawChartC() / updateChartC()
@@ -327,7 +330,8 @@ js/load-data.js                loads and validates only the CSVs this page needs
 
 ```
 lib/d3.v7.min.js → js/shared-constants.js → js/helpers.js → js/site-components.js (once it exists)
-  → this page's chart files → js/interactions.js → js/load-data.js
+  → js/predict.js (pages with a guess) → this page's chart files → js/interactions.js → js/load-data.js
+  (Huy's pages: … → js/interactions.js → js/huy-stories.js, without load-data.js)
 ```
 
 | Page | Chart files | CSVs loaded (by `load-data.js`) |
@@ -409,6 +413,7 @@ Phillips, R. O., Ulleberg, P., & Vaa, T. (2011). Meta-analysis of the effect of 
 RAA. (2025, April 4). *Switch on your headlights as clocks switch back*.
 Simmons, S. M., Caird, J. K., Ta, A., Sterzer, F., & Hagel, B. E. (2020). Plight of the distracted pedestrian. *Injury Prevention, 26*(2), 170–176. https://doi.org/10.1136/injuryprev-2019-043426
 Western, M. J., Withall, J., Sheppard, R., Greaves, C., Hillsdon, M., & Stathi, A. (2025). Why didn't the senior citizen cross the road? *Age and Ageing*. https://doi.org/10.1093/ageing/afaf345
+Kim, Y.-S., Reinecke, K., & Hullman, J. (2017). Explaining the gap: Visualizing one's predictions improves recall and comprehension of data. In *Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems* (pp. 1375–1386). ACM. https://doi.org/10.1145/3025453.3025592 (cited for the guess-first questions)
 
 ---
 

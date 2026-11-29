@@ -1,11 +1,13 @@
 /* File: js/chart-d-vehicle.js
  * Purpose: Chart D (Story 2, heavier vehicles, RQ5) – average bed days per pedestrian admission by the vehicle that
- *          hit them, 2016–2021, for all ages or one age group chosen in a select menu. A toggle switches to the
- *          share of pedestrian admissions and of bed days caused by each vehicle (SPEC.md §4.D).
+ *          hit them, 2016–2021, as a lollipop chart (a stem from zero and a point), for all ages or one age group
+ *          chosen in a select menu. A toggle turns it into a dumbbell chart: each vehicle's share of pedestrian
+ *          admissions (blue point) joined to its share of bed days (orange point), so a vehicle that causes few cases
+ *          but long stays shows as a long gap (SPEC.md §4.D). The points move between the two forms.
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
 
-// The two measures (SPEC §4.D): days per case (one orange bar per vehicle) or shares (a blue and an orange bar)
+// The two measures (SPEC §4.D): days per case (one orange lollipop per vehicle) or shares (a blue–orange dumbbell)
 const MEASURES_D = {
   perCase: {
     subtitle: "Average bed days per pedestrian admission by the vehicle that hit them, 2016–2021",
@@ -20,7 +22,8 @@ const MEASURES_D = {
       "Share of pedestrian admissions / share of bed days by vehicle and age group, 2016–2021 (KNIME part 7; shares within each age group computed in the browser)",
   },
 };
-const BAR_GAP_D = 2; // px between the two bars of one vehicle in the share view (SPEC §4.0)
+const DOT_RADIUS_D = 7; // px: the points of the lollipops and dumbbells (larger than line points, as they carry values)
+const LABEL_GAP_D = 8; // px between a point and its value label
 
 // Totals over every counterparty of one age group: the denominators of the within-group shares (SPEC §2.2)
 const ageTotalsD = (ageGroup) => {
@@ -73,7 +76,7 @@ const drawChartD = () => {
   const { inner } = createChartSvg(
     "chart-d",
     size,
-    "Horizontal bar chart of average bed days per pedestrian admission, or of shares of admissions and bed days, by the vehicle that hit them, 2016 to 2021",
+    "Lollipop chart of average bed days per pedestrian admission, or dumbbell chart of shares of admissions and bed days, by the vehicle that hit them, 2016 to 2021",
     `Stays get longer as vehicles get heavier: ${car ? formatters.dec1(car.perCase) : "–"} days after being hit by a car, ute or van and ${truck ? formatters.dec1(truck.perCase) : "–"} days after a truck or bus.`,
   );
 
@@ -115,7 +118,7 @@ const drawChartD = () => {
     .select(".domain")
     .attr("stroke", COLORS.ink2);
 
-  inner.append("g").attr("class", "bars");
+  inner.append("g").attr("class", "vehicle-marks");
   inner.append("g").attr("class", "labels");
   inner.append("text").attr("class", "chart-annotation annotation-truck");
   inner.append("g").attr("class", "hits");
@@ -158,7 +161,7 @@ const updateChartD = (instant = false, atBaseline = false) => {
   const t = d3.transition().duration(instant ? 0 : duration()).ease(d3.easeCubicInOut);
   const mobile = isMobile();
   const barHeight = y.bandwidth();
-  const halfHeight = (barHeight - BAR_GAP_D) / 2;
+  const centre = (d) => y(d.label) + barHeight / 2;
 
   // Axis for the current measure (it changes only when the measure changes)
   const xAxis = inner.select(".x-axis");
@@ -174,47 +177,77 @@ const updateChartD = (instant = false, atBaseline = false) => {
     );
   xAxis.select(".axis-title").text(measure.axisTitle);
 
-  // Two keyed bars per vehicle, so switching measure morphs one orange bar into a blue + orange pair.
-  // Days per case: the orange bar is the whole row and the blue one is hidden. Shares: blue (admissions) on top,
-  // orange (bed days) below. Cells under MIN_CELL get no bar.
-  const barData = rows.flatMap((d) => [
-    {
-      id: `${d.key}|case`,
-      color: COLORS.admissions,
-      top: y(d.label),
-      height: share ? halfHeight : barHeight,
-      value: share && d.shown ? d.caseShare : 0,
-    },
-    {
-      id: `${d.key}|bed`,
-      color: COLORS.bedDays,
-      top: share ? y(d.label) + halfHeight + BAR_GAP_D : y(d.label),
-      height: share ? halfHeight : barHeight,
-      value: d.shown ? (share ? d.bedShare : d.perCase) : 0,
-    },
-  ]);
-  inner
-    .select(".bars")
-    .selectAll("path")
-    .data(barData, (b) => b.id)
-    .join("path")
-    .attr("fill", (b) => b.color)
+  // One keyed group per vehicle (a stem and two points), so switching measure moves the points instead of redrawing.
+  // Days per case: a lollipop, the stem from zero to the orange point; the blue point waits at zero, hidden.
+  // Shares: a dumbbell, the blue point at the share of admissions, the orange one at the share of bed days, joined by
+  // a grey connector. Cells under MIN_CELL get no marks.
+  const markData = rows.map((d) => {
+    if (!d.shown) return { id: d.key, cy: centre(d), shown: false };
+    const low = share ? Math.min(d.caseShare, d.bedShare) : 0;
+    const high = share ? Math.max(d.caseShare, d.bedShare) : d.perCase;
+    return {
+      id: d.key,
+      cy: centre(d),
+      shown: true,
+      x1: x(low),
+      x2: atBaseline ? x(low) : x(high),
+      caseX: share ? x(d.caseShare) : x(0),
+      bedX: atBaseline ? x(low) : x(share ? d.bedShare : d.perCase),
+      caseOpacity: share ? 1 : 0,
+    };
+  });
+  const marks = inner
+    .select(".vehicle-marks")
+    .selectAll("g.vehicle-mark")
+    .data(markData, (m) => m.id)
+    .join((enter) => {
+      const g = enter.append("g").attr("class", "vehicle-mark");
+      g.append("line").attr("class", "stem").attr("x1", 0).attr("x2", 0).attr("y1", (m) => m.cy).attr("y2", (m) => m.cy);
+      g.append("circle").attr("class", "point dot-case").attr("r", DOT_RADIUS_D).attr("fill", COLORS.admissions).attr("cx", 0).attr("cy", (m) => m.cy).style("opacity", 0);
+      g.append("circle").attr("class", "point dot-bed").attr("r", DOT_RADIUS_D).attr("fill", COLORS.bedDays).attr("cx", 0).attr("cy", (m) => m.cy);
+      return g;
+    })
+    .style("display", (m) => (m.shown ? null : "none"));
+  marks
+    .select(".stem")
+    .classed("is-connector", share)
     .transition(t)
-    .attr("d", (b) => barPathHorizontal(0, b.top, atBaseline ? 0 : x(b.value), b.height));
+    .attr("x1", (m) => m.x1)
+    .attr("x2", (m) => m.x2)
+    .attr("y1", (m) => m.cy)
+    .attr("y2", (m) => m.cy);
+  marks
+    .select(".dot-case")
+    .transition(t)
+    .attr("cx", (m) => m.caseX)
+    .attr("cy", (m) => m.cy)
+    .style("opacity", (m) => m.caseOpacity);
+  marks
+    .select(".dot-bed")
+    .transition(t)
+    .attr("cx", (m) => m.bedX)
+    .attr("cy", (m) => m.cy);
 
-  // Value labels at the bar ends ("22.0 days (n = 594)" or "3.9%"), or the small-numbers note instead of a bar
+  // Value labels: "22.0 days (n = 594)" after the lollipop point; "3.9% of cases → 8.0% of bed days" after the
+  // dumbbell, or before it when the dumbbell reaches the right half (so the label never runs off the chart).
+  // Small cells show "Fewer than 20 cases" instead of marks.
   const labelData = atBaseline
     ? []
-    : rows.flatMap((d) => {
-        if (!d.shown) return [{ id: `${d.key}|main`, cls: "too-few", x: 4, y: y(d.label) + barHeight / 2, text: "Fewer than 20 cases" }];
+    : rows.map((d) => {
+        if (!d.shown) return { id: d.key, cls: "too-few", x: 4, y: centre(d), anchor: "start", text: "Fewer than 20 cases" };
         if (!share) {
           const text = mobile ? `${formatters.dec1(d.perCase)} days` : `${formatters.dec1(d.perCase)} days (n = ${formatters.count(d.cases)})`;
-          return [{ id: `${d.key}|main`, cls: "value-label", x: x(d.perCase) + 6, y: y(d.label) + barHeight / 2, text }];
+          return { id: d.key, cls: "value-label", x: x(d.perCase) + DOT_RADIUS_D + LABEL_GAP_D, y: centre(d), anchor: "start", text };
         }
-        return [
-          { id: `${d.key}|case`, cls: "value-label", x: x(d.caseShare) + 6, y: y(d.label) + halfHeight / 2, text: formatters.pct1(d.caseShare) },
-          { id: `${d.key}|bed`, cls: "value-label", x: x(d.bedShare) + 6, y: y(d.label) + halfHeight + BAR_GAP_D + halfHeight / 2, text: formatters.pct1(d.bedShare) },
-        ];
+        const low = Math.min(d.caseShare, d.bedShare);
+        const high = Math.max(d.caseShare, d.bedShare);
+        const text = mobile
+          ? `${formatters.pct1(d.caseShare)} → ${formatters.pct1(d.bedShare)}`
+          : `${formatters.pct1(d.caseShare)} of cases → ${formatters.pct1(d.bedShare)} of bed days`;
+        const before = x(high) > size.innerWidth / 2;
+        return before
+          ? { id: d.key, cls: "value-label", x: x(low) - DOT_RADIUS_D - LABEL_GAP_D, y: centre(d), anchor: "end", text }
+          : { id: d.key, cls: "value-label", x: x(high) + DOT_RADIUS_D + LABEL_GAP_D, y: centre(d), anchor: "start", text };
       });
   inner
     .select(".labels")
@@ -223,12 +256,13 @@ const updateChartD = (instant = false, atBaseline = false) => {
     .join((enter) => enter.append("text").attr("x", (l) => l.x).attr("y", (l) => l.y))
     .attr("dy", "0.35em")
     .attr("class", (l) => l.cls)
+    .attr("text-anchor", (l) => l.anchor)
     .text((l) => l.text)
     .transition(t)
     .attr("x", (l) => l.x)
     .attr("y", (l) => l.y);
 
-  // Annotation under the truck bar, computed from the data. Days per case: how many times longer than a car (both
+  // Annotation under the truck row, computed from the data. Days per case: how many times longer than a car (both
   // groups must be large enough). Shares: how many times its share of cases its share of bed days is.
   const truck = rows.find((d) => d.key === "Heavy transport vehicle or bus");
   const car = rows.find((d) => d.key === "Car, pick-up truck or van");
