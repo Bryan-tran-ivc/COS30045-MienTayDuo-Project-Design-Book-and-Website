@@ -285,6 +285,8 @@ table,
   grid-column: 9 / 13;
   padding: 24px 24px 28px;
   color: var(--on-dark);
+  /* The number below is sized against the tile's own width (cqi), so it never runs into the right padding */
+  container-type: inline-size;
 }
 .figure-tile--orange {
   background: var(--orange);
@@ -294,7 +296,9 @@ table,
 }
 .figure-tile .figure-num {
   font-family: var(--f-display);
-  font-size: clamp(4rem, 2rem + 5vw, 7.5rem);
+  /* Grows with the window, but at most 32% of the tile's inner width: the widest figure ("17.4%") is about 3 em
+     wide, so it keeps clear of the padding on wide screens, where the window grows but the tile does not */
+  font-size: min(clamp(4rem, 2rem + 5vw, 7.5rem), 32cqi);
   line-height: 0.9;
   letter-spacing: -0.035em;
   white-space: nowrap;
