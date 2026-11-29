@@ -1,4 +1,4 @@
-/* File: js/shared-constants.js
+/* File: assets/js/shared-constants.js
  * Purpose: Every value the charts share – colours, sizes, breakpoints, durations, the small-numbers rule, fixed category
  *          orders, display labels, series-break notes, number formatters and the current state of each control.
  *          Chart files read from here so they contain no "magic numbers" (SPEC.md §6).

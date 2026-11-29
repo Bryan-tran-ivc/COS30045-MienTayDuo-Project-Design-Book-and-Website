@@ -1,4 +1,4 @@
-/* File: js/load-data.js
+/* File: assets/js/load-data.js
  * Purpose: Works out which KNIME output CSVs this page needs (its charts, the numbers in its text and any extra
  *          files listed for the page), loads only those, converts and validates them, computes the few values the
  *          browser calculates (SPEC.md §2.2), fills the numbers in the text, then draws each chart on the page whose

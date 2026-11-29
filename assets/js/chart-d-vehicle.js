@@ -1,4 +1,4 @@
-/* File: js/chart-d-vehicle.js
+/* File: assets/js/chart-d-vehicle.js
  * Purpose: Chart D (Story 2, heavier vehicles, RQ5) – average bed days per pedestrian admission by the vehicle that
  *          hit them, 2016–2021, as a lollipop chart (a stem from zero and a point), for all ages or one age group
  *          chosen in a select menu. A toggle turns it into a dumbbell chart: each vehicle's share of pedestrian

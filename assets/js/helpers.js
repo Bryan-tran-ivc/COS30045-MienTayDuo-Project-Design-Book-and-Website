@@ -1,4 +1,4 @@
-/* File: js/helpers.js
+/* File: assets/js/helpers.js
  * Purpose: Small helpers shared by all chart files: chart sizing, SVG creation with accessible title/description,
  *          motion settings, the shared tooltip, focusable marks, bar paths, axes, data tables, chart messages,
  *          reveal-on-scroll (revealOnce) and filling the data-driven numbers in the text.

@@ -1,4 +1,4 @@
-/* File: js/interactions.js
+/* File: assets/js/interactions.js
  * Purpose: Connects the page's controls to the charts (chart A checkbox, chart C and E toggles, chart D select),
  *          runs the shared navigation (the Part A / Part B story lists) and the header's reading settings (larger
  *          text, higher contrast, reduce motion; from Huy's prototype), Escape to close the tooltip or a story list,

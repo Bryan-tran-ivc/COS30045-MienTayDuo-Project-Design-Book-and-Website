@@ -1,4 +1,4 @@
-/* File: js/chart-c-age-rates.js
+/* File: assets/js/chart-c-age-rates.js
  * Purpose: Chart C (Story 1, older people, RQ4) – pedestrian bed days or admissions per 100,000 people by age group,
  *          2021, with a reference line at the all-ages rate. Toggles switch the measure and the order (age order or
  *          highest first); the reader's age group (SPEC §3.0.4) is marked.

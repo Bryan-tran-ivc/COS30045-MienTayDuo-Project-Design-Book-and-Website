@@ -1,4 +1,4 @@
-/* File: js/chart-home-beds.js
+/* File: assets/js/chart-home-beds.js
  * Purpose: The data figures on the Home page, all drawn from the 2021 row of pedestrian_share_by_year.csv and the
  *          all-road-injury totals: (1) the opening picture, one square per hospital bed filled every day; (2) the
  *          widths of the blue and orange fields follow the pedestrian shares of admissions and bed days, shown after

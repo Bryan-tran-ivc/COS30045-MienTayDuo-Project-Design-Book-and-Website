@@ -1,4 +1,4 @@
-/* File: js/predict.js
+/* File: assets/js/predict.js
  * Purpose: "Make a guess first": one short question before a story's chart. The reader answers (a choice between
  *          categories, or a percentage on a slider), then sees the real values from the data beside their guess.
  *          Predicting before looking helps readers notice and remember the gap between what they expected and what
