@@ -5,7 +5,8 @@
  *          out the prototype's own initAccessibility() call and nav highlighting.
  *          Colours come from COLORS and bars use the shared rounded bar path (helpers.js), so these charts follow the
  *          site's colour rule and mark style.
- * Project: COS30045 · Team MienTayDuo */
+ * Project: COS30045 · Team MienTayDuo
+ */
 // Wrapped in a function so its names (get, parse, initAccessibility, ...) do not clash with the shared scripts
 (() => {
 const order = ['0-7','8-16','17-25','26-39','40-64','65-74','75+'];

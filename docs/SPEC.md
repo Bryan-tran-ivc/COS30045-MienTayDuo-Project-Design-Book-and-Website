@@ -195,7 +195,7 @@ Kicker "Part B · Story 4 · Children and young people". Age status line under t
 - **Width:** charts are drawn at the container's real width (no fixed `viewBox` scaling), so text never shrinks below 12 px. Redraw on window resize (debounced 200 ms) without animation. Height: fixed per chart, with a smaller value below 768 px.
 - **Scales:** every bar starts at zero; the line chart's y-axis starts at zero. No dual axes. Gridlines light (`--grid`), axis text `--ink-2`, 12 px minimum.
 - **Marks (v3.0):** bars ≥ 8 px wide, a 4 px rounded data end and a square baseline (`BAR_CORNER`), 2 px gap between neighbouring bars; lines 2.5 px with round joins; points 8 px diameter with a 2 px surface-coloured ring; chart text Source Serif 4 at 13 px with tabular figures.
-- **Colour (one rule for the whole site):** blue `#1f5aa6` = admissions (how many cases); orange `#bd5126` = bed days (how long they stay); grey `#858c90` = comparison group (all road injuries, summer). Checked for colour-blind readers: blue/orange ΔE 21 under protanopia and 30 in normal vision; the grey is a neutral on purpose, lighter than the blue (ΔE 21 in normal vision). Text never uses series colours.
+- **Colour (one rule for the whole site):** blue `#1f5aa6` = admissions (how many cases); orange `#bd5126` = bed days (how long they stay); grey `#7f868a` = comparison group (all road injuries, summer). Checked for colour-blind readers: blue/orange ΔE 21 under protanopia and 30 in normal vision; the grey is a neutral on purpose, lighter than the blue (ΔE 21 in normal vision). Text never uses series colours.
 - **Labels:** selective direct labels (line ends, bar values); one annotation per chart that states its finding in words.
 - **Tooltips:** one shared tooltip element (`#tooltip`, `role="tooltip"`). Shown on `mouseenter`/`mousemove` and on keyboard `focus` of a mark; hidden on `mouseleave`, `blur` and Escape. Content: bold heading, value with unit, group/year, and number of admissions behind the mark. Positioned near the pointer (or the focused mark), kept inside the viewport.
 - **Focusable marks:** each data mark has `tabindex="0"` and an `aria-label` that reads like the tooltip. Focus outline visible (2–3 px `--focus`).
@@ -272,7 +272,7 @@ v3.2, "the printed report": the site reads like a printed report in two inks on 
 
 ```
 --paper: #ffffff;  --tone: #f0efec;  --tone-2: #e2e1dd;  --soot / --ink: #0f0f0f;  --muted: #555555 (7.5:1)
---blue: #1f5aa6 (6.8:1);  --orange: #bd5126 (4.8:1, white text on it 4.8:1);  --grey: #858c90 (3.4:1)
+--blue: #1f5aa6 (6.8:1);  --orange: #bd5126 (4.8:1, white text on it 4.8:1);  --grey: #7f868a (3.7:1; 3.2:1 on tone)
 --f-display: "Young Serif";  --f-text: "Source Serif 4"   (self-hosted woff2 in assets/fonts/, SIL Open Font License)
 sizes: --step-small 16–17 px · --step-body 18–21 · --step-lead 21–30 · --step-head 32–64 · --step-display 45–100 · --step-xl 58–150
 grid: .container (max 1280 px, margins 20–52 px) and one 12-column grid (.grid12); every block starts on the same left edge

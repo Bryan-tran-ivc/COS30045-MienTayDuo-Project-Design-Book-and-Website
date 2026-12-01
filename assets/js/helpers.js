@@ -133,15 +133,36 @@ const positionTooltip = (event, element) => {
   tip.style.top = `${y}px`;
 };
 
+// A11Y (WCAG 1.4.13 Content on hover or focus): after the pointer leaves a mark the tooltip waits briefly, so the
+// pointer can move onto it to read or select its text; it stays while hovered and hides when the pointer leaves it.
+// Escape still dismisses it (interactions.js).
+const TOOLTIP_HIDE_DELAY = 300; // ms
+let tooltipHideTimer = null;
+
 const showTooltip = (event, element, html) => {
   const tip = document.getElementById("tooltip");
+  clearTimeout(tooltipHideTimer);
   tip.innerHTML = html;
+  tip.style.pointerEvents = "none"; // while a mark is hovered the pointer passes through, so scrubbing never stalls
   tip.hidden = false;
   positionTooltip(event, element);
+  if (!tip.dataset.hoverable) {
+    tip.dataset.hoverable = "true";
+    tip.addEventListener("mouseenter", () => clearTimeout(tooltipHideTimer));
+    tip.addEventListener("mouseleave", () => hideTooltip());
+  }
 };
 
 const hideTooltip = () => {
+  clearTimeout(tooltipHideTimer);
   document.getElementById("tooltip").hidden = true;
+};
+
+// Hides the tooltip after a short delay unless the pointer moves onto it first
+const hideTooltipSoon = () => {
+  clearTimeout(tooltipHideTimer);
+  document.getElementById("tooltip").style.pointerEvents = "auto"; // now the pointer can land on it
+  tooltipHideTimer = setTimeout(hideTooltip, TOOLTIP_HIDE_DELAY);
 };
 
 // Makes every element in a selection focusable and gives it hover + keyboard tooltips.
@@ -159,7 +180,11 @@ const makeInteractive = (selection, { htmlFor, labelFor, onEnter, onLeave }) => 
     .on("mousemove", function (event) {
       positionTooltip(event, this);
     })
-    .on("mouseleave blur", function (event, d) {
+    .on("mouseleave", function (event, d) {
+      hideTooltipSoon(); // the pointer may be on its way to the tooltip
+      if (onLeave) onLeave(event, d, this);
+    })
+    .on("blur", function (event, d) {
       hideTooltip();
       if (onLeave) onLeave(event, d, this);
     });

@@ -162,7 +162,7 @@ const buildChoice = (section, body, question, rows, id) => {
       });
       result.text(
         `${top.label}: ${question.format(top.value)} ${question.unit}. ` +
-          (pick === top ? "You picked it." : `You picked ${pick.label} (${question.format(pick.value)}).`),
+        (pick === top ? "You picked it." : `You picked ${pick.label} (${question.format(pick.value)}).`),
       );
       result.node().focus({ preventScroll: true });
       markRevealed(section, id);

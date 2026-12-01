@@ -13,8 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0f0f'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%231f5aa6'/%3E%3Crect x='8' y='5' width='5' height='8' fill='%23bd5126'/%3E%3C/svg%3E" />
     <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.7.1" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.1" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.7.4" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.4" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -157,14 +157,14 @@
         <div class="container">
           <figure class="before-after" data-before-after>
             <h3>Time and space to cross</h3>
-            <div class="ba-frame">
+            <div class="ba-frame" style="--pos: 62%">
               <img class="ba-after" src="assets/img/photos/story1-after-older-couple-crossing.jpg" alt="After: an older couple walk across a marked crossing at a signal-controlled city intersection, with the traffic stopped." loading="lazy" decoding="async" />
               <img class="ba-before" src="assets/img/photos/story1-before-older-man-busy-street.jpg" alt="Before: an older man with a walking stick crosses a busy street on a zebra crossing while traffic streams past him in a blur." loading="lazy" decoding="async" />
               <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
               <span class="ba-tag ba-tag--after" aria-hidden="true">After</span>
               <div class="ba-divider" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 30 18" aria-hidden="true" focusable="false"><path d="M9 2 2 9l7 7M21 2l7 7-7 7" /></svg></span></div>
               <!-- A11Y: keyboard control for the comparison: arrow keys move the divider -->
-              <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare before and after: lower shows more of after the change, higher shows more of before" />
+              <input class="ba-range" type="range" min="0" max="100" step="1" value="62" aria-label="Compare before and after: lower shows more of after the change, higher shows more of before" />
             </div>
             <figcaption class="ba-caption">
               <p><strong>Before:</strong> an older man with a walking stick crosses a busy street while traffic streams past on both sides.</p>
@@ -228,11 +228,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.7.1"></script>
-    <script src="assets/js/helpers.js?v=3.7.1"></script>
-    <script src="assets/js/predict.js?v=3.7.1"></script>
-    <script src="assets/js/charts/chart-c-age-rates.js?v=3.7.1"></script>
-    <script src="assets/js/interactions.js?v=3.7.1"></script>
-    <script src="assets/js/load-data.js?v=3.7.1"></script>
+    <script src="assets/js/shared-constants.js?v=3.7.4"></script>
+    <script src="assets/js/helpers.js?v=3.7.4"></script>
+    <script src="assets/js/predict.js?v=3.7.4"></script>
+    <script src="assets/js/charts/chart-c-age-rates.js?v=3.7.4"></script>
+    <script src="assets/js/interactions.js?v=3.7.4"></script>
+    <script src="assets/js/load-data.js?v=3.7.4"></script>
   </body>
 </html>

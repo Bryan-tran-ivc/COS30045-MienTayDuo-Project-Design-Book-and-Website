@@ -66,11 +66,13 @@ const drawChartC = () => {
   if (mobile) xAxis.append("text").attr("class", "axis-title").attr("x", size.innerWidth / 2).attr("y", 40).attr("text-anchor", "middle").text("Age group (years)");
 
   inner.append("g").attr("class", "bars");
-  inner.append("g").attr("class", "value-labels");
+  // The reference line is drawn before the value labels, so a label that sits on the line stays readable (its
+  // white halo, visualisation.css, covers the dashes under it)
   const ref = inner.append("g").attr("class", "reference");
   ref.append("line").attr("class", "ref-line").attr("x1", 0).attr("x2", size.innerWidth);
   ref.append("line").attr("class", "ref-line ref-sample"); // short line sample next to the label on phones
   ref.append("text").attr("class", "ref-label");
+  inner.append("g").attr("class", "value-labels");
   inner.append("text").attr("class", "chart-annotation annotation-75");
   inner.append("g").attr("class", "hits");
 

@@ -13,9 +13,7 @@
    navigation falls back to the system's rounded or plain sans-serif (see --f-ui). */
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&display=swap");
 
-/* ======================================================================================================
-   1. Fonts (self-hosted, SIL Open Font License: see fonts/OFL-*.txt)
-   ====================================================================================================== */
+/* 1. Fonts (self-hosted, SIL Open Font License: see fonts/OFL-*.txt) */
 @font-face {
   font-family: "Young Serif";
   src: url("../fonts/young-serif-400.woff2") format("woff2");
@@ -23,6 +21,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Source Serif 4";
   src: url("../fonts/source-serif-4.woff2") format("woff2");
@@ -30,6 +29,7 @@
   font-style: normal;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Source Serif 4";
   src: url("../fonts/source-serif-4-italic.woff2") format("woff2");
@@ -38,10 +38,7 @@
   font-display: swap;
 }
 
-/* ======================================================================================================
-   2. Tokens. Colour rule (SPEC §4.0): blue = admissions, orange = bed days, grey = comparison. Those two inks are
-   the only colours on the site, so colour always means data.
-   ====================================================================================================== */
+/* 2. Tokens. Colour rule (SPEC §4.0): blue = admissions, orange = bed days, grey = comparison. Those two inks are the only colours on the site, so colour always means data.*/
 :root {
   /* Ground, ink and the one tone step between surfaces */
   --paper: #ffffff;
@@ -49,16 +46,23 @@
   --tone-2: #e2e1dd;
   --soot: #0f0f0f;
   --ink: #0f0f0f;
-  --muted: #555555; /* 7.5:1 on paper: secondary notes only */
+  --muted: #555555;
+  /* 7.5:1 on paper: secondary notes only */
   --on-dark: #ffffff;
-  --on-dark-muted: #b9b9b9; /* 10:1 on soot */
-  --line: #d9d8d3; /* the one hairline: under the header */
+  --on-dark-muted: #b9b9b9;
+  /* 10:1 on soot */
+  --line: #d9d8d3;
+  /* the one hairline: under the header */
 
   /* The two data inks and the comparison grey (checked for colour-blind readers: ΔE 21 under protanopia, 30 in normal vision) */
-  --blue: #1f5aa6; /* admissions, 6.8:1 on paper */
-  --orange: #bd5126; /* bed days, 4.8:1 on paper */
-  --grey: #858c90; /* comparison (all road injuries, summer), 3.4:1 on paper */
-  --blue-wash: #e4ecf6; /* band behind the reader's age group in charts */
+  --blue: #1f5aa6;
+  /* admissions, 6.8:1 on paper */
+  --orange: #bd5126;
+  /* bed days, 4.8:1 on paper */
+  --grey: #7f868a;
+  /* comparison (all road injuries, summer): 3.7:1 on paper, 3.2:1 on the tone of the guess cards */
+  --blue-wash: #e4ecf6;
+  /* band behind the reader's age group in charts */
 
   /* A11Y: focus ring, 3px, visible on paper (ink) and on dark fields (white) */
   --focus: #0f0f0f;
@@ -67,37 +71,45 @@
   /* Type: one display face, one text face; five sizes do the visible work */
   --f-display: "Young Serif", Georgia, "Times New Roman", serif;
   --f-text: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --f-ui: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* navigation */
-  --step-small: clamp(1rem, 0.97rem + 0.1vw, 1.0625rem); /* 16–17 px: notes, captions, legal */
-  --step-body: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem); /* 18–21 px: running text */
-  --step-lead: clamp(1.3125rem, 1.12rem + 0.75vw, 1.875rem); /* 21–30 px: standfirsts and statements */
-  --step-head: clamp(2rem, 1.25rem + 3.1vw, 4rem); /* 32–64 px: section headings */
-  --step-display: clamp(2.8rem, 0.8rem + 5.6vw, 6.25rem); /* 45–100 px: page titles (the longest word, "pedestrians", fits the column) */
-  --step-xl: clamp(3.6rem, 1rem + 10.4vw, 9.4rem); /* 58–150 px: the Home title and the big figures */
+  --f-ui: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* navigation */
+  --step-small: clamp(1rem, 0.97rem + 0.1vw, 1.0625rem);
+  /* 16–17 px: notes, captions, legal */
+  --step-body: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
+  /* 18–21 px: running text */
+  --step-lead: clamp(1.3125rem, 1.12rem + 0.75vw, 1.875rem);
+  /* 21–30 px: standfirsts and statements */
+  --step-head: clamp(2rem, 1.25rem + 3.1vw, 4rem);
+  /* 32–64 px: section headings */
+  --step-display: clamp(2.8rem, 0.8rem + 5.6vw, 6.25rem);
+  /* 45–100 px: page titles (the longest word, "pedestrians", fits the column) */
+  --step-xl: clamp(3.6rem, 1rem + 10.4vw, 9.4rem);
+  /* 58–150 px: the Home title and the big figures */
 
   /* Grid: one pair of margins, one column line at 42% of the content width */
   --margin: clamp(20px, 3.4vw, 52px);
   --gutter: clamp(20px, 2.6vw, 40px);
   --max: 1280px;
-  --section: clamp(88px, 10vw, 168px); /* gap between sections: larger than any gap inside one */
+  --section: clamp(88px, 10vw, 168px);
+  /* gap between sections: larger than any gap inside one */
 
   /* Motion (SPEC §4.0 keeps 600 ms for chart transitions; these are for the page) */
   --ease-out: cubic-bezier(0.16, 0.84, 0.28, 1);
   --t-fast: 160ms;
 }
 
-/* ======================================================================================================
-   3. Base
-   ====================================================================================================== */
+/* 3. Base */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
 body {
   margin: 0;
   background: var(--paper);
@@ -109,11 +121,13 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
+
 h1,
 h2,
 h3 {
@@ -124,29 +138,36 @@ h3 {
   line-height: 0.98;
   text-wrap: balance;
 }
+
 h3 {
   font-size: var(--step-lead);
   line-height: 1.15;
 }
+
 p {
   margin: 0;
 }
+
 a {
   color: inherit;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
 }
+
 a:hover {
   text-decoration-thickness: 3px;
 }
+
 strong,
 b {
   font-weight: 650;
 }
+
 ::selection {
   background: var(--soot);
   color: var(--paper);
 }
+
 .figure-num,
 output,
 table,
@@ -154,19 +175,23 @@ table,
 [data-stat] {
   font-variant-numeric: tabular-nums lining-nums;
 }
+
 /* A11Y: one visible focus ring everywhere; white on dark fields */
 :where(a, button, select, input, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
+
 :where(.figure-tile, .ink-band, .story-row.is-yours) :where(a, button, select, input, summary, [tabindex]):focus-visible,
 .story-row.is-yours:focus-visible {
   outline-color: var(--focus-on-dark);
 }
+
 /* A11Y: hidden content stays out of the visual and keyboard flow */
 [hidden] {
   display: none !important;
 }
+
 /* A11Y: skip link, the first focusable element on every page */
 .skip {
   position: absolute;
@@ -178,10 +203,12 @@ table,
   color: var(--ink);
   font-size: 1rem;
 }
+
 .skip:focus {
   left: 12px;
   top: 12px;
 }
+
 /* A11Y: text for screen readers only */
 .sr-only {
   position: absolute;
@@ -195,98 +222,113 @@ table,
   border: 0;
 }
 
-/* ======================================================================================================
-   4. Grid: one container and one 12-column grid. Every page shares the same left edge; text keeps a reading
-   measure, charts take the full width.
-   ====================================================================================================== */
+/* 4. Grid: one container and one 12-column grid. Every page shares the same left edge; text keeps a reading measure, charts take the full width. */
 .container {
   width: 100%;
   max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--margin);
 }
+
 .grid12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
 }
+
 .section {
   padding-top: var(--section);
 }
-.text-col p + p {
+
+.text-col p+p {
   margin-top: 1em;
 }
+
 .text-col p,
 .text-col li {
   max-width: 64ch;
 }
+
 .lead {
   max-width: 46ch;
   font-size: var(--step-lead);
   line-height: 1.35;
 }
+
 .muted {
   color: var(--muted);
 }
+
 .section-head h2 {
   max-width: 22ch;
   font-size: var(--step-head);
 }
+
 .section-head .lead {
   margin-top: 20px;
 }
+
 /* Two columns used on every page for a heading and its text: the heading in columns 1–4, the text in 5–11 */
-.label-grid > h2,
-.label-grid > .label {
+.label-grid>h2,
+.label-grid>.label {
   grid-column: 1 / 5;
 }
-.label-grid > .body {
+
+.label-grid>.body {
   grid-column: 5 / 12;
 }
 
-/* ======================================================================================================
-   7. Page opening (every page but Home): the title and its finding on the left and the page's one large figure on
-   the right, in its data ink (orange = bed days, blue = cases), on the same neutral ground as the rest of the page
-   ====================================================================================================== */
+/* 7. Page opening (every page but Home): the title and its finding on the left and the page's one large figure on
+  the right, in its data ink (orange = bed days, blue = cases), on the same neutral ground as the rest of the page */
 .opening {
   padding-block: clamp(48px, 6vw, 88px) 0;
 }
+
 .opening-grid {
   align-items: end;
   row-gap: 40px;
 }
+
 .opening-text {
   grid-column: 1 / 8;
 }
+
 .opening-text.is-wide {
   grid-column: 1 / 11;
 }
+
 .opening h1 {
   font-size: var(--step-display);
   line-height: 0.92;
   letter-spacing: -0.03em;
 }
+
 .opening .standfirst {
   margin-top: 28px;
   max-width: 40ch;
   font-size: var(--step-lead);
   line-height: 1.32;
 }
+
 .opening .text-col {
   margin-top: 18px;
   color: var(--muted);
 }
+
 .opening .text-col p {
   max-width: 58ch;
 }
+
 .age-status {
   margin-top: 18px;
   font-size: var(--step-small);
   color: var(--muted);
 }
+
 .age-status strong {
   color: var(--ink);
 }
+
 .figure-tile {
   grid-column: 9 / 13;
   padding: 24px 24px 28px;
@@ -294,12 +336,15 @@ table,
   /* The number below is sized against the tile's own width (cqi), so it never runs into the right padding */
   container-type: inline-size;
 }
+
 .figure-tile--orange {
   background: var(--orange);
 }
+
 .figure-tile--blue {
   background: var(--blue);
 }
+
 .figure-tile .figure-num {
   font-family: var(--f-display);
   /* Grows with the window, but at most 32% of the tile's inner width: the widest figure ("17.4%") is about 3 em
@@ -309,11 +354,13 @@ table,
   letter-spacing: -0.035em;
   white-space: nowrap;
 }
+
 .figure-tile .figure-caption {
   margin-top: 14px;
   font-size: var(--step-body);
   line-height: 1.4;
 }
+
 /* "Clear" in the age status line reads like a link */
 .link-button {
   padding: 0;
@@ -327,23 +374,24 @@ table,
   cursor: pointer;
 }
 
-/* ======================================================================================================
-   8. Home opening: the title across the page, then the sentence and the action on the left and the picture of the
-   62 beds on the right (drawn from the data by chart-home-beds.js)
-   ====================================================================================================== */
+/* 8. Home opening: the title across the page, then the sentence and the action on the left and the picture of the
+   62 beds on the right (drawn from the data by chart-home-beds.js) */
 .hero {
   padding-block: clamp(40px, 6vw, 80px) 0;
 }
+
 .hero h1 {
   font-size: var(--step-xl);
   line-height: 0.86;
   letter-spacing: -0.035em;
 }
+
 .hero-row {
   margin-top: clamp(40px, 5vw, 72px);
   row-gap: 40px;
   align-items: start;
 }
+
 .hero-talk {
   grid-column: 1 / 6;
   display: flex;
@@ -351,32 +399,38 @@ table,
   align-items: flex-start;
   gap: 28px;
 }
+
 .hero-standfirst {
   max-width: 30ch;
   font-size: var(--step-lead);
   line-height: 1.32;
 }
+
 .hero-beds-wrap {
   grid-column: 7 / 13;
 }
+
 .hero-count {
   display: flex;
   align-items: baseline;
   gap: 18px;
   margin-bottom: 20px;
 }
+
 .hero-count .figure-num {
   font-family: var(--f-display);
   font-size: var(--step-head);
   line-height: 0.9;
   color: var(--ink);
 }
+
 .hero-count p {
   max-width: 34ch;
   font-size: var(--step-body);
   line-height: 1.35;
   color: var(--muted);
 }
+
 .hero-beds svg {
   display: block;
   width: 100%;
@@ -398,57 +452,66 @@ table,
   text-decoration: none;
   transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
 }
+
 .action:hover {
   background: var(--paper);
   color: var(--ink);
   text-decoration: none;
 }
+
 .action:active {
   transform: translateY(2px);
 }
+
 .action--ink {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }
+
 .action--ink:hover {
   background: var(--paper);
   color: var(--ink);
 }
 
-/* ======================================================================================================
-   9. "Make a guess first" (predict.js): a filled card, the question on the left and the answer on the right. It only
-   exists with scripts, so it is hidden without them.
-   ====================================================================================================== */
+/* 9. "Make a guess first" (predict.js): a filled card, the question on the left and the answer on the right. It only
+   exists with scripts, so it is hidden without them. */
 .predict {
   display: none;
 }
+
 .js .predict {
   display: block;
   padding-top: var(--section);
 }
+
 .predict-card {
   row-gap: 24px;
   padding: clamp(24px, 3.4vw, 48px);
   background: var(--tone);
 }
-.predict-card > h2 {
+
+.predict-card>h2 {
   grid-column: 1 / 6;
   font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
   line-height: 1.08;
 }
-.predict-card > .predict-body {
+
+.predict-card>.predict-body {
   grid-column: 7 / 13;
 }
+
 .predict-prompt {
   max-width: 48ch;
 }
+
 .predict-options {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 18px;
 }
+
 .predict-option {
   min-height: 48px;
   padding: 10px 18px;
@@ -461,24 +524,30 @@ table,
   cursor: pointer;
   transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
 }
+
 .predict-option:hover {
   background: var(--ink);
   color: var(--paper);
 }
+
 .predict-option:active {
   transform: translateY(1px);
 }
+
 .predict-controls {
   margin-top: 18px;
 }
+
 .predict-controls .predict-reveal {
   background: var(--ink);
   color: var(--paper);
 }
+
 .predict-controls .predict-reveal:hover {
   background: var(--paper);
   color: var(--ink);
 }
+
 .predict-controls .link-button {
   min-height: 44px;
   border: 0;
@@ -486,14 +555,17 @@ table,
   padding: 0 4px;
   font-weight: 500;
 }
+
 .predict-answer {
   display: grid;
   gap: 8px;
   margin-top: 4px;
 }
+
 .predict-answer:not(:empty) {
   margin-top: 20px;
 }
+
 .predict-bar {
   display: grid;
   grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) minmax(0, 9.5rem);
@@ -502,17 +574,21 @@ table,
   font-size: 1rem;
   line-height: 1.3;
 }
+
 .predict-bar-track {
   height: 20px;
   background: var(--paper);
 }
+
 .predict-bar-track i {
   display: block;
   height: 100%;
 }
+
 .predict-bar.is-top {
   font-weight: 650;
 }
+
 .predict-result {
   margin-top: 18px;
   max-width: 52ch;
@@ -520,28 +596,32 @@ table,
   font-weight: 600;
   line-height: 1.45;
 }
+
 .predict-result:empty {
   display: none;
 }
+
 .predict-result:focus {
   outline: none;
 }
 
-/* ======================================================================================================
-   10. Home sections: the two colour fields (revealed after the guess), the formula figure, the four stories, the close
-   ====================================================================================================== */
+/* 10. Home sections: the two colour fields (revealed after the guess), the formula figure, the four stories, the close */
 /* The two colour fields are content, so they keep to the content width. With scripts they sit directly under the guess
    card, same width and same inner padding, so the question and its answer read as one block. */
 .ink-split {
   padding-top: var(--section);
 }
+
 .js .ink-split {
   padding-top: 0;
 }
+
 .ink-bands {
-  --band-pad: clamp(24px, 3.4vw, 48px); /* the guess card's padding */
+  --band-pad: clamp(24px, 3.4vw, 48px);
+  /* the guess card's padding */
   display: flex;
 }
+
 /* Equal widths until chart-home-beds.js sets them from the 2021 shares. The field itself has no padding (its text
    wrapper does), so the two widths are exactly in the ratio of the shares. */
 .ink-band {
@@ -551,33 +631,41 @@ table,
   flex: var(--share, 1) 1 0;
   transition: flex-grow 1100ms var(--ease-out);
 }
-.ink-band > div {
+
+.ink-band>div {
   padding: var(--band-pad);
 }
+
 .ink-band--cases {
   background: var(--blue);
 }
+
 .ink-band--days {
   background: var(--orange);
 }
+
 .ink-band .figure-num,
 .js .ink-bands:not(.is-revealed) .ink-band--days::after {
   font-family: var(--f-display);
-  font-size: clamp(2.75rem, 1.4rem + 4vw, 5.25rem); /* 44–84 px */
+  font-size: clamp(2.75rem, 1.4rem + 4vw, 5.25rem);
+  /* 44–84 px */
   line-height: 0.9;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
+
 .ink-band .band-caption {
   max-width: 34ch;
   margin-top: 12px;
   font-size: var(--step-small);
   line-height: 1.4;
 }
+
 /* Until the reader has guessed, the bed-day field keeps its number back (hidden from screen readers too) */
-.js .ink-bands:not(.is-revealed) .ink-band--days > div {
+.js .ink-bands:not(.is-revealed) .ink-band--days>div {
   visibility: hidden;
 }
+
 .js .ink-bands:not(.is-revealed) .ink-band--days::after {
   content: "?";
   position: absolute;
@@ -589,12 +677,14 @@ table,
 .ward {
   margin: clamp(40px, 5vw, 64px) 0 0;
 }
+
 .ward svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
+
 .ward-key {
   display: flex;
   flex-wrap: wrap;
@@ -604,6 +694,7 @@ table,
   font-size: var(--step-small);
   color: var(--muted);
 }
+
 .ward-key .k-icon {
   display: inline-block;
   height: 1.25em;
@@ -611,26 +702,32 @@ table,
   margin-right: 8px;
   vertical-align: -0.25em;
 }
+
 .ward-key .k-day {
   height: 0.8em;
   vertical-align: -0.05em;
 }
+
 .ward-key .k-case {
   fill: var(--blue);
 }
+
 .ward-key .k-day,
 .ward-key .k-bed {
   fill: var(--orange);
 }
+
 .ward-steps {
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
   row-gap: 18px;
 }
+
 .ward-steps li {
   grid-column: span 4;
 }
+
 .ward-steps strong {
   display: block;
   font-family: var(--f-display);
@@ -638,6 +735,7 @@ table,
   font-size: var(--step-lead);
   line-height: 1.1;
 }
+
 .ward-steps p {
   margin-top: 8px;
   max-width: 34ch;
@@ -647,22 +745,27 @@ table,
 .stories .toolbar {
   margin-top: 32px;
 }
+
 .age-message {
   flex-basis: 100%;
   font-size: 1rem;
   line-height: 1.45;
 }
+
 .story-table {
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
-.story-table li + li {
+
+.story-table li+li {
   margin-top: 6px;
 }
+
 .story-table li.group-start {
   margin-top: 32px;
 }
+
 .story-row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -674,31 +777,37 @@ table,
   text-decoration: none;
   transition: background var(--t-fast), color var(--t-fast);
 }
-.story-row > :first-child {
+
+.story-row> :first-child {
   padding-left: 20px;
 }
+
 .story-row:hover,
 .story-row:focus-visible {
   background: var(--ink);
   color: var(--paper);
   text-decoration: none;
 }
+
 .story-row .row-part {
   grid-column: 1 / 3;
   font-size: var(--step-small);
   opacity: 0.85;
 }
+
 .story-row .row-title {
   grid-column: 3 / 7;
   font-family: var(--f-display);
   font-size: var(--step-lead);
   line-height: 1.1;
 }
+
 .story-row .row-fact {
   grid-column: 7 / 12;
   font-size: 1rem;
   line-height: 1.4;
 }
+
 .story-row .row-go {
   grid-column: 12 / 13;
   justify-self: end;
@@ -706,17 +815,21 @@ table,
   font-size: 1.5rem;
   transition: transform var(--t-fast);
 }
+
 .story-row:hover .row-go {
   transform: translateX(4px);
 }
+
 /* The row of the story about the reader's age group (interactions.js) */
 .story-row.is-yours {
   background: var(--blue);
   color: var(--on-dark);
 }
+
 .story-row.is-yours .row-part::after {
   content: " · your age group";
 }
+
 /* Home's closing statement: the same closing block as the response on the other pages (section 12) */
 .close-band .statement {
   grid-column: 1 / 9;
@@ -725,24 +838,25 @@ table,
   font-size: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
   line-height: 1.12;
 }
+
 .close-band .close-action {
   grid-column: 9 / 13;
   align-self: end;
   justify-self: start;
 }
 
-/* ======================================================================================================
-   11. Chart panels (SPEC §4.0): every chart in the same order, on one left edge: title and period, the toolbar
-   (controls on the left, legend on the right), the reading box, the chart, then caption, data links and table
-   ====================================================================================================== */
+/* 11. Chart panels (SPEC §4.0): every chart in the same order, on one left edge: title and period, the toolbar
+   (controls on the left, legend on the right), the reading box, the chart, then caption, data links and table */
 .panel {
   padding-top: var(--section);
 }
+
 .panel-head h2 {
   max-width: 26ch;
   font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem);
   line-height: 1.02;
 }
+
 .chart-period {
   margin-top: 12px;
   max-width: 70ch;
@@ -750,6 +864,7 @@ table,
   line-height: 1.5;
   color: var(--muted);
 }
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -759,12 +874,15 @@ table,
   padding: 14px 18px;
   background: var(--tone);
 }
+
 .toolbar .controls {
   margin: 0;
 }
+
 .toolbar .chart-context {
   margin: 0 0 0 auto;
 }
+
 /* The reading box: what the chart shows in its current state, set off by a solid ink bar */
 .panel .annotation {
   margin-top: 24px;
@@ -775,30 +893,36 @@ table,
   font-weight: 500;
   line-height: 1.45;
 }
+
 .annotation:empty {
   display: none;
 }
+
 .chart {
   position: relative;
   width: 100%;
   min-height: 280px;
   margin-top: 28px;
 }
+
 .chart svg {
   display: block;
   width: 100%;
   overflow: visible;
 }
+
 .panel-foot {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
   gap: 10px var(--gutter);
   margin-top: 20px;
 }
-.panel-foot > details,
-.panel-foot > .note {
+
+.panel-foot>details,
+.panel-foot>.note {
   grid-column: 1 / -1;
 }
+
 .chart-caption,
 .note,
 .data-links {
@@ -807,13 +931,12 @@ table,
   line-height: 1.55;
   color: var(--muted);
 }
+
 .data-links a {
   color: var(--ink);
 }
 
-/* ======================================================================================================
-   5. Header: wordmark, navigation, reading settings. A plain bar on the page's own ground, one line under it.
-   ====================================================================================================== */
+/* 5. Header: wordmark, navigation, reading settings. A plain bar on the page's own ground, one line under it. */
 .site-header {
   position: relative;
   z-index: 20;
@@ -821,6 +944,7 @@ table,
   color: var(--ink);
   border-bottom: 1px solid var(--line);
 }
+
 .site-header .bar {
   display: flex;
   align-items: center;
@@ -828,6 +952,7 @@ table,
   min-height: 72px;
   padding-block: 10px;
 }
+
 .brand {
   font-family: var(--f-display);
   font-size: 1.375rem;
@@ -837,9 +962,11 @@ table,
   text-decoration: none;
   white-space: nowrap;
 }
+
 .site-nav {
   margin-left: auto;
 }
+
 .nav-list {
   display: flex;
   align-items: center;
@@ -849,6 +976,7 @@ table,
   padding: 0;
   list-style: none;
 }
+
 .nav-list a,
 .nav-group-button {
   display: inline-flex;
@@ -870,11 +998,13 @@ table,
   cursor: pointer;
   transition: color var(--t-fast);
 }
+
 .nav-list a:hover,
 .nav-group-button:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
+
 /* Current page: a 3px underline bar under the word (aria-current is set in each page's copy of the header) */
 .nav-list a[aria-current="page"],
 .nav-group-button.is-current {
@@ -882,9 +1012,11 @@ table,
   text-decoration-thickness: 3px;
   text-underline-offset: 0.42em;
 }
+
 .nav-group {
   position: relative;
 }
+
 /* Small chevron after a part button: points down when closed, up when open */
 .nav-group-button::after {
   content: "";
@@ -895,9 +1027,11 @@ table,
   transform: translateY(-2px) rotate(45deg);
   transition: transform var(--t-fast);
 }
+
 .nav-group-button[aria-expanded="true"]::after {
   transform: translateY(1px) rotate(-135deg);
 }
+
 /* A11Y: a part's list of stories shows only while its button says aria-expanded="true" */
 .nav-sub {
   display: none;
@@ -910,24 +1044,30 @@ table,
   padding: 8px 0;
   list-style: none;
   background: var(--paper);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16); /* the list floats over the page */
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+  /* the list floats over the page */
 }
-.nav-group-button[aria-expanded="true"] + .nav-sub {
+
+.nav-group-button[aria-expanded="true"]+.nav-sub {
   display: block;
 }
+
 .nav-sub a {
   display: flex;
   width: 100%;
   padding: 10px 18px;
 }
+
 .nav-sub a:hover {
   background: var(--tone);
 }
+
 /* Reading settings: a round black button with the white accessibility figure, the bar's only action. Its name,
    "Reading settings", shows as a small label under it on hover and keyboard focus. */
 .access-widget {
   position: relative;
 }
+
 /* A11Y: 44 × 44 px target; the text label stays the button's accessible name at all times */
 .access-trigger {
   position: relative;
@@ -945,18 +1085,22 @@ table,
   cursor: pointer;
   transition: box-shadow var(--t-fast);
 }
+
 .access-trigger svg {
   width: 26px;
   height: 26px;
 }
+
 /* Hover and open: a ring around the button (paper gap, then ink), so the state shows without changing its colours */
 .access-trigger:hover,
 .access-trigger[aria-expanded="true"] {
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
 }
+
 .access-trigger:active {
   transform: translateY(1px);
 }
+
 /* A11Y: the label appears on hover and focus, hides while the panel is open, and Escape dismisses it
    (interactions.js adds .tooltip-dismissed), as WCAG 1.4.13 asks */
 .access-label {
@@ -975,17 +1119,21 @@ table,
   pointer-events: none;
   transition: opacity var(--t-fast);
 }
+
 .access-trigger:hover .access-label,
 .access-trigger:focus-visible .access-label {
   opacity: 1;
 }
+
 .access-trigger[aria-expanded="true"] .access-label,
 .access-trigger.tooltip-dismissed .access-label {
   opacity: 0;
 }
+
 .access-tooltip {
   display: none;
 }
+
 .access-panel {
   position: absolute;
   top: calc(100% + 12px);
@@ -997,16 +1145,20 @@ table,
   padding: 20px 22px 22px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16); /* floats over the page */
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+  /* floats over the page */
 }
+
 .access-panel h2 {
   font-size: 1.5rem;
 }
-.access-panel > p:not(.sr-only) {
+
+.access-panel>p:not(.sr-only) {
   margin: 8px 0 12px;
   color: var(--muted);
   font-size: var(--step-small);
 }
+
 .access-panel-header,
 .access-actions {
   display: flex;
@@ -1015,6 +1167,7 @@ table,
   flex-wrap: wrap;
   gap: 12px;
 }
+
 .access-option {
   display: flex;
   align-items: center;
@@ -1024,28 +1177,34 @@ table,
   padding-block: 10px;
   cursor: pointer;
 }
-.access-option + .access-option {
+
+.access-option+.access-option {
   border-top: 2px solid var(--tone);
 }
+
 .access-option strong {
   display: block;
   font-size: 1rem;
 }
+
 .access-option small {
   display: block;
   color: var(--muted);
   font-size: var(--step-small);
 }
+
 .access-option input {
   flex: none;
   width: 22px;
   height: 22px;
   accent-color: var(--ink);
 }
+
 .access-actions {
   justify-content: flex-start;
   margin-top: 14px;
 }
+
 .access-panel button {
   min-height: 44px;
   padding: 8px 14px;
@@ -1058,6 +1217,7 @@ table,
   font-weight: 600;
   cursor: pointer;
 }
+
 .access-panel button:hover {
   background: var(--ink);
   color: var(--paper);
@@ -1071,9 +1231,11 @@ table,
   gap: 10px 14px;
   margin-top: 22px;
 }
+
 .controls[role="group"] {
   gap: 0;
 }
+
 .controls button,
 .controls select {
   min-height: 44px;
@@ -1089,19 +1251,24 @@ table,
   cursor: pointer;
   transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
 }
-.controls[role="group"] button + button {
+
+.controls[role="group"] button+button {
   margin-left: -2px;
 }
+
 .controls button:hover {
   background: var(--tone);
 }
+
 .controls button:active {
   transform: translateY(1px);
 }
+
 .controls button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
 }
+
 .controls select {
   padding-right: 36px;
   appearance: none;
@@ -1110,10 +1277,12 @@ table,
   background-size: 12px 8px;
   background-repeat: no-repeat;
 }
+
 .controls label {
   font-size: 1rem;
   font-weight: 600;
 }
+
 .controls label:has(input[type="checkbox"]) {
   display: inline-flex;
   align-items: center;
@@ -1122,17 +1291,20 @@ table,
   font-weight: 500;
   cursor: pointer;
 }
+
 .controls input[type="checkbox"] {
   width: 22px;
   height: 22px;
   margin: 0;
   accent-color: var(--ink);
 }
+
 .controls input[type="range"] {
   width: min(260px, 100%);
   min-height: 44px;
   accent-color: var(--ink);
 }
+
 .controls output {
   font-weight: 700;
 }
@@ -1147,57 +1319,71 @@ table,
   font-size: var(--step-small);
   line-height: 1.4;
 }
+
 .chart-context .swatch {
   flex: none;
   width: 14px;
   height: 14px;
 }
+
 .chart-context .pedestrian {
   background: var(--blue);
 }
+
 .chart-context .bed-days {
   background: var(--orange);
 }
+
 .chart-context .comparison {
   background: var(--grey);
 }
+
 .chart-context .other-road {
   background: #dcdbd6;
 }
+
 /* Emphasis (v3.6): the marks that are not emphasised */
 .chart-context .muted {
   background: #cfcdc7;
 }
+
 .chart-context .pedestrian-muted {
   background: #a9bedc;
 }
+
 .chart-context .emphasis-band {
   background: #ecebe5;
   outline: 1px solid #b9b7af;
 }
+
 /* The emphasised series of a slope chart: older people's rising lines */
 .chart-context .older-line {
   width: 22px;
   height: 0;
   border-top: 4px solid var(--orange);
 }
+
 .chart-context .reference {
   flex-basis: 100%;
   color: var(--muted);
 }
+
 .chart-context .legend-deaths {
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
+
 /* A stepped colour ramp for the heatmap legend (five steps of the same scale, light to dark) */
 .chart-context .ramp {
   display: inline-flex;
 }
+
 .chart-context .ramp i {
   width: 22px;
   height: 14px;
 }
+
 .chart-context .dashed-bed {
   width: 22px;
   height: 0;
@@ -1208,6 +1394,7 @@ table,
 details {
   margin-top: 4px;
 }
+
 summary {
   display: inline-flex;
   align-items: center;
@@ -1218,9 +1405,11 @@ summary {
   cursor: pointer;
   list-style: none;
 }
+
 summary::-webkit-details-marker {
   display: none;
 }
+
 summary::before {
   content: "+";
   display: inline-grid;
@@ -1232,80 +1421,93 @@ summary::before {
   font-size: 1rem;
   line-height: 1;
 }
-details[open] > summary::before {
+
+details[open]>summary::before {
   content: "−";
 }
+
 summary:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
+
 .table-wrap {
   margin-top: 8px;
   overflow-x: auto;
 }
+
 table {
   width: 100%;
   border-collapse: collapse;
   font-size: 1rem;
   line-height: 1.4;
 }
+
 caption {
   padding-bottom: 8px;
   text-align: left;
   font-size: var(--step-small);
   color: var(--muted);
 }
+
 th,
 td {
   padding: 10px 12px;
   text-align: left;
   border-bottom: 1px solid var(--tone-2);
 }
+
 thead th {
   border-bottom: 2px solid var(--ink);
   font-weight: 650;
 }
+
 table :is(th, td):not(:first-child) {
   text-align: end;
 }
+
 tbody tr:hover {
   background: var(--tone);
 }
 
-/* ======================================================================================================
-   12. Closing blocks ("What can be done" / "What the data can say") and the reading pages: the heading in columns
-   1–4, the text in columns 5–11, on every page
-   ====================================================================================================== */
+/* 12. Closing blocks ("What can be done" / "What the data can say") and the reading pages: the heading in columns
+   1–4, the text in columns 5–11, on every page */
 /* A page's closing block sits on the page ground, inside the content width: no full-width band (only the footer
    runs edge to edge). A 2px ink rule across the 12 columns, the rule the solutions list uses, marks where it starts. */
 .response,
 .close-band {
   margin-top: var(--section);
 }
-.response > .grid12::before,
-.close-band > .grid12::before {
+
+.response>.grid12::before,
+.close-band>.grid12::before {
   content: "";
   grid-column: 1 / -1;
   margin-bottom: clamp(32px, 4vw, 56px);
   border-top: 2px solid var(--ink);
 }
+
 .response h2,
 .reading-section h2,
 .solutions h2 {
   font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem);
   line-height: 1.02;
 }
+
 .response .body p {
   max-width: 40ch;
   font-size: var(--step-lead);
   line-height: 1.35;
 }
-.response .body p + p {
+
+.response .body p+p {
   margin-top: 0.8em;
 }
+
 .response a {
   color: inherit;
 }
+
 /* The measures listed under "What can be done", each with its source */
 .response .solution-list {
   max-width: 46ch;
@@ -1313,15 +1515,18 @@ tbody tr:hover {
   padding: 0;
   list-style: none;
 }
+
 .response .solution-list li {
   position: relative;
   padding-left: 1.4em;
   font-size: var(--step-body);
   line-height: 1.45;
 }
-.response .solution-list li + li {
+
+.response .solution-list li+li {
   margin-top: 0.7em;
 }
+
 .response .solution-list li::before {
   content: "";
   position: absolute;
@@ -1331,12 +1536,14 @@ tbody tr:hover {
   height: 0.55em;
   background: var(--ink);
 }
+
 /* An in-text citation: a link to the source itself (a DOI or the publisher's page) */
 a.cite {
   text-decoration-thickness: 1px;
   text-decoration-style: dotted;
   white-space: nowrap;
 }
+
 a.cite:hover {
   text-decoration-style: solid;
 }
@@ -1346,10 +1553,12 @@ a.cite:hover {
 .before-after {
   margin: clamp(40px, 5vw, 72px) 0 0;
 }
-.before-after > h3 {
+
+.before-after>h3 {
   margin-bottom: 16px;
   font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
 }
+
 .ba-frame {
   --pos: 50%;
   position: relative;
@@ -1357,10 +1566,12 @@ a.cite:hover {
   overflow: hidden;
   background: var(--tone);
   cursor: ew-resize;
-  touch-action: pan-y; /* a sideways drag moves the divider; an up-down swipe still scrolls the page */
+  touch-action: pan-y;
+  /* a sideways drag moves the divider; an up-down swipe still scrolls the page */
   user-select: none;
   -webkit-user-select: none;
 }
+
 .ba-frame img {
   position: absolute;
   inset: 0;
@@ -1369,9 +1580,11 @@ a.cite:hover {
   object-fit: cover;
   pointer-events: none;
 }
+
 .ba-before {
   clip-path: inset(0 calc(100% - var(--pos)) 0 0);
 }
+
 .ba-divider {
   position: absolute;
   top: 0;
@@ -1383,6 +1596,7 @@ a.cite:hover {
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
   pointer-events: none;
 }
+
 .ba-knob {
   position: absolute;
   top: 50%;
@@ -1398,6 +1612,7 @@ a.cite:hover {
   transform: translate(-50%, -50%);
   transition: transform var(--t-fast);
 }
+
 .ba-knob svg {
   width: 30px;
   height: 18px;
@@ -1407,9 +1622,11 @@ a.cite:hover {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .ba-frame.is-dragging .ba-knob {
   transform: translate(-50%, -50%) scale(1.08);
 }
+
 .ba-tag {
   position: absolute;
   top: 16px;
@@ -1423,12 +1640,15 @@ a.cite:hover {
   text-transform: uppercase;
   pointer-events: none;
 }
+
 .ba-tag--before {
   left: 16px;
 }
+
 .ba-tag--after {
   right: 16px;
 }
+
 /* A11Y: the range input is the keyboard control; pointer drags are handled on the frame, so it takes no pointer */
 .ba-range {
   position: absolute;
@@ -1439,10 +1659,12 @@ a.cite:hover {
   opacity: 0;
   pointer-events: none;
 }
+
 .ba-frame:has(.ba-range:focus-visible) {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
+
 .ba-caption {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1451,14 +1673,17 @@ a.cite:hover {
   font-size: var(--step-small);
   line-height: 1.45;
 }
+
 .ba-caption p {
   max-width: 52ch;
 }
+
 .ba-caption .ba-hint,
 .ba-caption .photo-credit {
   grid-column: 1 / -1;
   color: var(--muted);
 }
+
 .photo-credit a {
   text-decoration-thickness: 1px;
 }
@@ -1467,12 +1692,14 @@ a.cite:hover {
 .story-photo {
   margin: clamp(48px, 6vw, 88px) auto 0;
 }
+
 .story-photo img {
   width: 100%;
   aspect-ratio: 21 / 9;
   object-fit: cover;
   background: var(--tone);
 }
+
 .story-photo figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -1482,16 +1709,20 @@ a.cite:hover {
   font-size: var(--step-small);
   color: var(--muted);
 }
+
 .story-photo figcaption span:first-child {
   color: var(--ink);
 }
+
 @media (max-width: 720px) {
   .ba-caption {
     grid-template-columns: 1fr;
   }
+
   .ba-frame {
     aspect-ratio: 4 / 3;
   }
+
   .story-photo img {
     aspect-ratio: 3 / 2;
   }
@@ -1500,54 +1731,63 @@ a.cite:hover {
 .reading-section {
   padding-top: clamp(56px, 7vw, 104px);
 }
-.reading-section + .reading-section .label-grid {
+
+.reading-section+.reading-section .label-grid {
   padding-top: clamp(56px, 7vw, 104px);
   border-top: 4px solid var(--tone);
 }
-.reading-section + .reading-section {
+
+.reading-section+.reading-section {
   padding-top: 0;
   margin-top: clamp(56px, 7vw, 104px);
 }
+
 .reading-section dl {
   margin: 0;
 }
+
 .reading-section dt {
   margin-top: 22px;
   font-family: var(--f-display);
   font-size: 1.375rem;
 }
+
 .reading-section dt:first-child {
   margin-top: 0;
 }
+
 .reading-section dd {
   margin: 6px 0 0;
   max-width: 60ch;
 }
+
 .reading-section ul {
   margin: 0;
   padding-left: 1.1em;
 }
-.reading-section li + li {
+
+.reading-section li+li {
   margin-top: 10px;
 }
+
 .references {
   margin-top: 16px !important;
   padding-left: 0 !important;
 }
+
 .references li {
   padding-left: 2em;
   text-indent: -2em;
   list-style: none;
   overflow-wrap: anywhere;
 }
+
 .breadcrumb:empty,
 .story-pager:empty {
   display: none;
 }
 
-/* ======================================================================================================
-   13. What can be done: the calculator (a ward of beds that empties as the cut grows) and the four directions
-   ====================================================================================================== */
+/* 13. What can be done: the calculator (a ward of beds that empties as the cut grows) and the four directions */
 .result {
   margin-top: 28px;
   max-width: 26ch;
@@ -1555,58 +1795,67 @@ a.cite:hover {
   font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem);
   line-height: 1.05;
 }
+
 .calc-ward {
   margin-top: 28px;
 }
+
 .calc-ward svg {
   display: block;
   width: 100%;
   height: auto;
 }
+
 .calc-bed {
   fill: var(--orange);
   transition: fill 0.25s var(--ease-out), stroke 0.25s var(--ease-out);
 }
+
 /* A freed bed: the same bed without its patient, in the neutral tone, so the change never depends on colour alone */
 .calc-bed.is-freed {
   fill: var(--tone-2);
 }
+
 .calc-numbers {
   margin-top: 20px;
   row-gap: 12px;
 }
-.calc-numbers > div {
+
+.calc-numbers>div {
   grid-column: span 4;
   font-size: var(--step-small);
   color: var(--muted);
 }
+
 .calc-numbers strong {
   display: block;
   color: var(--ink);
   font-size: var(--step-body);
 }
+
 .solutions-list details {
   margin: 0;
   padding: 18px 0;
   border-top: 2px solid var(--ink);
 }
+
 .solutions-list details:last-child {
   border-bottom: 2px solid var(--ink);
 }
+
 .solutions-list summary {
   font-family: var(--f-display);
   font-weight: 400;
   font-size: var(--step-lead);
 }
+
 .solutions-list details p {
   margin-top: 10px;
   max-width: 58ch;
 }
 
-/* ======================================================================================================
-   14. Footer: a plain site footer on the neutral tone, all at text size. The site name and what it covers
-   (columns 1–4), the page links (6–12), then one last row with the team and "Back to top".
-   ====================================================================================================== */
+/* 14. Footer: a plain site footer on the neutral tone, all at text size. The site name and what it covers
+   (columns 1–4), the page links (6–12), then one last row with the team and "Back to top". */
 .site-footer {
   margin-top: var(--section);
   padding-block: clamp(40px, 5vw, 64px) 24px;
@@ -1615,35 +1864,43 @@ a.cite:hover {
   font-size: 1rem;
   line-height: 1.5;
 }
+
 .footer-row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
   row-gap: 32px;
 }
+
 .footer-about {
   grid-column: 1 / 5;
 }
+
 .footer-brand {
   font-family: var(--f-display);
-  font-size: 1.375rem; /* the header brand's size */
+  font-size: 1.375rem;
+  /* the header brand's size */
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
-.footer-about p + p {
+
+.footer-about p+p {
   max-width: 34ch;
   margin-top: 10px;
   color: var(--muted);
 }
-.footer-about p + p + p {
+
+.footer-about p+p+p {
   margin-top: 6px;
 }
+
 .footer-links {
   grid-column: 6 / 13;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px var(--gutter);
 }
+
 .footer-links h2 {
   font-family: var(--f-text);
   font-size: 1rem;
@@ -1652,11 +1909,13 @@ a.cite:hover {
   letter-spacing: 0;
   color: var(--muted);
 }
+
 .footer-links ul {
   margin: 6px 0 0;
   padding: 0;
   list-style: none;
 }
+
 /* A11Y: each footer link is at least 28 px tall, above the 24 px target size */
 .footer-links a {
   display: inline-flex;
@@ -1664,9 +1923,11 @@ a.cite:hover {
   align-items: center;
   text-decoration: none;
 }
+
 .footer-links a:hover {
   text-decoration: underline;
 }
+
 .footer-legal {
   display: flex;
   justify-content: space-between;
@@ -1678,14 +1939,13 @@ a.cite:hover {
   border-top: 2px solid var(--tone-2);
   color: var(--muted);
 }
+
 .footer-legal a {
   color: var(--ink);
   white-space: nowrap;
 }
 
-/* ======================================================================================================
-   15. Messages and the shared tooltip
-   ====================================================================================================== */
+/* 15. Messages and the shared tooltip */
 .error,
 .chart-message {
   margin-top: 16px;
@@ -1695,6 +1955,7 @@ a.cite:hover {
   color: var(--ink);
   font-size: 1rem;
 }
+
 .chart-tooltip {
   position: fixed;
   z-index: 40;
@@ -1705,95 +1966,113 @@ a.cite:hover {
   font-family: var(--f-text);
   font-size: 0.9375rem;
   line-height: 1.45;
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.28); /* floats over the chart */
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.28);
+  /* floats over the chart */
 }
 
-/* ======================================================================================================
-   17. Motion. Transform and opacity only. Nothing is hidden unless the script runs (html.js), and nothing moves
-   for readers who ask for reduced motion (the media query or the "Reduce motion" setting).
-   ====================================================================================================== */
+/* 17. Motion. Transform and opacity only. Nothing is hidden unless the script runs (html.js), and nothing moves
+   for readers who ask for reduced motion (the media query or the "Reduce motion" setting). */
 /* The signature move: each line of the page title rises from behind its own baseline */
 .title-line {
   display: block;
-  overflow: visible clip; /* clip only top and bottom, for the rise; never cut a long word at the side */
+  overflow: visible clip;
+  /* clip only top and bottom, for the rise; never cut a long word at the side */
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
 }
-.title-line > span {
+
+.title-line>span {
   display: block;
 }
-.js .title-line > span {
+
+.js .title-line>span {
   transform: translateY(105%);
   animation: line-rise 900ms var(--ease-out) forwards;
 }
-.js .title-line:nth-child(2) > span {
+
+.js .title-line:nth-child(2)>span {
   animation-delay: 110ms;
 }
+
 .js .after-title {
   opacity: 0;
   animation: fade-up 700ms var(--ease-out) 420ms forwards;
 }
+
 @keyframes line-rise {
   to {
     transform: translateY(0);
   }
 }
+
 @keyframes fade-up {
   from {
     opacity: 0;
     transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: none;
   }
 }
+
 /* Section entrances: the parts of a section rise in turn as it enters the viewport (interactions.js adds .is-in) */
-.js [data-reveal] > * {
+.js [data-reveal]>* {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
 }
-.js [data-reveal].is-in > * {
+
+.js [data-reveal].is-in>* {
   opacity: 1;
   transform: none;
 }
-.js [data-reveal].is-in > :nth-child(2) {
+
+.js [data-reveal].is-in> :nth-child(2) {
   transition-delay: 80ms;
 }
-.js [data-reveal].is-in > :nth-child(3) {
+
+.js [data-reveal].is-in> :nth-child(3) {
   transition-delay: 160ms;
 }
-.js [data-reveal].is-in > :nth-child(4) {
+
+.js [data-reveal].is-in> :nth-child(4) {
   transition-delay: 240ms;
 }
-.js [data-reveal].is-in > :nth-child(n + 5) {
+
+.js [data-reveal].is-in> :nth-child(n + 5) {
   transition-delay: 320ms;
 }
+
 /* The moving picture is drawn from the data: the 62 beds on Home fill one by one (chart-home-beds.js, D3) */
 /* A11Y: reduced motion keeps every element visible and drops all travel */
 @media (prefers-reduced-motion: reduce) {
-  .js .title-line > span,
+
+  .js .title-line>span,
   .js .after-title,
-  .js [data-reveal] > * {
+  .js [data-reveal]>* {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
 }
+
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
   animation: none !important;
   transition: none !important;
 }
+
 .reduce-motion .after-title,
-.reduce-motion [data-reveal] > * {
+.reduce-motion [data-reveal]>* {
   opacity: 1;
 }
-.reduce-motion .title-line > span,
-.reduce-motion [data-reveal] > * {
+
+.reduce-motion .title-line>span,
+.reduce-motion [data-reveal]>* {
   transform: none !important;
 }
 
@@ -1807,15 +2086,15 @@ a.cite:hover {
   white-space: nowrap;
 }
 
-/* ======================================================================================================
-   18. Reading settings: larger text and higher contrast (set on <body> by interactions.js)
-   ====================================================================================================== */
+/* 18. Reading settings: larger text and higher contrast (set on <body> by interactions.js) */
 html:has(> body.large-text) {
   font-size: 120%;
 }
+
 .large-text .chart text {
   font-size: 15px;
 }
+
 .high-contrast {
   --muted: #262626;
   --tone: #e6e6e6;
@@ -1823,133 +2102,162 @@ html:has(> body.large-text) {
   --grey: #5f6669;
   --on-dark-muted: #e8e8e8;
 }
+
 .high-contrast .chart .tick line {
   stroke: #b5b5b5;
 }
 
-/* ======================================================================================================
-   19. Responsive: below 1024 px the two-column blocks stack; below 768 px everything is one column
-   ====================================================================================================== */
+/* 19. Responsive: below 1024 px the two-column blocks stack; below 768 px everything is one column */
 @media (max-width: 1279px) {
   .site-header .bar {
     flex-wrap: wrap;
   }
+
   .site-nav {
     order: 3;
     flex-basis: 100%;
     margin-left: -10px;
   }
+
   .access-widget {
     margin-left: auto;
   }
 }
+
 @media (max-width: 1023px) {
+
   .opening-text,
   .opening-text.is-wide,
   .hero-talk,
   .hero-beds-wrap,
-  .predict-card > h2,
-  .predict-card > .predict-body,
-  .label-grid > h2,
-  .label-grid > .label,
-  .label-grid > .body,
+  .predict-card>h2,
+  .predict-card>.predict-body,
+  .label-grid>h2,
+  .label-grid>.label,
+  .label-grid>.body,
   .close-band .statement,
   .close-band .close-action {
     grid-column: 1 / -1;
   }
+
   .figure-tile {
     grid-column: 1 / 9;
   }
+
   .footer-about,
   .footer-links {
     grid-column: 1 / -1;
   }
+
   .label-grid {
     row-gap: 20px;
   }
+
   .close-band {
     row-gap: 28px;
   }
 }
+
 @media (max-width: 767px) {
   .figure-tile {
     grid-column: 1 / -1;
   }
+
   /* Phones: the two fields stack, each as tall as its text */
   .ink-bands {
     flex-direction: column;
   }
+
   .ink-band {
     flex: 0 0 auto;
   }
+
   .ward-steps li,
-  .calc-numbers > div {
+  .calc-numbers>div {
     grid-column: 1 / -1;
   }
+
   .story-row {
     row-gap: 4px;
     padding: 16px 0;
   }
-  .story-row > * {
+
+  .story-row>* {
     padding-left: 16px;
   }
+
   .story-row .row-part,
   .story-row .row-title,
   .story-row .row-fact {
     grid-column: 1 / 11;
   }
+
   .story-row .row-go {
     grid-column: 11 / 13;
     grid-row: 1 / span 3;
     align-self: center;
     padding-right: 16px;
   }
+
   .toolbar {
     padding: 12px;
   }
+
   .toolbar .chart-context {
     margin-left: 0;
   }
+
   .toolbar .chart-context {
     display: grid;
     grid-template-columns: 14px minmax(0, 1fr);
     align-items: center;
     gap: 6px 10px;
   }
+
   .toolbar .chart-context .reference,
   .toolbar .chart-context .legend-deaths {
     grid-column: 1 / -1;
   }
+
   .toolbar .chart-context:has(.ramp) {
     display: flex;
   }
+
   .panel-foot {
     grid-template-columns: minmax(0, 1fr);
   }
+
   .predict-bar {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: 4px 12px;
   }
+
   .predict-bar-track {
     grid-column: 1 / -1;
     grid-row: 2;
   }
+
   .predict-bar-value {
     text-align: right;
   }
+
   .footer-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .controls[role="group"] button {
     flex: 1 1 auto;
   }
+
   /* Phones: an open story list spans the header width under its row, so it never runs off the screen */
   .site-header .bar {
     position: relative;
   }
+
   .nav-group {
     position: static;
   }
+
   .nav-sub {
     left: var(--margin);
     right: var(--margin);
@@ -1957,10 +2265,12 @@ html:has(> body.large-text) {
     min-width: 0;
   }
 }
+
 @media (max-width: 420px) {
   .brand {
     font-size: 1.2rem;
   }
+
   .nav-list a,
   .nav-group-button {
     padding-inline: 8px;

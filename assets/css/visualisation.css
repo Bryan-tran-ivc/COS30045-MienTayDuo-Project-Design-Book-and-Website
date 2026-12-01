@@ -8,7 +8,7 @@
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
 
-/* ---------- Chart text: the text face at 13 px (never below 12 px), tabular figures ---------- */
+/*  Chart text: the text face at 13 px (never below 12 px), tabular figures  */
 .chart text,
 .ward text {
   font-family: "Source Serif 4", Georgia, serif;
@@ -21,41 +21,49 @@
   min-width: 0;
   overflow: visible;
 }
+
 /* Huy's charts (huy-stories.js) draw at least 340 px wide: on the narrowest phones they scroll inside the panel,
    never the page */
 :is(#season-chart, #young-chart) {
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
+
 :is(#season-chart, #young-chart) svg {
   overflow: hidden;
 }
 
-/* ---------- Axes and gridlines: recessive, so the data marks lead ---------- */
+/*  Axes and gridlines: recessive, so the data marks lead  */
 .chart .axis text {
   fill: var(--muted);
 }
+
 .chart .axis .domain {
   stroke: var(--ink);
 }
+
 .chart .axis .tick line {
   stroke: #e6e6e3;
 }
+
 .chart .grid line {
   stroke: #e6e6e3;
 }
+
 .chart .grid path,
 .axis--no-domain .domain {
   display: none;
 }
+
 .axis--no-ticks .tick line {
   display: none;
 }
+
 .axis-title {
   fill: var(--muted);
 }
 
-/* ---------- Labels: a white halo keeps text readable where it crosses a line ---------- */
+/*  Labels: a white halo keeps text readable where it crosses a line  */
 .chart-label,
 .value-label,
 .chart-annotation,
@@ -68,74 +76,93 @@
   stroke-width: 4px;
   stroke-linejoin: round;
 }
+
 .value-label {
   font-weight: 650;
+  /* A white halo behind each value, so a reference line or gridline that crosses it never hides a digit */
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
+
 /* Emphasis (v3.6): labels of the emphasised data stay bold ink; the others step back to grey */
 .value-label.is-emphasis {
   font-weight: 750;
 }
+
 .value-label.is-muted {
   font-weight: 400;
   fill: var(--muted);
 }
+
 .chart-annotation {
   font-weight: 700;
 }
+
 .ref-label,
 .break-label {
   fill: var(--muted);
 }
+
 .too-few {
   fill: var(--muted);
   font-style: italic;
 }
 
-/* ---------- Reference, break and guide lines ---------- */
+/*  Reference, break and guide lines */
 .ref-line {
   stroke: var(--ink);
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
 }
+
 .break-line {
   stroke: var(--grey);
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
 }
+
 .bracket {
   stroke: var(--muted);
   stroke-width: 1.5;
   fill: none;
 }
+
 .connector {
   stroke: #d6d6d2;
   stroke-width: 3;
 }
+
 .guide-line {
   stroke: var(--ink);
   stroke-width: 1;
   pointer-events: none;
 }
 
-/* ---------- Marks ---------- */
+/*   Marks  */
 .line {
   fill: none;
   stroke-width: 2.5;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+
 .line--dashed {
   stroke-dasharray: 6 5;
 }
+
 /* Points: a 2 px surface ring keeps overlapping points apart */
 .point {
   stroke: var(--paper);
   stroke-width: 2;
 }
+
 .hit {
   fill: transparent;
   cursor: default;
 }
+
 .is-dimmed {
   opacity: 0.25;
   transition: opacity 0.2s;
@@ -145,60 +172,73 @@
 .chart [tabindex]:focus {
   outline: none;
 }
+
 .chart [tabindex]:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
 .chart .hit:focus-visible {
   stroke: var(--focus);
   stroke-width: 2.5;
 }
 
-/* ---------- Chart B: slope chart ---------- */
+/*   Chart B: slope chart   */
 .slope-axis {
   stroke: var(--ink);
   stroke-width: 1.5;
 }
+
 .slope-line {
   stroke: #cfceca;
   stroke-width: 2;
   stroke-linecap: round;
 }
+
 /* The other groups step back: paler points and labels, so the older groups are read first */
 .slope:not(.is-older) .point {
   opacity: 0.45;
 }
+
 .slope:not(.is-older) .slope-label {
   fill: var(--muted);
 }
+
 /* Emphasis (read first): people aged 65 and over, whose lines rise. A thick orange line and bold labels */
 .slope.is-older .slope-line {
   stroke: var(--orange);
   stroke-width: 4.5;
 }
+
 .slope.is-older .slope-label {
   font-weight: 700;
   fill: var(--ink);
 }
+
 .slope-notes .is-older-note {
   fill: var(--orange);
   font-weight: 700;
 }
+
 .slope {
   transition: opacity 0.2s;
 }
+
 /* The reader's age group: its line in the full ink and its labels bold */
 .slopes .slope.is-yours .slope-line {
   stroke: var(--ink);
   stroke-width: 4;
 }
+
 .slopes .slope.is-yours .slope-label {
   font-weight: 700;
   fill: var(--ink);
 }
+
 .slopes .slope.is-yours .point {
   opacity: 1;
 }
+
 /* A wide invisible stroke along each line makes it easy to hover, tap and focus */
 .chart .slope-hit {
   fill: none;
@@ -206,119 +246,140 @@
   stroke-width: 22;
   pointer-events: stroke;
 }
+
 /* A11Y: the focused line shows a soft band along its whole length */
 .chart .slope-hit:focus-visible {
   stroke: rgb(15 15 15 / 0.18);
   stroke-width: 22;
 }
 
-/* ---------- Chart D: lollipops (days per case) and dumbbells (shares) ---------- */
+/*   Chart D: lollipops (days per case) and dumbbells (shares)   */
 .stem {
   stroke: var(--orange);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
+
 .stem.is-connector {
   stroke: #b9b9b4;
   stroke-width: 5;
 }
+
 /* Days per case: the vehicles that are not emphasised turn grey (CSS fill beats the point's fill attribute) */
 .vehicle-mark.is-muted:not(.is-share) .stem {
   stroke: #cfcdc7;
 }
+
 .vehicle-mark.is-muted:not(.is-share) .point {
   fill: #cfcdc7;
 }
+
 .vehicle-mark.is-emphasis:not(.is-share) .stem {
   stroke-width: 4;
 }
+
 /* Shares: the two colours keep their meaning, so the other vehicles fade instead of turning grey */
 .vehicle-mark.is-muted.is-share {
   opacity: 0.3;
 }
+
 .vehicle-mark {
   transition: opacity 0.3s;
 }
 
-/* ---------- Chart E: the year × season heatmap ---------- */
+/*   Chart E: the year × season heatmap   */
 .cell-value {
   font-weight: 600;
   pointer-events: none;
 }
+
 .year-outline {
   fill: none;
   stroke: var(--ink);
   stroke-width: 3;
   pointer-events: none;
 }
+
 .chart .row-hit {
   fill: transparent;
 }
+
 .chart .row-hit:hover {
   fill: rgb(15 15 15 / 0.06);
 }
+
 .chart .row-hit:focus-visible {
   fill: rgb(15 15 15 / 0.08);
   stroke: var(--focus);
   stroke-width: 2.5;
 }
+
 .series-end {
   font-weight: 600;
 }
 
-/* ---------- Chart F: rows of 100 people ---------- */
+/*   Chart F: rows of 100 people   */
 .people-head {
   font-size: 14px;
   fill: var(--muted);
 }
+
 .people-label {
   font-size: 16px;
   fill: var(--ink);
 }
+
 .people-value {
   font-family: "Young Serif", Georgia, serif;
   font-size: 18px;
   fill: var(--blue);
 }
+
 .people-row.is-focus .people-label {
   font-weight: 700;
 }
+
 .people-row.is-all .people-value,
 .people-row.is-muted .people-value {
   fill: var(--muted);
 }
+
 .people-ref {
   stroke: var(--ink);
   stroke-width: 1.5;
   stroke-dasharray: 4 4;
 }
+
 .people-row:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 
-/* ---------- Home: bed days = cases × days per case ---------- */
+/*   Home: bed days = cases × days per case   */
 .ward .ward-label {
   font-family: "Young Serif", Georgia, serif;
   font-size: 20px;
   fill: var(--ink);
 }
+
 .ward .ward-row-label {
   fill: var(--ink);
   font-size: 14px;
 }
 
-/* ---------- Message shown inside a chart when its data cannot be loaded (styled in base.css with .error) ---------- */
+/*   Message shown inside a chart when its data cannot be loaded (styled in base.css with .error)   */
 
-/* ---------- The shared tooltip (#tooltip, class chart-tooltip in base.css): content ---------- */
+/*   The shared tooltip (#tooltip, class chart-tooltip in base.css): content   */
 #tooltip {
   pointer-events: none;
 }
+
 #tooltip strong {
   display: block;
   margin-bottom: 2px;
   font-weight: 650;
 }
+
 #tooltip .tt-swatch {
   display: inline-block;
   width: 10px;
@@ -327,19 +388,22 @@
   outline: 1px solid rgb(255 255 255 / 0.6);
 }
 
-/* ---------- Reading settings ---------- */
+/*   Reading settings   */
 .high-contrast .chart .axis text,
 .high-contrast .ref-label,
 .high-contrast .break-label {
   fill: var(--ink);
 }
+
 .high-contrast .chart .axis .tick line,
 .high-contrast .chart .grid line {
   stroke: #b5b5b5;
 }
+
 .high-contrast .chart line[stroke-dasharray] {
   stroke: var(--ink);
 }
+
 /* Comparison series as an outline in high contrast, so it never depends on the grey alone */
 .high-contrast .chart :is(.all_index, .summer) {
   fill: var(--paper);

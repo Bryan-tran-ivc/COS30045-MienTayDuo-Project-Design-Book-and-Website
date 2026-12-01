@@ -12,7 +12,7 @@
 const COLORS = {
   admissions: "#1f5aa6",
   bedDays: "#bd5126",
-  comparison: "#858c90",
+  comparison: "#7f868a", // 3.7:1 on white, 3.2:1 on the guess cards (WCAG 1.4.11)
   ink: "#0f0f0f",
   ink2: "#555555",
   grid: "#e6e6e3",
