@@ -45,8 +45,12 @@ const drawSeason = (avg,years,mode,year,showPed,showAll,onYear) => {
   chart.append('g').attr('class','axis heat-x').attr('transform',`translate(0,${m.t-6})`).call(d3.axisTop(x).tickSize(0).tickPadding(8)).select('.domain').remove();
   chart.append('g').attr('class','axis heat-y').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0).tickPadding(10)).select('.domain').remove();
   chart.selectAll('rect.cell').data(cells).join('rect').attr('class','cell').attr('x',d=>x(d.season)).attr('y',d=>y(String(d.year))).attr('width',x.bandwidth()).attr('height',y.bandwidth()).attr('fill',d=>color(d.value));
-  // Every cell carries its value, so colour is never the only cue; white text on the dark cells
-  chart.selectAll('text.cell-value').data(cells).join('text').attr('class','cell-value').attr('x',d=>x(d.season)+x.bandwidth()/2).attr('y',d=>y(String(d.year))+y.bandwidth()/2).attr('dy','0.35em').attr('text-anchor','middle').attr('fill',d=>d3.lab(color(d.value)).l<58?'#ffffff':COLORS.ink).text(d=>`${one(d.value)}%`);
+  // Every cell carries its value, so colour is never the only cue. Each label takes white or black, whichever
+  // contrasts more with its cell, so every label passes 4.5:1 (mid-blue cells once fell to 3.4:1 with a fixed cut-off).
+  const lum=c=>{const r=d3.rgb(c);return 0.2126*lin(r.r)+0.7152*lin(r.g)+0.0722*lin(r.b);};
+  const lin=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};
+  const labelFill=c=>{const y=lum(c);return 1.05/(y+0.05)>=(y+0.05)/0.05?'#ffffff':'#000000';};
+  chart.selectAll('text.cell-value').data(cells).join('text').attr('class','cell-value').attr('x',d=>x(d.season)+x.bandwidth()/2).attr('y',d=>y(String(d.year))+y.bandwidth()/2).attr('dy','0.35em').attr('text-anchor','middle').attr('fill',d=>labelFill(color(d.value))).text(d=>`${one(d.value)}%`);
   // The selected year: an ink outline around its row and its year in bold
   chart.append('rect').attr('class','year-outline').attr('x',m.l-3).attr('y',y(String(year))-3).attr('width',gridW+6).attr('height',y.bandwidth()+6);
   chart.selectAll('.heat-y .tick text').attr('font-weight',t=>String(t)===String(year)?700:null);

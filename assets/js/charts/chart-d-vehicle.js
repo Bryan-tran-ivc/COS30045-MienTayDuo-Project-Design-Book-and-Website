@@ -271,7 +271,8 @@ const updateChartD = (instant = false, atBaseline = false) => {
     .attr("x", (l) => l.x)
     .attr("y", (l) => l.y);
 
-  // Annotation under the truck row, computed from the data. Days per case: how many times longer than a car (both
+  // Annotation just under the truck row (top of the gap, so it reads with the truck row and not the train row below),
+  // computed from the data. Days per case: how many times longer than a car (both
   // groups must be large enough). Shares: how many times its share of cases its share of bed days is.
   const truck = rows.find((d) => d.key === "Heavy transport vehicle or bus");
   const car = rows.find((d) => d.key === "Car, pick-up truck or van");
@@ -286,8 +287,8 @@ const updateChartD = (instant = false, atBaseline = false) => {
   inner
     .select(".annotation-truck")
     .attr("x", 0)
-    .attr("y", y("Truck or bus") + barHeight + (y.step() - barHeight) / 2)
-    .attr("dy", "0.35em")
+    .attr("y", y("Truck or bus") + barHeight / 2 + 8)
+    .attr("dy", "0.85em")
     .text(note);
 
   const ageText = ageGroup === ALL_AGES ? ALL_AGES : AGE_LABELS[ageGroup];
