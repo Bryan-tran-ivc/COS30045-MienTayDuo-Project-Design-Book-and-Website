@@ -1,6 +1,6 @@
 /* File: assets/js/charts/huy-stories.js
  * Purpose: Charts and calculator for Huy's pages (chart E: a seasonal cycle chart and a year × season heatmap; chart F:
- *          waffles for the share view and bars for the rate) (story-winter, story-young, what-can-be-done), from huy-preview/js/huy-preview.js.
+ *          rows of 100 people for the share view and bars for the rate) (story-winter, story-young, what-can-be-done), from huy-preview/js/huy-preview.js.
  *          The shared header, reading settings, navigation and age group come from interactions.js, so this copy leaves
  *          out the prototype's own initAccessibility() call and nav highlighting.
  *          Colours come from COLORS and bars use the shared rounded bar path (helpers.js), so these charts follow the
@@ -49,6 +49,7 @@ const drawSeason = (avg,years,mode,year,showPed,showAll,onYear) => {
   // The selected year: an ink outline around its row and its year in bold
   chart.append('rect').attr('class','year-outline').attr('x',m.l-3).attr('y',y(String(year))-3).attr('width',gridW+6).attr('height',y.bandwidth()+6);
   chart.selectAll('.heat-y .tick text').attr('font-weight',t=>String(t)===String(year)?700:null);
+  chart.selectAll('.heat-x .tick text').attr('font-weight',s=>s==='Winter'?750:null);
   // A11Y: one focusable row per year (11 tab stops, not 44); its label reads the four seasons; Enter or Space selects it
   const rowHits=chart.selectAll('rect.row-hit').data(yrs).join('rect').attr('class','row-hit').attr('x',0).attr('y',yr=>y(String(yr))).attr('width',m.l+gridW).attr('height',y.bandwidth()).style('cursor','pointer')
    .on('click',(event,yr)=>onYear(yr,event.currentTarget)).on('keydown',(event,yr)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onYear(yr,event.currentTarget);}});
@@ -71,8 +72,12 @@ const drawSeason = (avg,years,mode,year,showPed,showAll,onYear) => {
  const x=d3.scalePoint(SEASONS,[m.l,w-m.r]).padding(.3);
  const values=rows.flatMap(d=>[number(d,'ped_index'),number(d,'all_index')]);
  const y=d3.scaleLinear([Math.min(80,d3.min(values)-5),Math.max(120,d3.max(values)+5)],[h-m.b,m.t]).nice();
+ // Emphasis: a pale band behind winter, the season the story is about
+ const bandW=(w-m.l-m.r)/SEASONS.length*0.8;
+ chart.append('rect').attr('class','emphasis-band').attr('x',x('Winter')-bandW/2).attr('width',bandW).attr('y',m.t).attr('height',h-m.b-m.t).attr('fill',COLORS.emphasisBand);
  chart.append('g').attr('class','grid').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w-m.l-m.r)).tickFormat(''));
- chart.append('g').attr('class','axis').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickSize(0).tickPadding(12));
+ chart.append('g').attr('class','axis season-x').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickSize(0).tickPadding(12));
+ chart.selectAll('.season-x .tick text').attr('font-weight',s=>s==='Winter'?750:null);
  chart.append('g').attr('class','axis axis--no-domain').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(8));
  // The average season of each series: the reference everything is read against
  chart.append('line').attr('class','ref-line').attr('x1',m.l).attr('x2',w-m.r).attr('y1',y(100)).attr('y2',y(100));
@@ -80,10 +85,10 @@ const drawSeason = (avg,years,mode,year,showPed,showAll,onYear) => {
  const series=[['ped_index','Pedestrians',colors.blue,showPed],['all_index','All road injuries',colors.grey,showAll]].filter(d=>d[3]);
  series.forEach(([field,label,color])=>{
   chart.append('path').datum(rows).attr('class','line').attr('stroke',color).attr('d',d3.line().x(d=>x(d.season)).y(d=>y(number(d,field))).curve(d3.curveMonotoneX));
-  mark(chart.selectAll(`circle.${field}`).data(rows).join('circle').attr('class',`point ${field}`).attr('r',6).attr('cx',d=>x(d.season)).attr('cy',d=>y(number(d,field))).attr('fill',color),d=>`${d.season}: ${label} index ${one(number(d,field))}; 100 is average`);
+  mark(chart.selectAll(`circle.${field}`).data(rows).join('circle').attr('class',`point ${field}`).attr('r',d=>d.season==='Winter'?9:5).attr('cx',d=>x(d.season)).attr('cy',d=>y(number(d,field))).attr('fill',d=>d.season==='Winter'?color:field==='ped_index'?COLORS.admissionsMuted:COLORS.muted).attr('stroke','#fff').attr('stroke-width',d=>d.season==='Winter'?2:0),d=>`${d.season}: ${label} index ${one(number(d,field))}; 100 is average`);
   const last=rows[rows.length-1],winterRow=rows.find(d=>d.season==='Winter'),above=field==='ped_index';
   chart.append('text').attr('class','chart-label series-end').attr('x',x(last.season)+12).attr('y',y(number(last,field))).attr('dy','0.35em').text(label);
-  chart.append('text').attr('class','value-label').attr('x',x('Winter')).attr('y',y(number(winterRow,field))+(above?-14:22)).attr('text-anchor','middle').text(one(number(winterRow,field)));
+  chart.append('text').attr('class','value-label is-emphasis').attr('x',x('Winter')).attr('y',y(number(winterRow,field))+(above?-14:22)).attr('text-anchor','middle').text(one(number(winterRow,field)));
  });
  const winterRow=rows.find(d=>d.season==='Winter');
  document.getElementById('season-announcement').textContent=`Winter: pedestrians ${one(number(winterRow,'ped_index'))} versus all road injuries ${one(number(winterRow,'all_index'))}. Each index uses its own average of 100.`;
@@ -96,31 +101,49 @@ const winter=async()=>{
  const winterIndex=number(avg.find(d=>d.season==='Winter'),'ped_index');document.querySelector('[data-stat="winter-index"]').textContent=Math.round(winterIndex);document.querySelector('[data-stat="winter-diff"]').textContent=`+${Math.round(winterIndex-100)}%`;
  const state={mode:'average',year:2011,ped:true,all:true};let timer=null;
  const stop=()=>{if(timer)clearInterval(timer);timer=null;document.getElementById('play').textContent='Play';};
- const render=()=>{for(const [id,on] of [['average',state.mode==='average'],['yearly',state.mode==='year'],['ped-toggle',state.ped],['all-toggle',state.all]])document.getElementById(id).setAttribute('aria-pressed',String(on));document.getElementById('season-controls').hidden=state.mode!=='year';document.getElementById('series-controls').hidden=state.mode!=='average';document.getElementById('season-legend').innerHTML=state.mode==='year'?`<span>Lower share</span><span class="ramp" aria-hidden="true">${[0,.25,.5,.75,1].map(t=>`<i style="background:${SHARE_RAMP(t)}"></i>`).join('')}</span><span>Higher share</span><span class="reference">Pedestrian share of road-injury admissions, by year and season</span>`:'<span class="swatch pedestrian"></span><span>Pedestrians</span><span class="swatch comparison"></span><span>All road injuries</span><span class="reference">Dashed line: average season (100)</span>';document.getElementById('season-year').value=state.year;document.getElementById('season-year-value').textContent=state.year;drawSeason(avg,years,state.mode,state.year,state.ped,state.all,(yr,source)=>{const keyboardFocus=document.activeElement===source;stop();state.year=yr;render();if(keyboardFocus){const row=[...document.querySelectorAll('#season-chart rect.row-hit')].find(node=>node.__data__===yr);row?.focus({preventScroll:true});}});};
+ const render=()=>{for(const [id,on] of [['average',state.mode==='average'],['yearly',state.mode==='year'],['ped-toggle',state.ped],['all-toggle',state.all]])document.getElementById(id).setAttribute('aria-pressed',String(on));document.getElementById('season-controls').hidden=state.mode!=='year';document.getElementById('series-controls').hidden=state.mode!=='average';document.getElementById('season-legend').innerHTML=state.mode==='year'?`<span>Lower share</span><span class="ramp" aria-hidden="true">${[0,.25,.5,.75,1].map(t=>`<i style="background:${SHARE_RAMP(t)}"></i>`).join('')}</span><span>Higher share</span><span class="reference">Pedestrian share of road-injury admissions, by year and season</span>`:'<span class="swatch pedestrian"></span><span>Pedestrians</span><span class="swatch comparison"></span><span>All road injuries</span><span class="swatch emphasis-band"></span><span>Winter, the season this story is about</span><span class="reference">Dashed line: average season (100)</span>';document.getElementById('season-year').value=state.year;document.getElementById('season-year-value').textContent=state.year;drawSeason(avg,years,state.mode,state.year,state.ped,state.all,(yr,source)=>{const keyboardFocus=document.activeElement===source;stop();state.year=yr;render();if(keyboardFocus){const row=[...document.querySelectorAll('#season-chart rect.row-hit')].find(node=>node.__data__===yr);row?.focus({preventScroll:true});}});};
  for(const [id,mode] of [['average','average'],['yearly','year']])document.getElementById(id).addEventListener('click',()=>{stop();state.mode=mode;render();});
  document.getElementById('season-year').addEventListener('input',e=>{stop();state.year=Number(e.target.value);render();});
  for(const [id,key] of [['ped-toggle','ped'],['all-toggle','all']])document.getElementById(id).addEventListener('click',()=>{if(state[key]&&!state[key==='ped'?'all':'ped'])return;state[key]=!state[key];render();});
  document.getElementById('play').addEventListener('click',()=>{if(timer){stop();return;}if(document.body.classList.contains('reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('season-announcement').textContent='Automatic playback is off for reduced motion. Use the year slider to step through.';return;}document.getElementById('play').textContent='Pause';timer=setInterval(()=>{state.year=state.year===2021?2011:state.year+1;render();},1100);});
  window.addEventListener('pagehide',stop);window.addEventListener('mtd-reduced-motion',stop);matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',event=>{if(event.matches)stop();});new ResizeObserver(()=>render()).observe(document.getElementById('season-chart'));render();
 };
-// Chart F share view (Story 4): one 10 × 10 waffle per age group, one square = 1% of that group's road-injury
-// admissions, filled for the pedestrian share (rounded to whole squares; the exact share is written below), plus a grey
-// waffle for all ages as the comparison. The rate view keeps its bars.
-const drawWaffles=(host,rows,overallShare,highlightAge)=>{
- const w=Math.max(320,host.clientWidth),narrow=w<600;
+// Chart F share view (Story 4): one row of 100 people per age group, standing for 100 of that group's road-injury
+// admissions. The pedestrians among them are blue and stand first in the row (rounded to whole people; the exact share
+// is written beside the row); the other road users are pale. A last grey row gives all ages, and a dashed line through
+// every row of people marks the all-ages count, so each group reads as "more or fewer than usual". Children aged 0-7, the
+// story's group, carry the bold label.
+const drawPeopleRows=(host,rows,overallShare,highlightAge)=>{
+ const w=Math.max(320,host.clientWidth),narrow=w<640;
  const items=[...rows.map(d=>({age:d['Age group'],label:AGE_LABELS[d['Age group']]||d['Age group'],share:number(d,'ped_share_of_age_pct'),ped:number(d,'ped_admissions'),all:number(d,'Hospitalisations'),color:colors.blue})),
   {age:'all',label:'All ages',share:overallShare,ped:d3.sum(rows,d=>number(d,'ped_admissions')),all:d3.sum(rows,d=>number(d,'Hospitalisations')),color:colors.grey}];
- const perRow=narrow?4:8,gap=narrow?14:20,cellGap=2,size=Math.floor((w-gap*(perRow-1))/perRow),square=(size-cellGap*9)/10,labelH=56,lines=Math.ceil(items.length/perRow),h=lines*(size+labelH)+(lines-1)*gap;
- const chart=svg(host,'Waffle charts of the pedestrian share of road injury admissions by age group, 2021',`Children aged 0–7 have the largest pedestrian share, ${one(items[0].share)}%, against ${one(overallShare)}% for all ages. One square is 1% of an age group's road injury admissions.`,w,h);
- const waffles=chart.selectAll('g.waffle').data(items,d=>d.age).join('g').attr('class','waffle').attr('transform',(d,i)=>`translate(${(i%perRow)*(size+gap)},${Math.floor(i/perRow)*(size+labelH+gap)})`).attr('opacity',d=>highlightAge&&d.age!=='all'&&d.age!==highlightAge?.35:1);
- waffles.each(function(d){
-  const filled=Math.round(d.share);
-  d3.select(this).selectAll('rect').data(d3.range(100)).join('rect').attr('x',i=>(i%10)*(square+cellGap)).attr('y',i=>(9-Math.floor(i/10))*(square+cellGap)).attr('width',square).attr('height',square).attr('fill',i=>i<filled?d.color:'#e2e1dd');
+ // Desktop: the label column on the left and 100 people in one line; phones: the label above two lines of 50
+ const labelW=narrow?0:176,perLine=narrow?50:100,avail=w-labelW-4,personW=avail/(perLine*1.3-0.3),gap=personW*0.3,personH=personW*ICONS.person.ratio;
+ const lines=100/perLine,lineGap=personH*0.25,labelH=narrow?24:0,rowH=labelH+lines*personH+(lines-1)*lineGap,rowGap=narrow?22:16,headH=28;
+ const footH=26,h=headH+items.length*(rowH+rowGap)-rowGap+4+footH;
+ const chart=svg(host,'Pictogram chart: out of every 100 road injury admissions in each age group, how many were pedestrians, 2021',`Children aged 0–7: ${Math.round(items[0].share)} in every 100 road injury admissions were pedestrians (${one(items[0].share)}%), against ${Math.round(overallShare)} in 100 (${one(overallShare)}%) for all ages.`,w,h);
+ const href=iconHref('person');
+ const px=i=>labelW+(i%perLine)*(personW+gap),py=i=>labelH+Math.floor(i/perLine)*(personH+lineGap);
+ // Column head over the people
+ chart.append('text').attr('class','people-head').attr('x',labelW).attr('y',16).text(narrow?'100 road-injury admissions per row':'100 road-injury admissions in each age group: blue ones were walking');
+ const groups=chart.selectAll('g.people-row').data(items,d=>d.age).join('g').attr('class',d=>`people-row${d.age==='0-7'?' is-focus':''}${d.age==='all'?' is-all':''}`)
+  .attr('transform',(d,i)=>`translate(0,${headH+i*(rowH+rowGap)})`).attr('opacity',d=>highlightAge&&d.age!=='all'&&d.age!==highlightAge?.35:1);
+ groups.each(function(d){
+  const filled=Math.round(d.share),g=d3.select(this);
+  const strong=d.age==='all'||d.age==='0-7'||d.age===highlightAge,ink=d.age==='all'?d.color:strong?d.color:COLORS.admissionsMuted;
+  g.selectAll('use').data(d3.range(100)).join('use').attr('href',href).attr('x',px).attr('y',py).attr('width',personW).attr('height',personH).attr('fill',i=>i<filled?ink:'#dcdbd6');
+  g.classed('is-muted',!strong);
+  const ly=narrow?16:labelH+personH*0.62;
+  g.append('text').attr('class','people-label').attr('x',0).attr('y',ly).text(d.label);
+  g.append('text').attr('class','people-value').attr('x',narrow?w:labelW-18).attr('y',ly).attr('text-anchor','end').text(`${one(d.share)}%`);
  });
- waffles.append('text').attr('class','waffle-value').attr('y',size+24).text(d=>`${one(d.share)}%`);
- waffles.append('text').attr('class','waffle-label').attr('y',size+44).text(d=>d.label);
- // A11Y: each waffle is one focusable mark whose label gives the counts behind the squares
- mark(waffles,d=>`${d.label}: ${d3.format(',')(d.ped)} of ${d3.format(',')(d.all)} road-injury admissions were pedestrians, ${one(d.share)}%`);
+ // The all-ages count as a dashed line through every row
+ const allX=labelW+Math.round(overallShare)*(personW+gap)-gap/2;
+ // one segment per row, through the people only, so the line never crosses a row's label
+ chart.selectAll('line.people-ref').data(items).join('line').attr('class','people-ref').attr('x1',allX).attr('x2',allX).attr('y1',(d,i)=>headH+i*(rowH+rowGap)+labelH-4).attr('y2',(d,i)=>headH+i*(rowH+rowGap)+rowH+(i===items.length-1?10:4));
+ chart.append('text').attr('class','people-head').attr('x',allX).attr('y',h-2).attr('text-anchor',allX>w/2?'end':'start').text(`Dashed line: all ages, about ${Math.round(overallShare)} in 100`);
+ // A11Y: each row is one focusable mark whose label gives the counts behind the people
+ mark(groups,d=>`${d.label}: ${d3.format(',')(d.ped)} of ${d3.format(',')(d.all)} road-injury admissions were pedestrians, ${one(d.share)}%, about ${Math.round(d.share)} in every 100`);
 };
 const young=async()=>{
  const data=await get('age_story_2021.csv',['Age group','Hospitalisations','ped_admissions','ped_share_of_age_pct','ped_admissions_per_100k']);
@@ -128,15 +151,17 @@ const young=async()=>{
  const rows=order.map(age=>data.find(d=>d['Age group']===age)),host=document.getElementById('young-chart');
  const youngest=rows[0];document.querySelector('[data-stat="young-share"]').textContent=`${one(number(youngest,'ped_share_of_age_pct'))}%`;
  document.querySelector('#young-table tbody').innerHTML=rows.map(d=>`<tr><th>${d['Age group']}</th><td>${number(d,'ped_admissions')}</td><td>${one(number(d,'ped_share_of_age_pct'))}%</td><td>${one(number(d,'ped_admissions_per_100k'))}</td></tr>`).join('');
- const overallShare=100*d3.sum(rows,d=>number(d,'ped_admissions'))/d3.sum(rows,d=>number(d,'Hospitalisations'));let metric='share',highlightAge=new URLSearchParams(location.search).get('age');if(!order.includes(highlightAge))highlightAge=null;const draw=()=>{if(metric==='share'){drawWaffles(host,rows,overallShare,highlightAge);}else{const w=Math.max(340,host.clientWidth),h=390,m={l:66,r:20,t:30,b:54},key=metric==='share'?'ped_share_of_age_pct':'ped_admissions_per_100k',max=Math.ceil(d3.max(rows,d=>number(d,key))/5)*5;
+ const overallShare=100*d3.sum(rows,d=>number(d,'ped_admissions'))/d3.sum(rows,d=>number(d,'Hospitalisations'));let metric='share',highlightAge=new URLSearchParams(location.search).get('age');if(!order.includes(highlightAge))highlightAge=null;const draw=()=>{if(metric==='share'){drawPeopleRows(host,rows,overallShare,highlightAge);}else{const w=Math.max(340,host.clientWidth),h=390,m={l:66,r:20,t:30,b:54},key=metric==='share'?'ped_share_of_age_pct':'ped_admissions_per_100k',max=Math.ceil(d3.max(rows,d=>number(d,key))/5)*5;
  const chart=svg(host,'Pedestrian admissions by age',metric==='share'?'Share of all road injury admissions in each age group':'Pedestrian admission rate per 100,000 residents in each age group',w,h),x=d3.scaleBand(order,[m.l,w-m.r]).padding(.25),y=d3.scaleLinear([0,max],[h-m.b,m.t]);
  chart.append('g').attr('class','grid').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(w-m.l-m.r)).tickFormat(''));
  chart.append('g').attr('class','axis').attr('transform',`translate(0,${h-m.b})`).call(d3.axisBottom(x));chart.append('g').attr('class','axis').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>metric==='share'?`${v}%`:v));
  if(metric==='share'){chart.append('line').attr('x1',m.l).attr('x2',w-m.r).attr('y1',y(overallShare)).attr('y2',y(overallShare)).attr('stroke',COLORS.ink).attr('stroke-width',1.5).attr('stroke-dasharray','5,4');chart.append('text').attr('x',w-m.r).attr('y',y(overallShare)-8).attr('text-anchor','end').attr('font-size',12).attr('fill',COLORS.ink2).text(`All ages ${one(overallShare)}%`);}
- mark(chart.selectAll('path.age').data(rows,d=>d['Age group']).join('path').attr('class','age').attr('d',d=>barPathVertical(x(d['Age group']),y(number(d,key)),x.bandwidth(),y(0)-y(number(d,key)))).attr('fill',colors.blue).attr('opacity',d=>highlightAge && d['Age group']!==highlightAge?.35:1),d=>metric==='share'?`Age ${d['Age group']}: ${number(d,'ped_admissions')} of ${number(d,'Hospitalisations')} road-injury admissions were pedestrians, ${one(number(d,key))}%`:`Age ${d['Age group']}: ${one(number(d,key))} pedestrian admissions per 100,000 residents`);
- }const young=rows.find(d=>d['Age group']==='0-7');document.getElementById('young-announcement').textContent=metric==='share'?`Among ages 0–7, ${one(number(young,'ped_share_of_age_pct'))}% of road-injury admissions involved pedestrians, compared with ${one(overallShare)}% across all ages.`:`The highest admission rate is ${one(d3.max(rows,d=>number(d,'ped_admissions_per_100k')))} per 100,000 residents; this does not adjust for time spent walking.`;
- document.getElementById('young-caption').textContent=metric==='share'?'The percentage is within each age group: pedestrian admissions divided by all road-injury admissions in that age group.':'The rate uses the age-group population as denominator. It does not measure risk per journey or kilometre walked.';
+ mark(chart.selectAll('path.age').data(rows,d=>d['Age group']).join('path').attr('class','age').attr('d',d=>barPathVertical(x(d['Age group']),y(number(d,key)),x.bandwidth(),y(0)-y(number(d,key)))).attr('fill',d=>number(d,key)===d3.max(rows,r=>number(r,key))||d['Age group']===highlightAge?colors.blue:COLORS.muted).attr('opacity',d=>highlightAge && d['Age group']!==highlightAge?.35:1),d=>metric==='share'?`Age ${d['Age group']}: ${number(d,'ped_admissions')} of ${number(d,'Hospitalisations')} road-injury admissions were pedestrians, ${one(number(d,key))}%`:`Age ${d['Age group']}: ${one(number(d,key))} pedestrian admissions per 100,000 residents`);
+ }const young=rows.find(d=>d['Age group']==='0-7');document.getElementById('young-announcement').textContent=metric==='share'?`About ${Math.round(number(young,'ped_share_of_age_pct'))} in every 100 children aged 0–7 admitted after a road crash were hit while walking (${one(number(young,'ped_share_of_age_pct'))}%), against about ${Math.round(overallShare)} in 100 across all ages (${one(overallShare)}%).`:`The highest admission rate is ${one(d3.max(rows,d=>number(d,'ped_admissions_per_100k')))} per 100,000 residents; this does not adjust for time spent walking.`;
+ document.getElementById('young-caption').textContent=metric==='share'?'Each row stands for 100 road-injury admissions in one age group; the blue people were pedestrians, the pale ones were other road users (drivers, passengers, riders). The dashed line marks the all-ages count. The percentage is within each age group: pedestrian admissions divided by all road-injury admissions in that age group.':'The rate uses the age-group population as denominator. It does not measure risk per journey or kilometre walked.';
  for(const [id,pressed] of [['share',metric==='share'],['rate',metric==='rate']])document.getElementById(id).setAttribute('aria-pressed',String(pressed));
+ // The legend follows the view: the share view's emphasis is ages 0-7, the rate view's is the highest rate
+ const legend=document.getElementById('young-legend');if(legend){legend.dataset.share??=legend.innerHTML;legend.innerHTML=metric==='share'?legend.dataset.share:'<span class="swatch pedestrian"></span><span>Highest admission rate (and your age group)</span><span class="swatch muted"></span><span>Other age groups</span><span class="reference">Pedestrian admissions per 100,000 people in each age group</span>';}
  };for(const id of ['share','rate'])document.getElementById(id).addEventListener('click',()=>{metric=id;draw();});
  document.addEventListener('agechange',e=>{highlightAge=e.detail?.ageGroup||null;draw();});new ResizeObserver(draw).observe(host);draw();
 };
@@ -149,10 +174,11 @@ const calculator=async()=>{
  const ward=d3.select('#calc-ward');
  const drawWard=(beds,freed)=>{
   // A11Y: the ward is a picture of the sentence in the result line, so it has a short text alternative
-  const w=Math.max(240,Math.floor(ward.node().getBoundingClientRect().width)),columns=w<500?10:16,gap=w<500?5:7,size=Math.floor((w-gap*(columns-1))/columns),count=Math.ceil(beds),rowsN=Math.ceil(count/columns);
-  const svg=ward.selectAll('svg').data([null]).join('svg').attr('width',w).attr('height',rowsN*(size+gap)-gap).attr('role','img').attr('aria-label',`${Math.round(beds)} beds filled every day; about ${Math.round(freed)} of them would be freed`);
-  svg.selectAll('rect').data(d3.range(count),i=>i).join('rect').attr('x',i=>(i%columns)*(size+gap)).attr('y',i=>Math.floor(i/columns)*(size+gap)).attr('width',size).attr('height',size)
-   .attr('class',i=>i>=count-Math.round(freed)?'calc-bed is-freed':'calc-bed');
+  const w=Math.max(240,Math.floor(ward.node().getBoundingClientRect().width)),columns=w<500?8:14,gap=w<500?6:10,bedW=(w-gap*(columns-1))/columns,bedH=bedW*ICONS.bed.ratio,rowGap=gap*1.4,count=Math.ceil(beds),rowsN=Math.ceil(count/columns),freedN=Math.round(freed);
+  const svg=ward.selectAll('svg').data([null]).join('svg').attr('width',w).attr('height',Math.ceil(rowsN*(bedH+rowGap)-rowGap)).attr('role','img').attr('aria-label',`${Math.round(beds)} beds filled every day; about ${freedN} of them would be freed`);
+  // A filled bed shows a patient; a freed bed is the same bed, empty, so the change never depends on colour alone
+  svg.selectAll('use').data(d3.range(count),i=>i).join('use').attr('x',i=>(i%columns)*(bedW+gap)).attr('y',i=>Math.floor(i/columns)*(bedH+rowGap)).attr('width',bedW).attr('height',bedH)
+   .attr('href',i=>iconHref(i>=count-freedN?'bedEmpty':'bed')).attr('class',i=>i>=count-freedN?'calc-bed is-freed':'calc-bed');
  };
  const render=()=>{
   const cut=Number(document.getElementById('cut').value),group=document.getElementById('group').value,days=total(group),beds=days/365,freed=beds*cut/100;

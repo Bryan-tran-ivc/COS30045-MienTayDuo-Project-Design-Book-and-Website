@@ -181,6 +181,11 @@ const updateChartD = (instant = false, atBaseline = false) => {
   // Days per case: a lollipop, the stem from zero to the orange point; the blue point waits at zero, hidden.
   // Shares: a dumbbell, the blue point at the share of admissions, the orange one at the share of bed days, joined by
   // a grey connector. Cells under MIN_CELL get no marks.
+  // Emphasis: in days per case, the two longest stays keep their orange and the other vehicles turn grey; in the
+  // share view, trucks and buses (the row the note describes) stay in full colour and the others fade
+  const ranked = rows.filter((d) => d.shown).map((d) => d.perCase).sort((a, b) => b - a);
+  const emphasised = (d) => (share ? d.key === "Heavy transport vehicle or bus" : d.shown && d.perCase >= ranked[Math.min(1, ranked.length - 1)]);
+  const emphasisById = new Map(rows.map((d) => [d.key, emphasised(d)]));
   const markData = rows.map((d) => {
     if (!d.shown) return { id: d.key, cy: centre(d), shown: false };
     const low = share ? Math.min(d.caseShare, d.bedShare) : 0;
@@ -207,7 +212,10 @@ const updateChartD = (instant = false, atBaseline = false) => {
       g.append("circle").attr("class", "point dot-bed").attr("r", DOT_RADIUS_D).attr("fill", COLORS.bedDays).attr("cx", 0).attr("cy", (m) => m.cy);
       return g;
     })
-    .style("display", (m) => (m.shown ? null : "none"));
+    .style("display", (m) => (m.shown ? null : "none"))
+    .classed("is-emphasis", (m) => emphasisById.get(m.id))
+    .classed("is-muted", (m) => !emphasisById.get(m.id))
+    .classed("is-share", share);
   marks
     .select(".stem")
     .classed("is-connector", share)
@@ -235,9 +243,10 @@ const updateChartD = (instant = false, atBaseline = false) => {
     ? []
     : rows.map((d) => {
         if (!d.shown) return { id: d.key, cls: "too-few", x: 4, y: centre(d), anchor: "start", text: "Fewer than 20 cases" };
+        const emph = emphasisById.get(d.key) ? " is-emphasis" : " is-muted";
         if (!share) {
           const text = mobile ? `${formatters.dec1(d.perCase)} days` : `${formatters.dec1(d.perCase)} days (n = ${formatters.count(d.cases)})`;
-          return { id: d.key, cls: "value-label", x: x(d.perCase) + DOT_RADIUS_D + LABEL_GAP_D, y: centre(d), anchor: "start", text };
+          return { id: d.key, cls: `value-label${emph}`, x: x(d.perCase) + DOT_RADIUS_D + LABEL_GAP_D, y: centre(d), anchor: "start", text };
         }
         const low = Math.min(d.caseShare, d.bedShare);
         const high = Math.max(d.caseShare, d.bedShare);
@@ -246,8 +255,8 @@ const updateChartD = (instant = false, atBaseline = false) => {
           : `${formatters.pct1(d.caseShare)} of cases → ${formatters.pct1(d.bedShare)} of bed days`;
         const before = x(high) > size.innerWidth / 2;
         return before
-          ? { id: d.key, cls: "value-label", x: x(low) - DOT_RADIUS_D - LABEL_GAP_D, y: centre(d), anchor: "end", text }
-          : { id: d.key, cls: "value-label", x: x(high) + DOT_RADIUS_D + LABEL_GAP_D, y: centre(d), anchor: "start", text };
+          ? { id: d.key, cls: `value-label${emph}`, x: x(low) - DOT_RADIUS_D - LABEL_GAP_D, y: centre(d), anchor: "end", text }
+          : { id: d.key, cls: `value-label${emph}`, x: x(high) + DOT_RADIUS_D + LABEL_GAP_D, y: centre(d), anchor: "start", text };
       });
   inner
     .select(".labels")

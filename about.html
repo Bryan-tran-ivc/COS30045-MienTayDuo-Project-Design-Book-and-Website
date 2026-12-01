@@ -13,8 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0f0f'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%231f5aa6'/%3E%3Crect x='8' y='5' width='5' height='8' fill='%23bd5126'/%3E%3C/svg%3E" />
     <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.4" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.4" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.7.1" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.1" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -156,17 +156,18 @@
           <div class="body text-col">
             <p>BITRE hospitalised injury datasets and dictionary; Australian Bureau of Statistics, June 2021 population by single year of age (Table 59). Sources for the responses on each story page, and for the "make a guess first" questions:</p>
             <ul class="references">
-                <li>Australian Bureau of Statistics. (2026). <em>National, state and territory population: Table 59</em> [Data set].</li>
-                <li>Australian Government. (2021). <em>National road safety strategy 2021–30</em>.</li>
-                <li>Beyer, F. R., &amp; Ker, K. (2009). Street lighting for preventing road traffic injuries. <em>Cochrane Database of Systematic Reviews</em>, (1), CD004728. https://doi.org/10.1002/14651858.CD004728.pub2</li>
-                <li>Bureau of Infrastructure and Transport Research Economics. (2023a). <em>Hospitalised injury</em> [Data set].</li>
-                <li>Department of Infrastructure, Transport, Regional Development, Communications and the Arts. (2023). <em>Guide to safer freight vehicles</em>.</li>
-                <li>Hussain, Q., Feng, H., Grzebieta, R., Brijs, T., &amp; Olivier, J. (2019). The relationship between impact speed and the probability of pedestrian fatality during a vehicle-pedestrian crash. <em>Accident Analysis &amp; Prevention, 129</em>, 241–249. https://doi.org/10.1016/j.aap.2019.05.033</li>
-                <li>Phillips, R. O., Ulleberg, P., &amp; Vaa, T. (2011). Meta-analysis of the effect of road safety campaigns on accidents. <em>Accident Analysis &amp; Prevention, 43</em>(3), 1204–1218. https://doi.org/10.1016/j.aap.2011.01.002</li>
-                <li>RAA. (2025, April 4). <em>Switch on your headlights as clocks switch back</em>.</li>
-                <li>Simmons, S. M., Caird, J. K., Ta, A., Sterzer, F., &amp; Hagel, B. E. (2020). Plight of the distracted pedestrian. <em>Injury Prevention, 26</em>(2), 170–176. https://doi.org/10.1136/injuryprev-2019-043426</li>
-                <li>Western, M. J., Withall, J., Sheppard, R., Greaves, C., Hillsdon, M., &amp; Stathi, A. (2025). Why didn't the senior citizen cross the road? <em>Age and Ageing</em>. https://doi.org/10.1093/ageing/afaf345</li>
-                <li>Kim, Y.-S., Reinecke, K., &amp; Hullman, J. (2017). Explaining the gap: Visualizing one's predictions improves recall and comprehension of data. In <em>Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems</em> (pp. 1375–1386). ACM. https://doi.org/10.1145/3025453.3025592</li>
+                <li>Australian Bureau of Statistics. (2026). <em>National, state and territory population: Table 59</em> [Data set]. <a href="https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population" target="_blank" rel="noopener">https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population</a></li>
+                <li id="ref-nrss">Australian Government. (2021). <em>National road safety strategy 2021–30</em>. <a href="https://www.roadsafety.gov.au/nrss" target="_blank" rel="noopener">https://www.roadsafety.gov.au/nrss</a></li>
+                <li>Beyer, F. R., &amp; Ker, K. (2009). Street lighting for preventing road traffic injuries. <em>Cochrane Database of Systematic Reviews</em>, (1), CD004728. <a href="https://doi.org/10.1002/14651858.CD004728.pub2" target="_blank" rel="noopener">https://doi.org/10.1002/14651858.CD004728.pub2</a></li>
+                <li>Bureau of Infrastructure and Transport Research Economics. (2023a). <em>Hospitalised injury</em> [Data set]. <a href="https://www.bitre.gov.au/" target="_blank" rel="noopener">https://www.bitre.gov.au/</a></li>
+                <li id="ref-freight">Department of Infrastructure, Transport, Regional Development, Communications and the Arts. (2023). <em>Guide to safer freight vehicles</em>. <a href="https://www.infrastructure.gov.au/department/media/publications/guide-safer-freight-vehicles" target="_blank" rel="noopener">https://www.infrastructure.gov.au/department/media/publications/guide-safer-freight-vehicles</a></li>
+                <li id="ref-fhwa">Federal Highway Administration. (n.d.). <em>Medians and pedestrian refuge islands</em> [Proven safety countermeasure]. U.S. Department of Transportation. <a href="https://highways.dot.gov/safety/proven-safety-countermeasures/medians-and-pedestrian-refuge-islands" target="_blank" rel="noopener">https://highways.dot.gov/safety/proven-safety-countermeasures/medians-and-pedestrian-refuge-islands</a></li>
+                <li>Hussain, Q., Feng, H., Grzebieta, R., Brijs, T., &amp; Olivier, J. (2019). The relationship between impact speed and the probability of pedestrian fatality during a vehicle-pedestrian crash. <em>Accident Analysis &amp; Prevention, 129</em>, 241–249. <a href="https://doi.org/10.1016/j.aap.2019.05.033" target="_blank" rel="noopener">https://doi.org/10.1016/j.aap.2019.05.033</a></li>
+                <li>Phillips, R. O., Ulleberg, P., &amp; Vaa, T. (2011). Meta-analysis of the effect of road safety campaigns on accidents. <em>Accident Analysis &amp; Prevention, 43</em>(3), 1204–1218. <a href="https://doi.org/10.1016/j.aap.2011.01.002" target="_blank" rel="noopener">https://doi.org/10.1016/j.aap.2011.01.002</a></li>
+                <li id="ref-raa">RAA. (2025, April 4). <em>Switch on your headlights as clocks switch back</em>. <a href="https://www.raa.com.au/" target="_blank" rel="noopener">https://www.raa.com.au/</a></li>
+                <li>Simmons, S. M., Caird, J. K., Ta, A., Sterzer, F., &amp; Hagel, B. E. (2020). Plight of the distracted pedestrian. <em>Injury Prevention, 26</em>(2), 170–176. <a href="https://doi.org/10.1136/injuryprev-2019-043426" target="_blank" rel="noopener">https://doi.org/10.1136/injuryprev-2019-043426</a></li>
+                <li>Western, M. J., Withall, J., Sheppard, R., Greaves, C., Hillsdon, M., &amp; Stathi, A. (2025). Why didn't the senior citizen cross the road? <em>Age and Ageing</em>. <a href="https://doi.org/10.1093/ageing/afaf345" target="_blank" rel="noopener">https://doi.org/10.1093/ageing/afaf345</a></li>
+                <li>Kim, Y.-S., Reinecke, K., &amp; Hullman, J. (2017). Explaining the gap: Visualizing one's predictions improves recall and comprehension of data. In <em>Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems</em> (pp. 1375–1386). ACM. <a href="https://doi.org/10.1145/3025453.3025592" target="_blank" rel="noopener">https://doi.org/10.1145/3025453.3025592</a></li>
             </ul>
           </div>
         </div>
@@ -177,7 +178,20 @@
           <h2 id="team-title">Credits</h2>
           <div class="body text-col">
             <p>Team MienTayDuo: Tran Quang Huy (106212636) and Chung Hien Thong (106212681). COS30045 Data Visualisation, Swinburne University of Technology, Vietnam, 2026. Tutor: Dr. Chiem Tri Quang.</p>
-            <p>Typefaces: Young Serif (Noirblancrouge) and Source Serif 4 (Adobe), both under the SIL Open Font License. Charts are drawn with D3 v7. The site uses no photographs: every picture is drawn from the data.</p>
+            <p>Typefaces: Young Serif (Noirblancrouge) and Source Serif 4 (Adobe), both under the SIL Open Font License. Charts are drawn with D3 v7. Every chart is drawn from the data. The photographs on the story pages are high-resolution photos from Unsplash, free to use under the <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>; each is credited where it is used, with a link to its page on Unsplash, and listed below with its full size.</p>
+            <ul class="references" id="photo-credits">
+              <li>Story 1, before: photo by <a href="https://unsplash.com/photos/elderly-man-with-cane-crossing-busy-street-m2CYNtnHGPw" target="_blank" rel="noopener">Yue WU</a> on Unsplash (6240×4160 px).</li>
+              <li>Story 1, after: photo by <a href="https://unsplash.com/photos/older-couple-walking-across-city-crosswalk-GXJmMzmi59Y" target="_blank" rel="noopener">Oleg</a> on Unsplash (6192×4128 px).</li>
+              <li>Story 2: photo by <a href="https://unsplash.com/photos/person-walking-past-blue-delivery-truck-eUvRha1trJs" target="_blank" rel="noopener">Diogo Ferrer</a> on Unsplash (4000×2667 px).</li>
+              <li>Story 2, before: photo by <a href="https://unsplash.com/photos/a-green-truck-drives-through-a-city-intersection-JewPS4r2fgc" target="_blank" rel="noopener">PJH</a> on Unsplash (4928×3264 px).</li>
+              <li>Story 2, after: photo by <a href="https://unsplash.com/photos/a-30-zone-speed-limit-sign-on-a-street-C3nEAPIaRm4" target="_blank" rel="noopener">Eugenia Pan&#x27;kiv</a> on Unsplash (4912×7360 px).</li>
+              <li>Story 3: photo by <a href="https://unsplash.com/photos/woman-crossing-a-wet-city-street-at-night-XYbgjFIbJmw" target="_blank" rel="noopener">Valentina Kondrasyuk</a> on Unsplash (6062×4041 px).</li>
+              <li>Story 3, before: photo by <a href="https://unsplash.com/photos/person-with-umbrella-crosses-dark-street-at-night-7HOyPF9sDHk" target="_blank" rel="noopener">Sabrina Khairuddin</a> on Unsplash (3024×4032 px).</li>
+              <li>Story 3, after: photo by <a href="https://unsplash.com/photos/people-crossing-a-wet-zebra-crossing-at-night-XG3jTOIpdac" target="_blank" rel="noopener">Shang Zhou</a> on Unsplash (5504×4128 px).</li>
+              <li>Story 4: photo by <a href="https://unsplash.com/photos/a-child-with-a-backpack-crossing-a-zebra-print-crosswalk-1ZX8ooEIm4s" target="_blank" rel="noopener">Takashi Sakamoto</a> on Unsplash (3895×2597 px).</li>
+              <li>Story 4, before: photo by <a href="https://unsplash.com/photos/child-walks-down-a-rural-road-with-trees-xzK4LC26bgQ" target="_blank" rel="noopener">Sushanta Rokka</a> on Unsplash (6240×4160 px).</li>
+              <li>Story 4, after: photo by <a href="https://unsplash.com/photos/children-walking-on-paved-sidewalk-3-lUpnQcmKo" target="_blank" rel="noopener">Garrick Lau</a> on Unsplash (4096×2730 px).</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -232,10 +246,10 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.4"></script>
-    <script src="assets/js/helpers.js?v=3.4"></script>
-    <script src="assets/js/interactions.js?v=3.4"></script>
+    <script src="assets/js/shared-constants.js?v=3.7.1"></script>
+    <script src="assets/js/helpers.js?v=3.7.1"></script>
+    <script src="assets/js/interactions.js?v=3.7.1"></script>
     <!-- This page's charts (Huy); load-data.js is not used on this page -->
-    <script src="assets/js/charts/huy-stories.js?v=3.4"></script>
+    <script src="assets/js/charts/huy-stories.js?v=3.7.1"></script>
   </body>
 </html>

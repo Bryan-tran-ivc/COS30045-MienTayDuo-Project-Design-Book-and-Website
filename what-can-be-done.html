@@ -13,8 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0f0f'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%231f5aa6'/%3E%3Crect x='8' y='5' width='5' height='8' fill='%23bd5126'/%3E%3C/svg%3E" />
     <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.4" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.4" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.7.1" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.1" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -92,7 +92,7 @@
       <section class="panel container calculator" aria-labelledby="calc-title">
         <header class="panel-head">
           <h2 id="calc-title">A scenario, not a forecast</h2>
-          <p class="chart-period">The selected group's 2021 pedestrian bed days ÷ 365 x the selected reduction. Each square is one bed filled on an average day; an empty square is a bed the reduction would free.</p>
+          <p class="chart-period">The selected group's 2021 pedestrian bed days ÷ 365 x the selected reduction. Each bed with a patient is one bed filled on an average day; an empty grey bed is one the reduction would free.</p>
         </header>
         <div class="toolbar">
           <div class="controls">
@@ -196,10 +196,10 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.4"></script>
-    <script src="assets/js/helpers.js?v=3.4"></script>
-    <script src="assets/js/interactions.js?v=3.4"></script>
+    <script src="assets/js/shared-constants.js?v=3.7.1"></script>
+    <script src="assets/js/helpers.js?v=3.7.1"></script>
+    <script src="assets/js/interactions.js?v=3.7.1"></script>
     <!-- This page's charts (Huy); load-data.js is not used on this page -->
-    <script src="assets/js/charts/huy-stories.js?v=3.4"></script>
+    <script src="assets/js/charts/huy-stories.js?v=3.7.1"></script>
   </body>
 </html>

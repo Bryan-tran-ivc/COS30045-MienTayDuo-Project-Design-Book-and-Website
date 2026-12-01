@@ -13,8 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0f0f'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%231f5aa6'/%3E%3Crect x='8' y='5' width='5' height='8' fill='%23bd5126'/%3E%3C/svg%3E" />
     <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.4" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.4" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.7.1" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.1" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -94,6 +94,11 @@
         </div>
       </header>
 
+      <figure class="story-photo container">
+        <img src="assets/img/photos/story3-wet-street-night.jpg" alt="A woman in a long coat crosses a wet city street at night, lit by traffic lights and reflections." style="object-position: 50% 60%" loading="lazy" decoding="async" />
+        <figcaption><span>Winter evenings are darker and wetter: drivers and people on foot see each other later.</span><span class="photo-credit">Photo by <a href="https://unsplash.com/photos/woman-crossing-a-wet-city-street-at-night-XYbgjFIbJmw" target="_blank" rel="noopener">Valentina Kondrasyuk</a> on Unsplash (<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>)</span></figcaption>
+      </figure>
+
       <!-- Make a guess first (predict.js): the reader answers, then sees the data beside the answer -->
       <section class="predict container" data-predict="season-peak" aria-labelledby="guess-title">
         <div class="predict-card grid12">
@@ -123,7 +128,7 @@
             <button id="ped-toggle" type="button" aria-pressed="true">Pedestrians</button>
             <button id="all-toggle" type="button" aria-pressed="true">All road injuries</button>
           </div>
-          <div id="season-legend" class="chart-context"><span class="swatch pedestrian"></span><span>Pedestrians</span><span class="swatch comparison"></span><span>All road injuries</span><span class="reference">Dashed line: average season (100)</span></div>
+          <div id="season-legend" class="chart-context"><span class="swatch pedestrian"></span><span>Pedestrians</span><span class="swatch comparison"></span><span>All road injuries</span><span class="swatch emphasis-band"></span><span>Winter, the season this story is about</span><span class="reference">Dashed line: average season (100)</span></div>
         </div>
         <!-- A11Y: the reading box is announced when a control changes it -->
         <p id="season-announcement" aria-live="polite" class="annotation"></p>
@@ -141,10 +146,35 @@
 
       <aside class="response" aria-labelledby="response-title">
         <div class="container grid12 label-grid" data-reveal>
-          <h2 id="response-title">What the data can say</h2>
+          <h2 id="response-title">What can be done</h2>
           <div class="body">
-            <p>The seasonal association does not identify its cause. Crossing lighting and seasonal campaigns are ideas to assess with external research, not conclusions from hospital records.</p>
+            <p>Winter evenings are darker and wetter, so drivers and people on foot see each other later. The data show when admissions rise, not why, so these are measures to test rather than proven fixes for this pattern:</p>
+            <ul class="solution-list">
+              <li>Light crossings well. A Cochrane review found that street lighting may prevent road traffic crashes, injuries and deaths <a class="cite" href="https://doi.org/10.1002/14651858.CD004728.pub2" target="_blank" rel="noopener">(Beyer &amp; Ker, 2009)</a>.</li>
+              <li>Headlights on earlier in the evening once daylight saving ends, as motoring clubs remind drivers each April <a class="cite" href="https://www.raa.com.au/" target="_blank" rel="noopener">(RAA, 2025)</a>.</li>
+              <li>Time pedestrian-safety campaigns for autumn and winter. Campaigns on their own cut crashes by about 9% on average <a class="cite" href="https://doi.org/10.1016/j.aap.2011.01.002" target="_blank" rel="noopener">(Phillips et al., 2011)</a>, so they work best with lighting and street design.</li>
+            </ul>
           </div>
+        </div>
+        <div class="container">
+          <figure class="before-after" data-before-after>
+            <h3>Lighting the crossing</h3>
+            <div class="ba-frame">
+              <img class="ba-after" src="assets/img/photos/story3-after-lit-crossing.jpg" alt="After: people with umbrellas cross a wet zebra crossing at night, its stripes brightly lit so both walkers stand out clearly." style="object-position: 50% 50%" loading="lazy" decoding="async" />
+              <img class="ba-before" src="assets/img/photos/story3-before-dark-street.jpg" alt="Before: a person with a red umbrella crosses a dim street at night, with dark buildings around and little light on the crossing." style="object-position: 50% 72%" loading="lazy" decoding="async" />
+              <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
+              <span class="ba-tag ba-tag--after" aria-hidden="true">After</span>
+              <div class="ba-divider" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 30 18" aria-hidden="true" focusable="false"><path d="M9 2 2 9l7 7M21 2l7 7-7 7" /></svg></span></div>
+              <!-- A11Y: keyboard control for the comparison: arrow keys move the divider -->
+              <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare before and after: lower shows more of after the change, higher shows more of before" />
+            </div>
+            <figcaption class="ba-caption">
+              <p><strong>Before:</strong> a person with an umbrella crosses a dim street at night, with little light falling on the crossing.</p>
+              <p><strong>After:</strong> a brightly lit crossing at night: the people on it stand out clearly against the road.</p>
+              <p class="ba-hint">Drag the divider left to see the street after the change, right to see it before (or focus the photo and use the arrow keys). The two photos show two different streets, to compare the setting.</p>
+              <p class="photo-credit">Photos: before by <a href="https://unsplash.com/photos/person-with-umbrella-crosses-dark-street-at-night-7HOyPF9sDHk" target="_blank" rel="noopener">Sabrina Khairuddin</a> on Unsplash; after by <a href="https://unsplash.com/photos/people-crossing-a-wet-zebra-crossing-at-night-XG3jTOIpdac" target="_blank" rel="noopener">Shang Zhou</a> on Unsplash; both under the <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.</p>
+            </figcaption>
+          </figure>
         </div>
       </aside>
       </article>
@@ -200,11 +230,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.4"></script>
-    <script src="assets/js/helpers.js?v=3.4"></script>
-    <script src="assets/js/predict.js?v=3.4"></script>
-    <script src="assets/js/interactions.js?v=3.4"></script>
+    <script src="assets/js/shared-constants.js?v=3.7.1"></script>
+    <script src="assets/js/helpers.js?v=3.7.1"></script>
+    <script src="assets/js/predict.js?v=3.7.1"></script>
+    <script src="assets/js/interactions.js?v=3.7.1"></script>
     <!-- This page's charts (Huy); load-data.js is not used on this page -->
-    <script src="assets/js/charts/huy-stories.js?v=3.4"></script>
+    <script src="assets/js/charts/huy-stories.js?v=3.7.1"></script>
   </body>
 </html>

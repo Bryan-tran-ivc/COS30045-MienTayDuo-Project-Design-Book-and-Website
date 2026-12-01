@@ -18,6 +18,10 @@ const COLORS = {
   grid: "#e6e6e3",
   card: "#ffffff",
   highlight: "#e4ecf6", // band behind the reader's age group (SPEC ยง5); always paired with a bold axis label
+  // Emphasis (v3.6): the data each chart wants read first keeps its full ink (blue or orange); the rest steps back
+  muted: "#cfcdc7", // the other bars and points: a light warm grey
+  admissionsMuted: "#a9bedc", // the other age groups' pedestrians in chart F: a pale blue, so they still read as pedestrians
+  emphasisBand: "#ecebe5", // a pale neutral band behind the emphasised category (winter in chart E)
 };
 
 // ---------- Layout ----------
@@ -87,21 +91,19 @@ const DIMMED_OPACITY = 0.3; // series or groups that are not highlighted (SPEC ย
 // Reference label placed in the strip above the plot on phones (chart C): line sample, then the label (px)
 const REF_LABEL_TOP = { sampleY: -12, sampleLength: 16, labelX: 22 };
 
-// Home page figure "where do the beds come from?" (chart-home-beds.js): one square = 20 admissions in the first
-// panel, one day in the second, one bed in the third. Sizes in px.
+// Home page figure "where do the beds come from?" (chart-home-beds.js): one person = 20 admissions in the first
+// panel, one square = one day in the second, one bed icon = one bed in the third. Sizes in px.
 const HOME_BEDS = {
   casesPerSquare: 20,
   height: { desktop: 300, mobile: 250 },
   panelGap: 40,
   labelHeight: 34, // room for the panel name above each panel
-  caseColumns: 13,
-  caseFill: 0.62, // share of each grid cell a case square fills; the rest is the loose scatter
+  caseFill: 0.82, // share of each grid cell's height a person fills; the rest is the loose scatter
   scatterSeed: 7, // fixed seed, so the scatter is the same on every visit
   dayGap: 3,
   bedColumns: 10,
   bedGap: 5,
-  bedAspect: 1.45, // a bed is taller than it is wide
-  stagger: 4, // ms between squares in the entrance
+  stagger: 4, // ms between marks in the entrance
   heroDelay: 500, // ms before the opening beds start to fill (after the title has risen)
   heroStagger: 22, // ms between beds
   heroFade: 260, // ms each bed takes to appear

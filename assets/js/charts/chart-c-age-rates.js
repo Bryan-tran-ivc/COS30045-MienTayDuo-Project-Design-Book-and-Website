@@ -109,7 +109,8 @@ const updateChartC = (instant = false, atBaseline = false) => {
   const t = d3.transition().duration(instant ? 0 : duration()).ease(d3.easeCubicInOut);
   const allAges = measure.allAges();
 
-  y.domain([0, d3.max(rows, (d) => d[measure.column]) * 1.1]).nice();
+  const top = d3.max(rows, (d) => d[measure.column]);
+  y.domain([0, top * 1.1]).nice();
   inner
     .select(".y-axis")
     .transition(t)
@@ -138,14 +139,15 @@ const updateChartC = (instant = false, atBaseline = false) => {
     .join("path")
     .transition(t)
     .attr("d", barAt)
-    .attr("fill", measure.color);
+    // Emphasis: the highest age group keeps the measure's colour; the others are grey
+    .attr("fill", (d) => (d[measure.column] === top ? measure.color : COLORS.muted));
 
   inner
     .select(".value-labels")
     .selectAll("text")
     .data(atBaseline ? [] : rows, (d) => d["Age group"])
     .join((enter) => enter.append("text").attr("x", (d) => x(d["Age group"]) + x.bandwidth() / 2))
-    .attr("class", "value-label")
+    .attr("class", (d) => `value-label${d[measure.column] === top ? " is-emphasis" : " is-muted"}`)
     .attr("text-anchor", "middle")
     .transition(t)
     .attr("x", (d) => x(d["Age group"]) + x.bandwidth() / 2)
@@ -213,7 +215,7 @@ const updateChartC = (instant = false, atBaseline = false) => {
 
   d3.select("#chart-c-subtitle").text(measure.subtitle);
   d3.select("#swatch-c").style("background", measure.color);
-  d3.select("#legend-c-label").text(measure.legend);
+  d3.select("#legend-c-label").text(`${measure.legend}: highest group`);
   d3.select("#reading-c").text(readingC(measure, rows, allAges));
 
   // Focusable hit areas (one per bar column) with tooltips for the current measure.

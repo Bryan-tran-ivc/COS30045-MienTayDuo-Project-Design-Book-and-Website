@@ -1,27 +1,31 @@
 /* File: assets/js/charts/chart-home-beds.js
  * Purpose: The data figures on the Home page, all drawn from the 2021 row of pedestrian_share_by_year.csv and the
- *          all-road-injury totals: (1) the opening picture, one square per hospital bed filled every day; (2) the
+ *          all-road-injury totals: (1) the opening picture, one bed icon per hospital bed filled every day; (2) the
  *          widths of the blue and orange fields follow the pedestrian shares of admissions and bed days, shown after
- *          the reader's guess; (3) "where do the beds come from?" drawn as three panels of squares, each named by a
- *          plain question rather than an arithmetic sign: how many people (one square = 20 admissions), how long
+ *          the reader's guess; (3) "where do the beds come from?" drawn as three picture panels, each named by a
+ *          plain question rather than an arithmetic sign: how many people (one person figure = 20 admissions), how long
  *          each stays (one square = one day, pedestrians against all road injuries) and the beds filled every day
- *          (one square = one bed). Sizes are in HOME_BEDS (shared-constants.js).
+ *          (one bed icon = one bed). Sizes are in HOME_BEDS (shared-constants.js).
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
 
-// Lays out the case squares as a loose scatter: a grid whose squares sit at a fixed random place inside their cell
-const caseSquares = (count, panelWidth, panelHeight) => {
-  const columns = HOME_BEDS.caseColumns;
+// Lays out the people as a loose crowd: a grid whose cells match a person's tall shape, each figure at a fixed
+// random place inside its cell (the seed keeps the crowd the same on every visit)
+const casePeople = (count, panelWidth, panelHeight) => {
+  const ratio = ICONS.person.ratio;
+  const columns = Math.max(1, Math.round(Math.sqrt((ratio * count * panelWidth) / panelHeight)));
   const rows = Math.ceil(count / columns);
-  const cell = Math.min(panelWidth / columns, panelHeight / rows);
-  const size = Math.max(4, Math.floor(cell * HOME_BEDS.caseFill));
+  const cellWidth = panelWidth / columns;
+  const cellHeight = Math.min(panelHeight / rows, cellWidth * ratio * 1.25);
+  const height = Math.max(10, cellHeight * HOME_BEDS.caseFill);
+  const width = height / ratio;
   const random = d3.randomLcg(HOME_BEDS.scatterSeed);
-  const offsetX = (panelWidth - cell * columns) / 2;
-  const offsetY = (panelHeight - cell * rows) / 2;
+  const offsetY = (panelHeight - cellHeight * rows) / 2;
   return d3.range(count).map((i) => ({
-    x: offsetX + (i % columns) * cell + random() * (cell - size),
-    y: offsetY + Math.floor(i / columns) * cell + random() * (cell - size),
-    size,
+    x: (i % columns) * cellWidth + random() * (cellWidth - width),
+    y: offsetY + Math.floor(i / columns) * cellHeight + random() * (cellHeight - height),
+    width,
+    height,
   }));
 };
 
@@ -45,33 +49,38 @@ const dayRows = (pedDays, allDays, panelWidth, panelHeight) => {
   };
 };
 
-// The ward: one bed per square, in rows of HOME_BEDS.bedColumns
-const bedSquares = (count, panelWidth, panelHeight) => {
+// The ward: one bed per icon, in rows of HOME_BEDS.bedColumns
+const bedIcons = (count, panelWidth, panelHeight) => {
   const columns = HOME_BEDS.bedColumns;
   const rows = Math.ceil(count / columns);
+  const ratio = ICONS.bed.ratio;
+  const rowGap = HOME_BEDS.bedGap * 2;
   const byWidth = (panelWidth - HOME_BEDS.bedGap * (columns - 1)) / columns;
-  const byHeight = (panelHeight - HOME_BEDS.bedGap * (rows - 1)) / rows / HOME_BEDS.bedAspect;
-  const width = Math.max(5, Math.floor(Math.min(byWidth, byHeight)));
-  const height = Math.floor(width * HOME_BEDS.bedAspect);
-  const offsetY = (panelHeight - (rows * height + (rows - 1) * HOME_BEDS.bedGap)) / 2;
+  const byHeight = (panelHeight - rowGap * (rows - 1)) / rows / ratio;
+  const width = Math.max(8, Math.min(byWidth, byHeight));
+  const height = width * ratio;
+  const offsetY = (panelHeight - (rows * height + (rows - 1) * rowGap)) / 2;
   return d3.range(count).map((i) => ({
     x: (i % columns) * (width + HOME_BEDS.bedGap),
-    y: offsetY + Math.floor(i / columns) * (height + HOME_BEDS.bedGap),
+    y: offsetY + Math.floor(i / columns) * (height + rowGap),
     width,
     height,
   }));
 };
 
-// The opening picture: one orange square for every bed filled on an average day, drawn in rows like a ward
+// The opening picture: one bed with a patient in it for every bed filled on an average day, drawn in rows like a ward
 const drawHeroBeds = (bedCount) => {
   const container = d3.select("#hero-beds");
   if (container.empty()) return;
   const width = Math.max(240, Math.floor(container.node().getBoundingClientRect().width));
   const columns = HOME_BEDS.bedColumns;
-  const gap = Math.max(4, Math.round(width / 70));
-  const size = Math.floor((width - gap * (columns - 1)) / columns);
+  const gap = Math.max(4, Math.round(width / 60));
+  const bedWidth = (width - gap * (columns - 1)) / columns;
+  const bedHeight = bedWidth * ICONS.bed.ratio;
+  const rowGap = gap * 1.8;
   const rows = Math.ceil(bedCount / columns);
-  const height = rows * size + (rows - 1) * gap;
+  const height = Math.ceil(rows * bedHeight + (rows - 1) * rowGap);
+  const href = iconHref("bed");
   container.select("svg").remove();
   // A11Y: a picture of the number in the caption next to it, so it has a short text alternative
   const svg = container
@@ -79,16 +88,17 @@ const drawHeroBeds = (bedCount) => {
     .attr("width", width)
     .attr("height", height)
     .attr("role", "img")
-    .attr("aria-label", `${bedCount} squares, one for each hospital bed filled on an average day in ${LATEST_YEAR}`);
+    .attr("aria-label", `${bedCount} hospital beds, one for each bed filled on an average day in ${LATEST_YEAR}`);
   const beds = svg
-    .selectAll("rect")
+    .selectAll("use")
     .data(d3.range(bedCount))
-    .join("rect")
+    .join("use")
     .attr("class", "hero-bed")
-    .attr("x", (i) => (i % columns) * (size + gap))
-    .attr("y", (i) => Math.floor(i / columns) * (size + gap))
-    .attr("width", size)
-    .attr("height", size)
+    .attr("href", href)
+    .attr("x", (i) => (i % columns) * (bedWidth + gap))
+    .attr("y", (i) => Math.floor(i / columns) * (bedHeight + rowGap))
+    .attr("width", bedWidth)
+    .attr("height", bedHeight)
     .attr("fill", COLORS.bedDays);
   // Entrance: the beds fill one by one, as on a ward (only the first time, and not with reduced motion)
   if (revealed.hero || !duration()) return;
@@ -141,7 +151,8 @@ const drawHomeBeds = () => {
   const caseCount = Math.round(latest.Hospitalisations / HOME_BEDS.casesPerSquare);
   const bedCount = Math.round(derived.bedsPerDay);
 
-  container.select("svg").remove();
+  // Only the chart itself (a direct child), not the icons in the legend below it
+  container.selectAll(":scope > svg").remove();
   // A11Y: one picture with a text alternative that states every number in it (the numbers are also in the text below)
   const svg = container
     .insert("svg", "figcaption")
@@ -155,7 +166,7 @@ const drawHomeBeds = () => {
     .append("desc")
     .attr("id", "ward-svg-desc")
     .text(
-      `${formatters.count(latest.Hospitalisations)} pedestrians were admitted (one square for every ${HOME_BEDS.casesPerSquare}). ` +
+      `${formatters.count(latest.Hospitalisations)} pedestrians were admitted (one figure for every ${HOME_BEDS.casesPerSquare}). ` +
         `Each stayed ${formatters.dec1(latest.bed_days_per_case)} days in hospital on average, against ${formatters.dec1(derived.allBedDaysPerCase)} ` +
         `for all road injuries. Together they kept ${bedCount} hospital beds full on an average day.`,
     );
@@ -178,14 +189,15 @@ const drawHomeBeds = () => {
   cases
     .append("g")
     .attr("transform", `translate(0, ${HOME_BEDS.labelHeight})`)
-    .selectAll("rect")
-    .data(caseSquares(caseCount, panelWidth, panelHeight))
-    .join("rect")
+    .selectAll("use")
+    .data(casePeople(caseCount, panelWidth, panelHeight))
+    .join("use")
     .attr("class", "ward-mark")
+    .attr("href", iconHref("person"))
     .attr("x", (d) => d.x)
     .attr("y", (d) => d.y)
-    .attr("width", (d) => d.size)
-    .attr("height", (d) => d.size)
+    .attr("width", (d) => d.width)
+    .attr("height", (d) => d.height)
     .attr("fill", COLORS.admissions);
 
   // Panel 2: how long each stays, pedestrians against all road injuries
@@ -220,17 +232,18 @@ const drawHomeBeds = () => {
   beds
     .append("g")
     .attr("transform", `translate(0, ${HOME_BEDS.labelHeight})`)
-    .selectAll("rect")
-    .data(bedSquares(bedCount, panelWidth, panelHeight))
-    .join("rect")
+    .selectAll("use")
+    .data(bedIcons(bedCount, panelWidth, panelHeight))
+    .join("use")
     .attr("class", "ward-mark")
+    .attr("href", iconHref("bed"))
     .attr("x", (d) => d.x)
     .attr("y", (d) => d.y)
     .attr("width", (d) => d.width)
     .attr("height", (d) => d.height)
     .attr("fill", COLORS.bedDays);
 
-  // Entrance: the squares appear in turn the first time the figure scrolls into view (not with reduced motion)
+  // Entrance: the marks appear in turn the first time the figure scrolls into view (not with reduced motion)
   const marks = svg.selectAll(".ward-mark");
   if (revealed.home) return;
   marks.attr("opacity", 0);

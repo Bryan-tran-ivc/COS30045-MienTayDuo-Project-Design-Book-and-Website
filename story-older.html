@@ -13,8 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0f0f'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%231f5aa6'/%3E%3Crect x='8' y='5' width='5' height='8' fill='%23bd5126'/%3E%3C/svg%3E" />
     <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.4" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.4" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.7.1" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.1" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -123,7 +123,8 @@
             <button type="button" data-value="value" aria-pressed="false">Highest first</button>
           </div>
           <div class="chart-context">
-            <span class="swatch" id="swatch-c"></span><span id="legend-c-label">Bed days per 100,000 people</span>
+            <span class="swatch" id="swatch-c"></span><span id="legend-c-label">Bed days per 100,000 people: highest group</span>
+            <span class="swatch muted"></span><span>Other age groups</span>
             <span class="reference">Dashed line: rate for all ages</span>
           </div>
         </div>
@@ -145,9 +146,33 @@
         <div class="container grid12 label-grid" data-reveal>
           <h2 id="response-title">What can be done</h2>
           <div class="body">
-            <p>Give slower walkers time to cross. Older adults walk about 0.77 m per second on average, well below the 1.2 m per second that most crossings assume (Western et al., 2025).</p>
-            <p>Longer crossing times, pedestrian detection at signals, and awareness messages aimed at drivers and older people all target this group.</p>
+            <p>Give slower walkers time to cross. Older adults walk about 0.77 m per second on average, well below the 1.2 m per second that most crossings assume <a class="cite" href="https://doi.org/10.1093/ageing/afaf345" target="_blank" rel="noopener">(Western et al., 2025)</a>.</p>
+            <ul class="solution-list">
+              <li>Longer walk phases and countdown timers at the crossings older people use most, so no one is caught half-way when the lights change.</li>
+              <li>Refuge islands on wide roads, so a road can be crossed in two short stages; medians and refuge islands are on the US Federal Highway Administration's list of proven safety measures <a class="cite" href="https://highways.dot.gov/safety/proven-safety-countermeasures/medians-and-pedestrian-refuge-islands" target="_blank" rel="noopener">(FHWA, n.d.)</a>.</li>
+              <li>Pedestrian detection at signals, and awareness messages aimed at drivers and at older people.</li>
+            </ul>
           </div>
+        </div>
+        <div class="container">
+          <figure class="before-after" data-before-after>
+            <h3>Time and space to cross</h3>
+            <div class="ba-frame">
+              <img class="ba-after" src="assets/img/photos/story1-after-older-couple-crossing.jpg" alt="After: an older couple walk across a marked crossing at a signal-controlled city intersection, with the traffic stopped." loading="lazy" decoding="async" />
+              <img class="ba-before" src="assets/img/photos/story1-before-older-man-busy-street.jpg" alt="Before: an older man with a walking stick crosses a busy street on a zebra crossing while traffic streams past him in a blur." loading="lazy" decoding="async" />
+              <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
+              <span class="ba-tag ba-tag--after" aria-hidden="true">After</span>
+              <div class="ba-divider" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 30 18" aria-hidden="true" focusable="false"><path d="M9 2 2 9l7 7M21 2l7 7-7 7" /></svg></span></div>
+              <!-- A11Y: keyboard control for the comparison: arrow keys move the divider -->
+              <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare before and after: lower shows more of after the change, higher shows more of before" />
+            </div>
+            <figcaption class="ba-caption">
+              <p><strong>Before:</strong> an older man with a walking stick crosses a busy street while traffic streams past on both sides.</p>
+              <p><strong>After:</strong> an older couple cross at a signal-controlled crossing in Christchurch, New Zealand, with the traffic held for them.</p>
+              <p class="ba-hint">Drag the divider left to see the street after the change, right to see it before (or focus the photo and use the arrow keys). The two photos show two different streets, to compare the setting.</p>
+              <p class="photo-credit">Photos: before by <a href="https://unsplash.com/photos/elderly-man-with-cane-crossing-busy-street-m2CYNtnHGPw" target="_blank" rel="noopener">Yue WU</a> on Unsplash; after by <a href="https://unsplash.com/photos/older-couple-walking-across-city-crosswalk-GXJmMzmi59Y" target="_blank" rel="noopener">Oleg</a> on Unsplash; both under the <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.</p>
+            </figcaption>
+          </figure>
         </div>
       </aside>
       </article>
@@ -203,11 +228,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.4"></script>
-    <script src="assets/js/helpers.js?v=3.4"></script>
-    <script src="assets/js/predict.js?v=3.4"></script>
-    <script src="assets/js/charts/chart-c-age-rates.js?v=3.4"></script>
-    <script src="assets/js/interactions.js?v=3.4"></script>
-    <script src="assets/js/load-data.js?v=3.4"></script>
+    <script src="assets/js/shared-constants.js?v=3.7.1"></script>
+    <script src="assets/js/helpers.js?v=3.7.1"></script>
+    <script src="assets/js/predict.js?v=3.7.1"></script>
+    <script src="assets/js/charts/chart-c-age-rates.js?v=3.7.1"></script>
+    <script src="assets/js/interactions.js?v=3.7.1"></script>
+    <script src="assets/js/load-data.js?v=3.7.1"></script>
   </body>
 </html>

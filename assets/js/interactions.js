@@ -481,6 +481,47 @@ const initCountUp = () => {
   });
 };
 
+// Before / after photo comparisons on the story pages ("What can be done"). The "before" photo lies over the "after"
+// photo and is cut at the divider: drag the divider left to show more of after the change, right to show more of
+// before. A11Y: the divider is a native range input (arrow keys, Home/End), so it works without a pointer; its value
+// text says how much of each photo shows.
+const initBeforeAfter = () => {
+  document.querySelectorAll("[data-before-after]").forEach((figure) => {
+    const frame = figure.querySelector(".ba-frame");
+    const range = figure.querySelector(".ba-range");
+    if (!frame || !range) return;
+    const set = (value) => {
+      const pos = Math.max(0, Math.min(100, Number(value)));
+      range.value = pos;
+      frame.style.setProperty("--pos", `${pos}%`);
+      range.setAttribute("aria-valuetext", `${Math.round(pos)}% before, ${Math.round(100 - pos)}% after`);
+    };
+    // Dragging anywhere on the photo moves the divider to the pointer
+    const fromPointer = (event) => {
+      const rect = frame.getBoundingClientRect();
+      set(((event.clientX - rect.left) / rect.width) * 100);
+    };
+    frame.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      frame.setPointerCapture(event.pointerId);
+      frame.classList.add("is-dragging");
+      fromPointer(event);
+      range.focus({ preventScroll: true });
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (frame.hasPointerCapture(event.pointerId)) fromPointer(event);
+    });
+    const end = (event) => {
+      if (frame.hasPointerCapture(event.pointerId)) frame.releasePointerCapture(event.pointerId);
+      frame.classList.remove("is-dragging");
+    };
+    frame.addEventListener("pointerup", end);
+    frame.addEventListener("pointercancel", end);
+    range.addEventListener("input", () => set(range.value));
+    set(range.value);
+  });
+};
+
 // Called once by load-data.js after the charts on this page are drawn
 const initInteractions = () => {
   initChartControls();
@@ -494,3 +535,4 @@ initAccessibility();
 initAgeGroup();
 initReveal();
 initCountUp();
+initBeforeAfter();

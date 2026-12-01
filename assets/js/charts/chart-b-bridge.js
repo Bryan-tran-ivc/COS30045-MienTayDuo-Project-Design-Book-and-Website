@@ -99,7 +99,9 @@ const drawChartB = () => {
     .selectAll("g")
     .data(rows, (d) => d.age)
     .join("g")
-    .attr("class", (d) => `slope ${d.bedShare > d.caseShare ? "is-rising" : "is-falling"}`);
+    .attr("class", (d) => `slope ${d.bedShare > d.caseShare ? "is-rising" : "is-falling"}${OVER_65.includes(d.age) ? " is-older" : ""}`)
+    // The older groups are drawn last, so their emphasised lines sit on top of the crossings
+    .sort((a, b) => OVER_65.includes(a.age) - OVER_65.includes(b.age));
   const lines = slopes
     .append("line")
     .attr("class", "slope-line")
@@ -139,10 +141,10 @@ const drawChartB = () => {
   // Desktop: one note beside the slopes for each half of the story, in the space to their right
   if (!mobile && size.innerWidth - slopeWidth > layout.noteMinWidth) {
     const notes = inner.append("g").attr("class", "slope-notes").attr("aria-hidden", "true").attr("transform", `translate(${slopeWidth + 32}, 0)`);
-    const note = (top, lines) =>
+    const note = (top, lines, extraClass = "") =>
       notes
         .append("text")
-        .attr("class", "chart-annotation")
+        .attr("class", `chart-annotation ${extraClass}`)
         .attr("y", top)
         .selectAll("tspan")
         .data(lines)
@@ -151,11 +153,11 @@ const drawChartB = () => {
         .attr("dy", (d, i) => (i === 0 ? 0 : "1.35em"))
         .text((d) => d);
     note(y(d3.max(rows.filter((d) => OVER_65.includes(d.age)), (d) => d.bedShare)), [
-      "Rising lines: 65 and over",
-      `${stats.over65_case_share} of cases, ${stats.over65_bed_share} of bed days`,
-    ]);
+      "Orange lines: people aged 65 and over",
+      `${stats.over65_case_share} of cases, but ${stats.over65_bed_share} of bed days`,
+    ], "is-older-note");
     note(y(d3.max(rows.filter((d) => UNDER_40.includes(d.age)), (d) => d.caseShare)) + 54, [
-      "Falling lines: under 40",
+      "Grey falling lines: under 40",
       `${stats.under40_case_share} of cases, ${stats.under40_bed_share} of bed days`,
     ]);
   }

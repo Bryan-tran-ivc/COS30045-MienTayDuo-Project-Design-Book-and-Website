@@ -58,6 +58,42 @@ const createChartSvg = (containerId, size, titleText, descText) => {
   return { svg, inner };
 };
 
+// ---------- Pictograms ----------
+// The unit marks of the picture charts: a hospital bed with a patient in it (one bed filled), the same bed empty
+// (a bed freed in the calculator) and a person (pedestrians and admissions). Each is a <symbol> in one hidden sprite
+// per page, drawn with <use> so a chart can place hundreds of them; the shapes take the fill of the <use>.
+// ratio = height / width of the symbol's box.
+const ICONS = {
+  bed: { viewBox: "0 0 40 26", ratio: 26 / 40 },
+  bedEmpty: { viewBox: "0 0 40 26", ratio: 26 / 40 },
+  person: { viewBox: "0 0 12 29", ratio: 29 / 12 },
+};
+const ICON_SHAPES = {
+  // Side view: tall headboard (left), low footboard (right), mattress; a head and a blanket over the patient
+  bed:
+    '<rect x="0" y="1" width="4" height="25" rx="1.5"/><rect x="36" y="11" width="4" height="15" rx="1.5"/>' +
+    '<rect x="4" y="16" width="32" height="5"/><circle cx="10" cy="11.2" r="3.4"/><rect x="15" y="9.5" width="21" height="7" rx="3"/>',
+  bedEmpty:
+    '<rect x="0" y="1" width="4" height="25" rx="1.5"/><rect x="36" y="11" width="4" height="15" rx="1.5"/>' +
+    '<rect x="4" y="16" width="32" height="5"/><rect x="6" y="12" width="8" height="3.4" rx="1.7"/>',
+  // A standing figure: head, then shoulders, arms and two legs in one outline
+  person:
+    '<circle cx="6" cy="3.4" r="3.1"/><path d="M2.5 7.6h7a2.5 2.5 0 0 1 2.5 2.5v6.2a1.1 1.1 0 0 1-2.2 0V11h-.4v16a1.5 1.5 0 0 1-3 0v-8.5h-.8V27a1.5 1.5 0 0 1-3 0V11h-.4v5.3a1.1 1.1 0 0 1-2.2 0v-6.2a2.5 2.5 0 0 1 2.5-2.5z"/>',
+};
+// Adds the sprite to the page once; returns the href to use for a pictogram, e.g. iconHref("bed") → "#icon-bed"
+const iconHref = (name) => {
+  if (!document.getElementById("icon-sprite")) {
+    const symbols = Object.entries(ICON_SHAPES)
+      .map(([key, shapes]) => `<symbol id="icon-${key}" viewBox="${ICONS[key].viewBox}">${shapes}</symbol>`)
+      .join("");
+    document.body.insertAdjacentHTML(
+      "afterbegin",
+      `<svg id="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">${symbols}</svg>`,
+    );
+  }
+  return `#icon-${name}`;
+};
+
 // ---------- Shared tooltip ----------
 const tooltip = () => d3.select("#tooltip");
 

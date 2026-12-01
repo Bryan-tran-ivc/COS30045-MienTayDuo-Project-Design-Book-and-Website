@@ -13,8 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0f0f'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%231f5aa6'/%3E%3Crect x='8' y='5' width='5' height='8' fill='%23bd5126'/%3E%3C/svg%3E" />
     <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.4" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.4" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.7.1" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.1" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -99,6 +99,11 @@
         </div>
       </header>
 
+      <figure class="story-photo container">
+        <img src="assets/img/photos/story4-child-zebra-crossing.jpg" alt="A young child with a large school backpack walks across a zebra crossing." style="object-position: 50% 40%" loading="lazy" decoding="async" />
+        <figcaption><span>Young children are small, hard for drivers to see, and still learning to judge traffic.</span><span class="photo-credit">Photo by <a href="https://unsplash.com/photos/a-child-with-a-backpack-crossing-a-zebra-print-crosswalk-1ZX8ooEIm4s" target="_blank" rel="noopener">Takashi Sakamoto</a> on Unsplash (<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>)</span></figcaption>
+      </figure>
+
       <!-- Make a guess first (predict.js): the reader answers, then sees the data beside the answer -->
       <section class="predict container" data-predict="young-share" aria-labelledby="guess-title">
         <div class="predict-card grid12">
@@ -118,10 +123,13 @@
             <button id="share" type="button" aria-pressed="true">Share of road injuries</button>
             <button id="rate" type="button" aria-pressed="false">Admissions per 100,000</button>
           </div>
-          <div class="chart-context">
-            <span class="swatch pedestrian"></span><span>Pedestrian admissions</span>
+          <!-- The legend changes with the view (huy-stories.js) -->
+          <div class="chart-context" id="young-legend">
+            <span class="swatch pedestrian"></span><span>Pedestrians, ages 0–7 (and your age group)</span>
+            <span class="swatch pedestrian-muted"></span><span>Pedestrians, other ages</span>
+            <span class="swatch other-road"></span><span>Other road users</span>
             <span class="swatch comparison"></span><span>All ages</span>
-            <span class="reference">Share view: one square is 1% of the age group's road-injury admissions</span>
+            <span class="reference">Share view: one person is 1 of every 100 road-injury admissions in the age group</span>
           </div>
         </div>
         <!-- A11Y: the reading box is announced when a control changes it -->
@@ -146,10 +154,35 @@
 
       <aside class="response" aria-labelledby="response-title">
         <div class="container grid12 label-grid" data-reveal>
-          <h2 id="response-title">What the data can say</h2>
+          <h2 id="response-title">What can be done</h2>
           <div class="body">
-            <p>These counts point to groups for further investigation. They do not describe crash circumstances or prove that one intervention will prevent injuries.</p>
+            <p>Children are small, hard for drivers to see and still learning to judge traffic, so the street around them has to do more of the work.</p>
+            <ul class="solution-list">
+              <li>Slow traffic where children walk: 40 km/h school zones and lower limits in residential streets. The risk of death rises steeply with impact speed <a class="cite" href="https://doi.org/10.1016/j.aap.2019.05.033" target="_blank" rel="noopener">(Hussain et al., 2019)</a>.</li>
+              <li>Footpaths and supervised crossings on the way to school, so children do not have to walk in the traffic lane. Australia's road safety strategy makes vulnerable road users, including pedestrians, a priority <a class="cite" href="https://www.roadsafety.gov.au/nrss" target="_blank" rel="noopener">(Australian Government, 2021)</a>.</li>
+              <li>For teenagers and young adults, messages about crossing while using a phone: distraction makes risky crossing behaviour more likely <a class="cite" href="https://doi.org/10.1136/injuryprev-2019-043426" target="_blank" rel="noopener">(Simmons et al., 2020)</a>. Pair education with street design; campaigns alone have modest effects <a class="cite" href="https://doi.org/10.1016/j.aap.2011.01.002" target="_blank" rel="noopener">(Phillips et al., 2011)</a>.</li>
+            </ul>
           </div>
+        </div>
+        <div class="container">
+          <figure class="before-after" data-before-after>
+            <h3>A safe way to school</h3>
+            <div class="ba-frame">
+              <img class="ba-after" src="assets/img/photos/story4-after-children-footpath.jpg" alt="After: three children walk along a paved footpath kept apart from the road by metal bollards." loading="lazy" decoding="async" />
+              <img class="ba-before" src="assets/img/photos/story4-before-child-on-road.jpg" alt="Before: a small child walks alone down the middle of a road that has no footpath." loading="lazy" decoding="async" />
+              <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
+              <span class="ba-tag ba-tag--after" aria-hidden="true">After</span>
+              <div class="ba-divider" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 30 18" aria-hidden="true" focusable="false"><path d="M9 2 2 9l7 7M21 2l7 7-7 7" /></svg></span></div>
+              <!-- A11Y: keyboard control for the comparison: arrow keys move the divider -->
+              <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare before and after: lower shows more of after the change, higher shows more of before" />
+            </div>
+            <figcaption class="ba-caption">
+              <p><strong>Before:</strong> a small child walks alone down a road with no footpath, sharing the lane with any traffic.</p>
+              <p><strong>After:</strong> children walk along a paved footpath kept apart from the road by bollards.</p>
+              <p class="ba-hint">Drag the divider left to see the street after the change, right to see it before (or focus the photo and use the arrow keys). The two photos show two different streets, to compare the setting.</p>
+              <p class="photo-credit">Photos: before by <a href="https://unsplash.com/photos/child-walks-down-a-rural-road-with-trees-xzK4LC26bgQ" target="_blank" rel="noopener">Sushanta Rokka</a> on Unsplash; after by <a href="https://unsplash.com/photos/children-walking-on-paved-sidewalk-3-lUpnQcmKo" target="_blank" rel="noopener">Garrick Lau</a> on Unsplash; both under the <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.</p>
+            </figcaption>
+          </figure>
         </div>
       </aside>
       </article>
@@ -205,11 +238,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.4"></script>
-    <script src="assets/js/helpers.js?v=3.4"></script>
-    <script src="assets/js/predict.js?v=3.4"></script>
-    <script src="assets/js/interactions.js?v=3.4"></script>
+    <script src="assets/js/shared-constants.js?v=3.7.1"></script>
+    <script src="assets/js/helpers.js?v=3.7.1"></script>
+    <script src="assets/js/predict.js?v=3.7.1"></script>
+    <script src="assets/js/interactions.js?v=3.7.1"></script>
     <!-- This page's charts (Huy); load-data.js is not used on this page -->
-    <script src="assets/js/charts/huy-stories.js?v=3.4"></script>
+    <script src="assets/js/charts/huy-stories.js?v=3.7.1"></script>
   </body>
 </html>

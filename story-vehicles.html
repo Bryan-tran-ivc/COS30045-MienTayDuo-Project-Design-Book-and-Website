@@ -13,8 +13,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f0f0f'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%231f5aa6'/%3E%3Crect x='8' y='5' width='5' height='8' fill='%23bd5126'/%3E%3C/svg%3E" />
     <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.4" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.4" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.7.1" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.1" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -99,6 +99,11 @@
         </div>
       </header>
 
+      <figure class="story-photo container">
+        <img src="assets/img/photos/story2-truck-porto.jpg" alt="A pedestrian walks past a large blue delivery truck parked along a narrow city street." style="object-position: 50% 45%" loading="lazy" decoding="async" />
+        <figcaption><span>Heavy vehicles share narrow streets with people on foot (Porto, Portugal).</span><span class="photo-credit">Photo by <a href="https://unsplash.com/photos/person-walking-past-blue-delivery-truck-eUvRha1trJs" target="_blank" rel="noopener">Diogo Ferrer</a> on Unsplash (<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>)</span></figcaption>
+      </figure>
+
       <!-- Make a guess first (predict.js): the reader answers, then sees the data beside the answer -->
       <section class="predict container" data-predict="vehicle-days" aria-labelledby="guess-title">
         <div class="predict-card grid12">
@@ -124,12 +129,14 @@
             <select id="select-d"></select>
           </div>
           <div class="chart-context" id="legend-d-days">
-            <span class="swatch bed-days"></span><span>Bed days per admission</span>
+            <span class="swatch bed-days"></span><span>Bed days per admission: the two longest stays</span>
+            <span class="swatch muted"></span><span>Other vehicles</span>
             <span class="reference">n = number of admissions</span>
           </div>
           <div class="chart-context" id="legend-d" hidden>
             <span class="swatch pedestrian"></span><span>Share of pedestrian admissions</span>
             <span class="swatch bed-days"></span><span>Share of pedestrian bed days</span>
+            <span class="reference">Trucks and buses in full colour; other vehicles faded</span>
           </div>
         </div>
         <!-- A11Y: the reading box says what the chart shows now; announced when a control changes it -->
@@ -150,9 +157,33 @@
         <div class="container grid12 label-grid" data-reveal>
           <h2 id="response-title">What can be done</h2>
           <div class="body">
-            <p>Reduce crash energy. For trucks on city streets, that means blind-spot systems, side underrun protection and automatic emergency braking, which Australia's Safer Freight Vehicles package encourages (DITRDCA, 2023).</p>
-            <p>For cars, which cause <span data-stat="car_case_share">…</span> of cases, it means lower speeds where people walk: the risk of death rises steeply with impact speed (Hussain et al., 2019).</p>
+            <p>Reduce crash energy: heavier and faster vehicles hit harder, and the stay in hospital is longer.</p>
+            <ul class="solution-list">
+              <li>For trucks on city streets: blind-spot systems, side underrun protection and automatic emergency braking, which Australia's Safer Freight Vehicles package encourages <a class="cite" href="https://www.infrastructure.gov.au/department/media/publications/guide-safer-freight-vehicles" target="_blank" rel="noopener">(DITRDCA, 2023)</a>.</li>
+              <li>For cars, which cause <span data-stat="car_case_share">…</span> of cases: lower speeds where people walk. The risk of death rises steeply with impact speed <a class="cite" href="https://doi.org/10.1016/j.aap.2019.05.033" target="_blank" rel="noopener">(Hussain et al., 2019)</a>.</li>
+              <li>30 to 40 km/h zones in busy shopping and residential streets, where heavy and light traffic meets people on foot.</li>
+            </ul>
           </div>
+        </div>
+        <div class="container">
+          <figure class="before-after" data-before-after>
+            <h3>From a through-road to a 30 km/h zone</h3>
+            <div class="ba-frame">
+              <img class="ba-after" src="assets/img/photos/story2-after-30-zone.jpg" alt="After: a 30 km/h zone sign at the entrance to a quiet tree-lined residential street." style="object-position: 50% 38%" loading="lazy" decoding="async" />
+              <img class="ba-before" src="assets/img/photos/story2-before-truck-intersection.jpg" alt="Before: a delivery truck drives through a wide, open city intersection with no marked crossing in its path." style="object-position: 50% 70%" loading="lazy" decoding="async" />
+              <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
+              <span class="ba-tag ba-tag--after" aria-hidden="true">After</span>
+              <div class="ba-divider" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 30 18" aria-hidden="true" focusable="false"><path d="M9 2 2 9l7 7M21 2l7 7-7 7" /></svg></span></div>
+              <!-- A11Y: keyboard control for the comparison: arrow keys move the divider -->
+              <input class="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Compare before and after: lower shows more of after the change, higher shows more of before" />
+            </div>
+            <figcaption class="ba-caption">
+              <p><strong>Before:</strong> a delivery truck drives through a wide, open city intersection that people on foot must also cross.</p>
+              <p><strong>After:</strong> a 30 km/h zone on a tree-lined residential street in Ratingen, Germany: slower traffic means a far lower risk of death if a person is hit.</p>
+              <p class="ba-hint">Drag the divider left to see the street after the change, right to see it before (or focus the photo and use the arrow keys). The two photos show two different streets, to compare the setting.</p>
+              <p class="photo-credit">Photos: before by <a href="https://unsplash.com/photos/a-green-truck-drives-through-a-city-intersection-JewPS4r2fgc" target="_blank" rel="noopener">PJH</a> on Unsplash; after by <a href="https://unsplash.com/photos/a-30-zone-speed-limit-sign-on-a-street-C3nEAPIaRm4" target="_blank" rel="noopener">Eugenia Pan&#x27;kiv</a> on Unsplash; both under the <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.</p>
+            </figcaption>
+          </figure>
         </div>
       </aside>
       </article>
@@ -208,11 +239,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.4"></script>
-    <script src="assets/js/helpers.js?v=3.4"></script>
-    <script src="assets/js/predict.js?v=3.4"></script>
-    <script src="assets/js/charts/chart-d-vehicle.js?v=3.4"></script>
-    <script src="assets/js/interactions.js?v=3.4"></script>
-    <script src="assets/js/load-data.js?v=3.4"></script>
+    <script src="assets/js/shared-constants.js?v=3.7.1"></script>
+    <script src="assets/js/helpers.js?v=3.7.1"></script>
+    <script src="assets/js/predict.js?v=3.7.1"></script>
+    <script src="assets/js/charts/chart-d-vehicle.js?v=3.7.1"></script>
+    <script src="assets/js/interactions.js?v=3.7.1"></script>
+    <script src="assets/js/load-data.js?v=3.7.1"></script>
   </body>
 </html>

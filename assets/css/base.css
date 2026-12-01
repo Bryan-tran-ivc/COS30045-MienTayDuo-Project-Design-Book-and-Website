@@ -3,10 +3,15 @@
  *          a shared left edge, header and navigation, page openings with the page's one large
  *          figure, the Home opening and sections, "make a guess first" cards, chart panels (title, toolbar, reading
  *          box, chart, foot), closing blocks, the calculator, the reading pages, the footer, the motion layer and the
- *          three reading settings. There are no photographs: every picture is drawn from the data. Marks inside the
+ *          three reading settings. Every chart is drawn from the data; the story pages add credited Unsplash photos and a
+ *          before/after photo comparison. Marks inside the
  *          D3 charts are in css/visualisation.css.
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
+
+/* Nunito (SIL Open Font License), a soft rounded sans for the navigation, from Google Fonts. Without a connection the
+   navigation falls back to the system's rounded or plain sans-serif (see --f-ui). */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&display=swap");
 
 /* ======================================================================================================
    1. Fonts (self-hosted, SIL Open Font License: see fonts/OFL-*.txt)
@@ -35,7 +40,7 @@
 
 /* ======================================================================================================
    2. Tokens. Colour rule (SPEC §4.0): blue = admissions, orange = bed days, grey = comparison. Those two inks are
-   the only colours on the site, so colour always means data. There are no photographs.
+   the only colours on the site, so colour always means data.
    ====================================================================================================== */
 :root {
   /* Ground, ink and the one tone step between surfaces */
@@ -62,6 +67,7 @@
   /* Type: one display face, one text face; five sizes do the visible work */
   --f-display: "Young Serif", Georgia, "Times New Roman", serif;
   --f-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-ui: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* navigation */
   --step-small: clamp(1rem, 0.97rem + 0.1vw, 1.0625rem); /* 16–17 px: notes, captions, legal */
   --step-body: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem); /* 18–21 px: running text */
   --step-lead: clamp(1.3125rem, 1.12rem + 0.75vw, 1.875rem); /* 21–30 px: standfirsts and statements */
@@ -598,18 +604,23 @@ table,
   font-size: var(--step-small);
   color: var(--muted);
 }
-.ward-key i {
+.ward-key .k-icon {
   display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin-right: 6px;
-  vertical-align: -1px;
+  height: 1.25em;
+  width: auto;
+  margin-right: 8px;
+  vertical-align: -0.25em;
+}
+.ward-key .k-day {
+  height: 0.8em;
+  vertical-align: -0.05em;
 }
 .ward-key .k-case {
-  background: var(--blue);
+  fill: var(--blue);
 }
+.ward-key .k-day,
 .ward-key .k-bed {
-  background: var(--orange);
+  fill: var(--orange);
 }
 .ward-steps {
   margin: 32px 0 0;
@@ -849,7 +860,10 @@ table,
   background: none;
   color: var(--ink);
   font: inherit;
-  font-size: 0.9375rem;
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.005em;
   line-height: 1.2;
   white-space: nowrap;
   text-decoration: none;
@@ -1147,6 +1161,26 @@ table,
 .chart-context .comparison {
   background: var(--grey);
 }
+.chart-context .other-road {
+  background: #dcdbd6;
+}
+/* Emphasis (v3.6): the marks that are not emphasised */
+.chart-context .muted {
+  background: #cfcdc7;
+}
+.chart-context .pedestrian-muted {
+  background: #a9bedc;
+}
+.chart-context .emphasis-band {
+  background: #ecebe5;
+  outline: 1px solid #b9b7af;
+}
+/* The emphasised series of a slope chart: older people's rising lines */
+.chart-context .older-line {
+  width: 22px;
+  height: 0;
+  border-top: 4px solid var(--orange);
+}
 .chart-context .reference {
   flex-basis: 100%;
   color: var(--muted);
@@ -1272,6 +1306,197 @@ tbody tr:hover {
 .response a {
   color: inherit;
 }
+/* The measures listed under "What can be done", each with its source */
+.response .solution-list {
+  max-width: 46ch;
+  margin: 1.1em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.response .solution-list li {
+  position: relative;
+  padding-left: 1.4em;
+  font-size: var(--step-body);
+  line-height: 1.45;
+}
+.response .solution-list li + li {
+  margin-top: 0.7em;
+}
+.response .solution-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--ink);
+}
+/* An in-text citation: a link to the source itself (a DOI or the publisher's page) */
+a.cite {
+  text-decoration-thickness: 1px;
+  text-decoration-style: dotted;
+  white-space: nowrap;
+}
+a.cite:hover {
+  text-decoration-style: solid;
+}
+
+/* Before / after photos (interactions.js, initBeforeAfter): the "before" photo lies over the "after" photo and is cut
+   at the divider (--pos); dragging the divider left shows more of "after", right shows more of "before" */
+.before-after {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+}
+.before-after > h3 {
+  margin-bottom: 16px;
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem);
+}
+.ba-frame {
+  --pos: 50%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--tone);
+  cursor: ew-resize;
+  touch-action: pan-y; /* a sideways drag moves the divider; an up-down swipe still scrolls the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ba-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ba-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 4px;
+  margin-left: -2px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+  pointer-events: none;
+}
+.ba-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+  transform: translate(-50%, -50%);
+  transition: transform var(--t-fast);
+}
+.ba-knob svg {
+  width: 30px;
+  height: 18px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ba-frame.is-dragging .ba-knob {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+.ba-tag {
+  position: absolute;
+  top: 16px;
+  padding: 6px 12px;
+  background: rgb(15 15 15 / 0.74);
+  color: #ffffff;
+  font-family: var(--f-ui);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.ba-tag--before {
+  left: 16px;
+}
+.ba-tag--after {
+  right: 16px;
+}
+/* A11Y: the range input is the keyboard control; pointer drags are handled on the frame, so it takes no pointer */
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.ba-frame:has(.ba-range:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.ba-caption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px var(--gutter);
+  margin-top: 16px;
+  font-size: var(--step-small);
+  line-height: 1.45;
+}
+.ba-caption p {
+  max-width: 52ch;
+}
+.ba-caption .ba-hint,
+.ba-caption .photo-credit {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+.photo-credit a {
+  text-decoration-thickness: 1px;
+}
+
+/* A photo that sets the scene for a story, with its credit linked to the source page */
+.story-photo {
+  margin: clamp(48px, 6vw, 88px) auto 0;
+}
+.story-photo img {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  background: var(--tone);
+}
+.story-photo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 12px;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+.story-photo figcaption span:first-child {
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .ba-caption {
+    grid-template-columns: 1fr;
+  }
+  .ba-frame {
+    aspect-ratio: 4 / 3;
+  }
+  .story-photo img {
+    aspect-ratio: 3 / 2;
+  }
+}
+
 .reading-section {
   padding-top: clamp(56px, 7vw, 104px);
 }
@@ -1342,11 +1567,9 @@ tbody tr:hover {
   fill: var(--orange);
   transition: fill 0.25s var(--ease-out), stroke 0.25s var(--ease-out);
 }
-/* A freed bed: an empty outline, so the change never depends on colour alone */
+/* A freed bed: the same bed without its patient, in the neutral tone, so the change never depends on colour alone */
 .calc-bed.is-freed {
-  fill: var(--paper);
-  stroke: var(--orange);
-  stroke-width: 2px;
+  fill: var(--tone-2);
 }
 .calc-numbers {
   margin-top: 20px;
