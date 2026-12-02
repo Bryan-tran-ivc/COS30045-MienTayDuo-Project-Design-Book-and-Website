@@ -11,12 +11,6 @@
 
 // ---------- Chart controls ----------
 const initChartControls = () => {
-  // Chart A: remove bed days of patients who died
-  d3.select("#toggle-deaths").on("change", function () {
-    chartState.a.showWithoutDeaths = this.checked;
-    if (drawnCharts.has("a")) updateChartA();
-  });
-
   // Chart A: legend buttons highlight one series; pressing the highlighted one again shows both (task 2.2)
   // A11Y: real <button>s with aria-pressed (kept in step by highlightSeriesA)
   d3.selectAll("#legend-a button").on("click", function () {

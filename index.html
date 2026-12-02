@@ -11,10 +11,10 @@
     <title>Few cases, long stays · Pedestrian road injuries in Australia</title>
     <meta name="description" content="Pedestrians are a small share of road-injury hospital admissions in Australia but stay far longer: a data story, 2011-2021." />
     <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.7.5" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.5" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.9.8" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.9.8" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -80,11 +80,17 @@
       <!-- Opening: the title, one sentence, one action, and the 62 beds drawn from the data (chart-home-beds.js) -->
       <section class="hero" aria-labelledby="page-title">
         <div class="container">
-          <h1 id="page-title"><span class="title-line"><span>Few cases,</span></span><span class="title-line"><span>long stays</span></span></h1>
           <div class="grid12 hero-row">
             <div class="hero-talk">
+            <h1 id="page-title"><span class="title-line"><span>Few cases,</span></span><span class="title-line"><span>long stays</span></span></h1>
               <p class="hero-standfirst after-title">Pedestrians are a small share of the people admitted to hospital after road crashes, but they stay far longer than most.</p>
               <a class="action after-title" href="big-picture.html">Start with the big picture <span aria-hidden="true">→</span></a>
+              <!-- Usability test (Week 13): two readers did not know where to start, so the reading order is stated here -->
+              <ol class="read-path" aria-label="How to read this story">
+                <li><a href="big-picture.html">The big picture</a>: is the gap real?</li>
+                <li>Four stories, from the menu: <strong>A</strong> why stays are long, <strong>B</strong> why cases are many</li>
+                <li><a href="what-can-be-done.html">What can be done</a>: the beds a cut would free</li>
+              </ol>
             </div>
             <div class="hero-beds-wrap after-title">
               <div class="hero-count" data-count-up>
@@ -225,11 +231,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.7.5"></script>
-    <script src="assets/js/helpers.js?v=3.7.5"></script>
-    <script src="assets/js/predict.js?v=3.7.5"></script>
-    <script src="assets/js/charts/chart-home-beds.js?v=3.7.5"></script>
-    <script src="assets/js/interactions.js?v=3.7.5"></script>
-    <script src="assets/js/load-data.js?v=3.7.5"></script>
+    <script src="assets/js/shared-constants.js?v=3.9.8"></script>
+    <script src="assets/js/helpers.js?v=3.9.8"></script>
+    <script src="assets/js/predict.js?v=3.9.8"></script>
+    <script src="assets/js/charts/chart-home-beds.js?v=3.9.8"></script>
+    <script src="assets/js/interactions.js?v=3.9.8"></script>
+    <script src="assets/js/load-data.js?v=3.9.8"></script>
   </body>
 </html>

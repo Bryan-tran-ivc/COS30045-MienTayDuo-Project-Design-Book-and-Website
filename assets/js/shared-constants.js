@@ -99,7 +99,6 @@ const HOME_BEDS = {
   panelGap: 40,
   labelHeight: 34, // room for the panel name above each panel
   caseFill: 0.82, // share of each grid cell's height a person fills; the rest is the loose scatter
-  scatterSeed: 7, // fixed seed, so the scatter is the same on every visit
   dayGap: 3,
   bedColumns: 10,
   bedGap: 5,
@@ -267,7 +266,7 @@ const formatters = {
 
 // ---------- Current state of each chart's control (changed by interactions.js) ----------
 const chartState = {
-  a: { showWithoutDeaths: false, highlight: null, year: null }, // highlight: null | "bed" | "adm"; year: last scrubbed
+  a: { showWithoutDeaths: true, highlight: null, year: null }, // highlight: null | "bed" | "adm"; year: last scrubbed
   c: { measure: "bedDays", order: "age" }, // measure: "bedDays" | "admissions"; order: "age" | "value"
   d: { ageGroup: ALL_AGES, measure: "perCase" }, // measure: "perCase" | "share"
   e: { view: "average" }, // "average" | "year"

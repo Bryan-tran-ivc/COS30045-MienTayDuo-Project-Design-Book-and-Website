@@ -59,7 +59,7 @@ const createChartSvg = (containerId, size, titleText, descText) => {
 };
 
 // ---------- Pictograms ----------
-// The unit marks of the picture charts: a hospital bed with a patient in it (one bed filled), the same bed empty
+// The unit marks of the picture charts: a hospital bed in outline (one bed filled, orange), the same bed in grey
 // (a bed freed in the calculator) and a person (pedestrians and admissions). Each is a <symbol> in one hidden sprite
 // per page, drawn with <use> so a chart can place hundreds of them; the shapes take the fill of the <use>.
 // ratio = height / width of the symbol's box.
@@ -69,13 +69,10 @@ const ICONS = {
   person: { viewBox: "0 0 12 29", ratio: 29 / 12 },
 };
 const ICON_SHAPES = {
-  // Side view: tall headboard (left), low footboard (right), mattress; a head and a blanket over the patient
-  bed:
-    '<rect x="0" y="1" width="4" height="25" rx="1.5"/><rect x="36" y="11" width="4" height="15" rx="1.5"/>' +
-    '<rect x="4" y="16" width="32" height="5"/><circle cx="10" cy="11.2" r="3.4"/><rect x="15" y="9.5" width="21" height="7" rx="3"/>',
-  bedEmpty:
-    '<rect x="0" y="1" width="4" height="25" rx="1.5"/><rect x="36" y="11" width="4" height="15" rx="1.5"/>' +
-    '<rect x="4" y="16" width="32" height="5"/><rect x="6" y="12" width="8" height="3.4" rx="1.7"/>',
+  // Side view in outline: tall headboard (left), pillow, mattress, frame and one leg; a freed bed is the same shape in
+  // grey (the colour, set on each <use>, carries the difference; the legend names both)
+  bed: '<path fill-rule="evenodd" d="M1.5 0h2.0a1.5 1.5 0 0 1 1.5 1.5v23.0a1.5 1.5 0 0 1 -1.5 1.5h-2.0a1.5 1.5 0 0 1 -1.5 -1.5v-23.0a1.5 1.5 0 0 1 1.5 -1.5zM2.4 2h0.19999999999999996a0.4 0.4 0 0 1 0.4 0.4v21.2a0.4 0.4 0 0 1 -0.4 0.4h-0.19999999999999996a0.4 0.4 0 0 1 -0.4 -0.4v-21.2a0.4 0.4 0 0 1 0.4 -0.4z"/><path fill-rule="evenodd" d="M11 5h4a3 3 0 0 1 3 3v0a3 3 0 0 1 -3 3h-4a3 3 0 0 1 -3 -3v0a3 3 0 0 1 3 -3zM11 7h4a1 1 0 0 1 1 1v0a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v0a1 1 0 0 1 1 -1z"/><path fill-rule="evenodd" d="M10 10h27a3 3 0 0 1 3 3v3a3 3 0 0 1 -3 3h-27a3 3 0 0 1 -3 -3v-3a3 3 0 0 1 3 -3zM10.5 12h26.0a1.5 1.5 0 0 1 1.5 1.5v2.0a1.5 1.5 0 0 1 -1.5 1.5h-26.0a1.5 1.5 0 0 1 -1.5 -1.5v-2.0a1.5 1.5 0 0 1 1.5 -1.5z"/><path d="M5.5 19.5h34.0a0.5 0.5 0 0 1 0.5 0.5v1.5a0.5 0.5 0 0 1 -0.5 0.5h-34.0a0.5 0.5 0 0 1 -0.5 -0.5v-1.5a0.5 0.5 0 0 1 0.5 -0.5z"/><path d="M36.3 21h2.4a0.8 0.8 0 0 1 0.8 0.8v3.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-3.4a0.8 0.8 0 0 1 0.8 -0.8z"/>',
+  bedEmpty: '<path fill-rule="evenodd" d="M1.5 0h2.0a1.5 1.5 0 0 1 1.5 1.5v23.0a1.5 1.5 0 0 1 -1.5 1.5h-2.0a1.5 1.5 0 0 1 -1.5 -1.5v-23.0a1.5 1.5 0 0 1 1.5 -1.5zM2.4 2h0.19999999999999996a0.4 0.4 0 0 1 0.4 0.4v21.2a0.4 0.4 0 0 1 -0.4 0.4h-0.19999999999999996a0.4 0.4 0 0 1 -0.4 -0.4v-21.2a0.4 0.4 0 0 1 0.4 -0.4z"/><path fill-rule="evenodd" d="M11 5h4a3 3 0 0 1 3 3v0a3 3 0 0 1 -3 3h-4a3 3 0 0 1 -3 -3v0a3 3 0 0 1 3 -3zM11 7h4a1 1 0 0 1 1 1v0a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v0a1 1 0 0 1 1 -1z"/><path fill-rule="evenodd" d="M10 10h27a3 3 0 0 1 3 3v3a3 3 0 0 1 -3 3h-27a3 3 0 0 1 -3 -3v-3a3 3 0 0 1 3 -3zM10.5 12h26.0a1.5 1.5 0 0 1 1.5 1.5v2.0a1.5 1.5 0 0 1 -1.5 1.5h-26.0a1.5 1.5 0 0 1 -1.5 -1.5v-2.0a1.5 1.5 0 0 1 1.5 -1.5z"/><path d="M5.5 19.5h34.0a0.5 0.5 0 0 1 0.5 0.5v1.5a0.5 0.5 0 0 1 -0.5 0.5h-34.0a0.5 0.5 0 0 1 -0.5 -0.5v-1.5a0.5 0.5 0 0 1 0.5 -0.5z"/><path d="M36.3 21h2.4a0.8 0.8 0 0 1 0.8 0.8v3.4a0.8 0.8 0 0 1 -0.8 0.8h-2.4a0.8 0.8 0 0 1 -0.8 -0.8v-3.4a0.8 0.8 0 0 1 0.8 -0.8z"/>',
   // A standing figure: head, then shoulders, arms and two legs in one outline
   person:
     '<circle cx="6" cy="3.4" r="3.1"/><path d="M2.5 7.6h7a2.5 2.5 0 0 1 2.5 2.5v6.2a1.1 1.1 0 0 1-2.2 0V11h-.4v16a1.5 1.5 0 0 1-3 0v-8.5h-.8V27a1.5 1.5 0 0 1-3 0V11h-.4v5.3a1.1 1.1 0 0 1-2.2 0v-6.2a2.5 2.5 0 0 1 2.5-2.5z"/>',

@@ -9,31 +9,43 @@
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
 
-/* Nunito (SIL Open Font License), a soft rounded sans for the navigation, from Google Fonts. Without a connection the
-   navigation falls back to the system's rounded or plain sans-serif (see --f-ui). */
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&display=swap");
-
 /* 1. Fonts (self-hosted, SIL Open Font License: see fonts/OFL-*.txt) */
 @font-face {
-  font-family: "Young Serif";
-  src: url("../fonts/young-serif-400.woff2") format("woff2");
+  font-family: "Figtree";
+  src: url("../fonts/figtree-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("../fonts/source-serif-4.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Figtree";
+  src: url("../fonts/figtree-500.woff2") format("woff2");
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("../fonts/source-serif-4-italic.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Figtree";
+  src: url("../fonts/figtree-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-700.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree-400-italic.woff2") format("woff2");
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
@@ -42,6 +54,8 @@
 :root {
   /* Ground, ink and the one tone step between surfaces */
   --paper: #ffffff;
+  --tint-response: #eef5f1; /* hospital mint: the key sections ("What can be done", Home's figure) stand out from the white */
+  --tint-cases: #eef5f1;
   --tone: #f0efec;
   --tone-2: #e2e1dd;
   --soot: #0f0f0f;
@@ -68,23 +82,25 @@
   --focus: #0f0f0f;
   --focus-on-dark: #ffffff;
 
-  /* Type: one display face, one text face; five sizes do the visible work */
-  --f-display: "Young Serif", Georgia, "Times New Roman", serif;
-  --f-text: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --f-ui: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Type: one soft, rounded sans-serif family stored with the site (Figtree): bold for headings and key numbers,
+     regular for text, navigation and chart labels; five sizes do the visible work */
+  --f-display: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-display: 700;
+  --f-text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* navigation */
   --step-small: clamp(1rem, 0.97rem + 0.1vw, 1.0625rem);
   /* 16–17 px: notes, captions, legal */
-  --step-body: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
-  /* 18–21 px: running text */
-  --step-lead: clamp(1.3125rem, 1.12rem + 0.75vw, 1.875rem);
-  /* 21–30 px: standfirsts and statements */
-  --step-head: clamp(2rem, 1.25rem + 3.1vw, 4rem);
-  /* 32–64 px: section headings */
-  --step-display: clamp(2.8rem, 0.8rem + 5.6vw, 6.25rem);
-  /* 45–100 px: page titles (the longest word, "pedestrians", fits the column) */
-  --step-xl: clamp(3.6rem, 1rem + 10.4vw, 9.4rem);
-  /* 58–150 px: the Home title and the big figures */
+  --step-body: clamp(1.0625rem, 1.02rem + 0.18vw, 1.1875rem);
+  /* 17–19 px: running text ("Larger text" in the reading settings still enlarges it) */
+  --step-lead: clamp(1.1875rem, 1.06rem + 0.5vw, 1.5rem);
+  /* 19–24 px: standfirsts and statements */
+  --step-head: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
+  /* 26–40 px: section headings */
+  --step-display: clamp(2.25rem, 1.2rem + 3vw, 3.5rem);
+  /* 36–56 px: page titles, so the page's key number is the largest thing on it */
+  --step-xl: clamp(2.6rem, 1.2rem + 4.2vw, 4.5rem);
+  /* 42–72 px: the Home title */
 
   /* Grid: one pair of margins, one column line at 42% of the content width */
   --margin: clamp(20px, 3.4vw, 52px);
@@ -133,9 +149,9 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.98;
+  font-weight: var(--w-display);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -299,8 +315,8 @@ table,
 
 .opening h1 {
   font-size: var(--step-display);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
 
 .opening .standfirst {
@@ -347,6 +363,7 @@ table,
 
 .figure-tile .figure-num {
   font-family: var(--f-display);
+  font-weight: var(--w-display);
   /* Grows with the window, but at most 32% of the tile's inner width: the widest figure ("17.4%") is about 3 em
      wide, so it keeps clear of the padding on wide screens, where the window grows but the tile does not */
   font-size: min(clamp(4rem, 2rem + 5vw, 7.5rem), 32cqi);
@@ -382,12 +399,12 @@ table,
 
 .hero h1 {
   font-size: var(--step-xl);
-  line-height: 0.86;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
 .hero-row {
-  margin-top: clamp(40px, 5vw, 72px);
+  margin-top: 0;
   row-gap: 40px;
   align-items: start;
 }
@@ -419,9 +436,11 @@ table,
 
 .hero-count .figure-num {
   font-family: var(--f-display);
-  font-size: var(--step-head);
+  font-weight: 700;
+  /* the key number is the largest thing on Home (tutor, Stand-up 3: emphasise the key data) */
+  font-size: clamp(4.5rem, 2rem + 7vw, 8rem);
   line-height: 0.9;
-  color: var(--ink);
+  color: var(--orange);
 }
 
 .hero-count p {
@@ -647,6 +666,7 @@ table,
 .ink-band .figure-num,
 .js .ink-bands:not(.is-revealed) .ink-band--days::after {
   font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: clamp(2.75rem, 1.4rem + 4vw, 5.25rem);
   /* 44–84 px */
   line-height: 0.9;
@@ -798,6 +818,7 @@ table,
 .story-row .row-title {
   grid-column: 3 / 7;
   font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: var(--step-lead);
   line-height: 1.1;
 }
@@ -835,6 +856,7 @@ table,
   grid-column: 1 / 9;
   max-width: 34ch;
   font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: clamp(1.75rem, 1.2rem + 1.8vw, 3rem);
   line-height: 1.12;
 }
@@ -955,6 +977,7 @@ table,
 
 .brand {
   font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: 1.375rem;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -1479,12 +1502,18 @@ tbody tr:hover {
   margin-top: var(--section);
 }
 
-.response>.grid12::before,
-.close-band>.grid12::before {
-  content: "";
-  grid-column: 1 / -1;
-  margin-bottom: clamp(32px, 4vw, 56px);
-  border-top: 2px solid var(--ink);
+/* Usability review (Week 13): the closing "What can be done" block sits on a pale tint of the bed-day orange, and
+   Home's "Where do the 62 beds come from?" on the warm grey, so each reads as its own section without a rule */
+.response,
+.close-band {
+  background: var(--tint-response);
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.ward-section {
+  margin-top: var(--section);
+  background: var(--tint-cases);
+  padding-block: clamp(48px, 6vw, 88px);
 }
 
 .response h2,
@@ -1749,6 +1778,7 @@ a.cite:hover {
 .reading-section dt {
   margin-top: 22px;
   font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: 1.375rem;
 }
 
@@ -1792,6 +1822,7 @@ a.cite:hover {
   margin-top: 28px;
   max-width: 26ch;
   font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem);
   line-height: 1.05;
 }
@@ -1836,11 +1867,11 @@ a.cite:hover {
 .solutions-list details {
   margin: 0;
   padding: 18px 0;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .solutions-list details:last-child {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .solutions-list summary {
@@ -1878,6 +1909,7 @@ a.cite:hover {
 
 .footer-brand {
   font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: 1.375rem;
   /* the header brand's size */
   line-height: 1.1;
@@ -1972,108 +2004,19 @@ a.cite:hover {
 
 /* 17. Motion. Transform and opacity only. Nothing is hidden unless the script runs (html.js), and nothing moves
    for readers who ask for reduced motion (the media query or the "Reduce motion" setting). */
-/* The signature move: each line of the page title rises from behind its own baseline */
-.title-line {
-  display: block;
-  overflow: visible clip;
-  /* clip only top and bottom, for the rise; never cut a long word at the side */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
+/* Titles and sections show at once: an entrance animation left the page nearly empty for up to 2 seconds. */
+.title-line,
 .title-line>span {
   display: block;
 }
 
-.js .title-line>span {
-  transform: translateY(105%);
-  animation: line-rise 900ms var(--ease-out) forwards;
-}
-
-.js .title-line:nth-child(2)>span {
-  animation-delay: 110ms;
-}
-
-.js .after-title {
-  opacity: 0;
-  animation: fade-up 700ms var(--ease-out) 420ms forwards;
-}
-
-@keyframes line-rise {
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Section entrances: the parts of a section rise in turn as it enters the viewport (interactions.js adds .is-in) */
-.js [data-reveal]>* {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
-}
-
-.js [data-reveal].is-in>* {
-  opacity: 1;
-  transform: none;
-}
-
-.js [data-reveal].is-in> :nth-child(2) {
-  transition-delay: 80ms;
-}
-
-.js [data-reveal].is-in> :nth-child(3) {
-  transition-delay: 160ms;
-}
-
-.js [data-reveal].is-in> :nth-child(4) {
-  transition-delay: 240ms;
-}
-
-.js [data-reveal].is-in> :nth-child(n + 5) {
-  transition-delay: 320ms;
-}
-
 /* The moving picture is drawn from the data: the 62 beds on Home fill one by one (chart-home-beds.js, D3) */
-/* A11Y: reduced motion keeps every element visible and drops all travel */
-@media (prefers-reduced-motion: reduce) {
-
-  .js .title-line>span,
-  .js .after-title,
-  .js [data-reveal]>* {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
+/* A11Y: the "Reduce motion" reading setting drops all travel */
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
   animation: none !important;
   transition: none !important;
-}
-
-.reduce-motion .after-title,
-.reduce-motion [data-reveal]>* {
-  opacity: 1;
-}
-
-.reduce-motion .title-line>span,
-.reduce-motion [data-reveal]>* {
-  transform: none !important;
 }
 
 /* Count-up (interactions.js): the real number is visually hidden while an aria-hidden copy counts to it */
@@ -2098,6 +2041,8 @@ html:has(> body.large-text) {
 .high-contrast {
   --muted: #262626;
   --tone: #e6e6e6;
+  --tint-response: #ffffff;
+  --tint-cases: #ffffff;
   --tone-2: #8a8a8a;
   --grey: #5f6669;
   --on-dark-muted: #e8e8e8;
@@ -2275,4 +2220,27 @@ html:has(> body.large-text) {
   .nav-group-button {
     padding-inline: 8px;
   }
+}
+/* Usability test (Week 13) additions */
+.read-path {
+  margin: 28px 0 0;
+  padding: 16px 18px 16px 40px;
+  background: var(--tone);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}
+
+.read-path li+li {
+  margin-top: 4px;
+}
+
+.chart-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--step-small);
+  color: var(--muted);
+}
+
+.chart-hint {
+  margin-top: 20px;
 }

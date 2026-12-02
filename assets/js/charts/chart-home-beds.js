@@ -9,8 +9,7 @@
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
 
-// Lays out the people as a loose crowd: a grid whose cells match a person's tall shape, each figure at a fixed
-// random place inside its cell (the seed keeps the crowd the same on every visit)
+// Lays out the people in straight rows: a grid whose cells match a person's tall shape, each figure centred in its cell
 const casePeople = (count, panelWidth, panelHeight) => {
   const ratio = ICONS.person.ratio;
   const columns = Math.max(1, Math.round(Math.sqrt((ratio * count * panelWidth) / panelHeight)));
@@ -19,11 +18,10 @@ const casePeople = (count, panelWidth, panelHeight) => {
   const cellHeight = Math.min(panelHeight / rows, cellWidth * ratio * 1.25);
   const height = Math.max(10, cellHeight * HOME_BEDS.caseFill);
   const width = height / ratio;
-  const random = d3.randomLcg(HOME_BEDS.scatterSeed);
   const offsetY = (panelHeight - cellHeight * rows) / 2;
   return d3.range(count).map((i) => ({
-    x: (i % columns) * cellWidth + random() * (cellWidth - width),
-    y: offsetY + Math.floor(i / columns) * cellHeight + random() * (cellHeight - height),
+    x: (i % columns) * cellWidth + (cellWidth - width) / 2,
+    y: offsetY + Math.floor(i / columns) * cellHeight + (cellHeight - height) / 2,
     width,
     height,
   }));
@@ -68,7 +66,7 @@ const bedIcons = (count, panelWidth, panelHeight) => {
   }));
 };
 
-// The opening picture: one bed with a patient in it for every bed filled on an average day, drawn in rows like a ward
+// The opening picture: one bed for every bed filled on an average day, drawn in rows like a ward
 const drawHeroBeds = (bedCount) => {
   const container = d3.select("#hero-beds");
   if (container.empty()) return;

@@ -8,10 +8,10 @@
  * Project: COS30045 · Team MienTayDuo · "Few cases, long stays"
  */
 
-/*  Chart text: the text face at 13 px (never below 12 px), tabular figures  */
+/*  Chart text: Figtree at 13 px (never below 12 px), tabular figures  */
 .chart text,
 .ward text {
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: var(--f-text);
   font-size: 13px;
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -98,6 +98,12 @@
 
 .chart-annotation {
   font-weight: 700;
+}
+
+/* Usability test (Week 13): readers missed "how many times the average", so the call-out on the 75+ bar is larger */
+.annotation-75 {
+  font-size: 16px;
+  fill: var(--orange);
 }
 
 .ref-label,
@@ -330,7 +336,8 @@
 }
 
 .people-value {
-  font-family: "Young Serif", Georgia, serif;
+  font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: 18px;
   fill: var(--blue);
 }
@@ -357,7 +364,8 @@
 
 /*   Home: bed days = cases × days per case   */
 .ward .ward-label {
-  font-family: "Young Serif", Georgia, serif;
+  font-family: var(--f-display);
+  font-weight: var(--w-display);
   font-size: 20px;
   fill: var(--ink);
 }

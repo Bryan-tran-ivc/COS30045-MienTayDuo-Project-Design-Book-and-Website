@@ -62,7 +62,7 @@ assets/
   js/charts/chart-home-beds.js      Home: the 62 beds and the two colour fields
   js/charts/huy-stories.js          charts E and F and the beds-freed calculator on Huy's pages
   img/photos/                     story photos from Unsplash (Unsplash License; credited on each page and in about.html)
-  fonts/                          Young Serif and Source Serif 4 (SIL Open Font License, see fonts/OFL-*.txt)
+  fonts/                          Figtree (SIL Open Font License, see fonts/OFL-figtree.txt)
   lib/d3.v7.min.js                D3 v7.9.2 (ISC licence, see lib/D3-LICENSE.txt), kept locally so the page works offline
 
 data/                             the seven CSV files (see below)

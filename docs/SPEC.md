@@ -273,7 +273,7 @@ v3.2, "the printed report": the site reads like a printed report in two inks on 
 ```
 --paper: #ffffff;  --tone: #f0efec;  --tone-2: #e2e1dd;  --soot / --ink: #0f0f0f;  --muted: #555555 (7.5:1)
 --blue: #1f5aa6 (6.8:1);  --orange: #bd5126 (4.8:1, white text on it 4.8:1);  --grey: #7f868a (3.7:1; 3.2:1 on tone)
---f-display: "Young Serif";  --f-text: "Source Serif 4"   (self-hosted woff2 in assets/fonts/, SIL Open Font License)
+--f-display: "Figtree" (700);  --f-text: "Figtree"   (self-hosted woff2 in assets/fonts/, SIL Open Font License)
 sizes: --step-small 16–17 px · --step-body 18–21 · --step-lead 21–30 · --step-head 32–64 · --step-display 45–100 · --step-xl 58–150
 grid: .container (max 1280 px, margins 20–52 px) and one 12-column grid (.grid12); every block starts on the same left edge
 ```

@@ -11,10 +11,10 @@
     <title>Story 3 · Winter · Few cases, long stays</title>
     <meta name="description" content="Pedestrian admissions rise relative to their own seasonal average in winter, while all road injury admissions fall below theirs." />
     <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.7.5" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.5" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.9.8" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.9.8" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -112,6 +112,8 @@
           <h2 id="season-title">Seasonal patterns</h2>
           <p class="chart-period">Average view: admissions index, 2011-2019. Year view: pedestrian share of road-injury admissions, 2011-2021. Was the pedestrian share higher in winter every year? Use the year-by-year view to check.</p>
         </header>
+        <!-- Usability test (Week 13): one reader found the index hard to read at first -->
+        <p class="chart-hint">How to read it: 100 is an average season, so a point above 100 means more admissions than usual. To check every year, choose &ldquo;Year by year&rdquo;.</p>
         <div class="toolbar">
           <!-- A11Y: toggle buttons use real buttons with aria-pressed -->
           <div class="controls" role="group" aria-label="View">
@@ -230,11 +232,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.7.5"></script>
-    <script src="assets/js/helpers.js?v=3.7.5"></script>
-    <script src="assets/js/predict.js?v=3.7.5"></script>
-    <script src="assets/js/interactions.js?v=3.7.5"></script>
+    <script src="assets/js/shared-constants.js?v=3.9.8"></script>
+    <script src="assets/js/helpers.js?v=3.9.8"></script>
+    <script src="assets/js/predict.js?v=3.9.8"></script>
+    <script src="assets/js/interactions.js?v=3.9.8"></script>
     <!-- This page's charts (Huy); load-data.js is not used on this page -->
-    <script src="assets/js/charts/huy-stories.js?v=3.7.5"></script>
+    <script src="assets/js/charts/huy-stories.js?v=3.9.8"></script>
   </body>
 </html>

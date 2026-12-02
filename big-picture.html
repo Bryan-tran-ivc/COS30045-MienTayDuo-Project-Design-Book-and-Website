@@ -11,10 +11,10 @@
     <title>The big picture · Few cases, long stays</title>
     <meta name="description" content="The pedestrian share of road-injury bed days was larger than their share of admissions in every year from 2011 to 2021." />
     <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
     <!-- ?v= is the site version: change it on each release so browsers fetch the new files instead of cached ones -->
-    <link rel="stylesheet" href="assets/css/base.css?v=3.7.5" />
-    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.7.5" />
+    <link rel="stylesheet" href="assets/css/base.css?v=3.9.8" />
+    <link rel="stylesheet" href="assets/css/visualisation.css?v=3.9.8" />
     <!-- Motion hook: page entrances are prepared only when scripts run, so nothing stays hidden without them -->
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -106,14 +106,10 @@
             <button type="button" data-series="bed" aria-pressed="false">Share of bed days</button>
             <button type="button" data-series="adm" aria-pressed="false">Share of admissions</button>
           </div>
-          <div class="controls">
-            <!-- A11Y: native checkbox with a visible label -->
-            <label><input type="checkbox" id="toggle-deaths" /> Remove bed days of patients who died (2011-2020)</label>
-          </div>
-          <div class="chart-context">
+<div class="chart-context">
             <span class="swatch bed-days"></span><span>Share of bed days</span>
             <span class="swatch pedestrian"></span><span>Share of admissions</span>
-            <span class="legend-deaths" hidden><span class="swatch dashed-bed"></span> Without patients who died</span>
+            <span class="legend-deaths"><span class="swatch dashed-bed"></span> Without patients who died</span>
             <span class="reference">Dashed grey lines: changes in counting</span>
           </div>
         </div>
@@ -216,11 +212,11 @@
 
     <!-- Scripts (SPEC §6): library, constants, helpers, [site-components.js, Huy 1.5], this page's charts, interactions, then data loading -->
     <script src="assets/lib/d3.v7.min.js"></script>
-    <script src="assets/js/shared-constants.js?v=3.7.5"></script>
-    <script src="assets/js/helpers.js?v=3.7.5"></script>
-    <script src="assets/js/charts/chart-a-big-picture.js?v=3.7.5"></script>
-    <script src="assets/js/charts/chart-b-bridge.js?v=3.7.5"></script>
-    <script src="assets/js/interactions.js?v=3.7.5"></script>
-    <script src="assets/js/load-data.js?v=3.7.5"></script>
+    <script src="assets/js/shared-constants.js?v=3.9.8"></script>
+    <script src="assets/js/helpers.js?v=3.9.8"></script>
+    <script src="assets/js/charts/chart-a-big-picture.js?v=3.9.8"></script>
+    <script src="assets/js/charts/chart-b-bridge.js?v=3.9.8"></script>
+    <script src="assets/js/interactions.js?v=3.9.8"></script>
+    <script src="assets/js/load-data.js?v=3.9.8"></script>
   </body>
 </html>
