@@ -4,7 +4,7 @@
 
 COS30045 Data Visualisation · Team MienTayDuo · Tran Quang Huy (106212636), Chung Hien Thong (106212681) · Tutor: Dr. Chiem Tri Quang
 
-A one-page scrolling data story built with HTML, CSS and D3 v7. It opens with the big picture (pedestrians are 5.9% of road-injury admissions but 11.4% of bed days, about 62 beds a day in 2021), then splits it with *bed days = cases × days per case* into four stories:
+An eight-page data story built with HTML, CSS and D3 v7. It opens with the big picture (pedestrians are 5.9% of road-injury admissions but 11.4% of bed days, about 62 beds a day in 2021), then splits it with *bed days = cases × days per case* into four stories:
 
 | Part | Story | Chart | Research question |
 |---|---|---|---|
@@ -33,7 +33,7 @@ python -m http.server 8000
 Upload the eight pages with `assets/` and `data/` (keep the structure; `tests/`, `docs/` and `prototypes/` are not needed) to the unit's Mercury space, as in the labs:
 
 ```
-http://mercury.swin.edu.au/cos30045/s106212681/<folder>/index.html
+https://mercury.swin.edu.au/cos30045/s106212636/MienTayDuo/
 ```
 
 Check after uploading: all six charts draw, and the browser console shows no errors.
@@ -86,7 +86,7 @@ All data come from BITRE, *Hospitalised injury* data (2011–2021), plus ABS pop
 | `vehicle_2016_2021.csv`, `vehicle_by_age_2016_2021.csv` | 7 | D |
 | `age_story_2021.csv` | 8 | B, C, F |
 
-> **To do before final submission:** the part 6–8 files in `data/` were produced by a script that repeats the KNIME steps, with the same column names. After running parts 6–8 in KNIME, replace these five files with the KNIME CSV Writer outputs and re-run the tests. The page does not need any code change.
+All seven files are the KNIME CSV Writer outputs, unedited. The workflow bundles its two source workbooks in its own data folder, so it runs on any machine after import.
 
 Data rules applied in the code: blank or "n.p." cells are treated as missing (never as 0); the 2021 bed days of patients who died are blank, so the dashed line in chart A stops at 2020; cells with fewer than 20 admissions are not drawn in chart D.
 
